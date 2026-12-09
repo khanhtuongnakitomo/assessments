@@ -1,0 +1,28 @@
+16:22:16 Stage 4 started (quick=False)
+16:22:18 fold 1/5 references done
+16:22:22 fold 2/5 references done
+16:22:25 fold 3/5 references done
+16:22:28 fold 4/5 references done
+16:22:32 fold 5/5 references done
+16:23:03 knn_v2 fold 1/5: outer acc 0.78550 | inner 0.78650 | 31s | {'n_neighbors': 35, 'p': 1, 'weights': 'distance', 'select__k': 6}
+16:23:30 knn_v2 fold 2/5: outer acc 0.78850 | inner 0.77894 | 27s | {'n_neighbors': 54, 'p': 1, 'weights': 'distance', 'select__k': 12}
+16:23:56 knn_v2 fold 3/5: outer acc 0.77700 | inner 0.77413 | 26s | {'n_neighbors': 114, 'p': 2, 'weights': 'distance', 'select__k': 8}
+16:24:22 knn_v2 fold 4/5: outer acc 0.79475 | inner 0.77500 | 26s | {'n_neighbors': 35, 'p': 1, 'weights': 'distance', 'select__k': 6}
+16:24:49 knn_v2 fold 5/5: outer acc 0.78075 | inner 0.77700 | 27s | {'n_neighbors': 35, 'p': 1, 'weights': 'distance', 'select__k': 6}
+16:25:02 mlp_v2 fold 1/5: outer acc 0.78350 | inner 0.78063 | 14s | {'alpha': 0.007726718477963434, 'batch_size': 256, 'hidden_layer_sizes': '(64,)', 'learning_rate_init': 0.00045598044903929434, 'prep__num__scale': 'StandardScaler()'}
+16:25:16 mlp_v2 fold 2/5: outer acc 0.78850 | inner 0.77731 | 14s | {'alpha': 0.00031489116479568613, 'batch_size': 128, 'hidden_layer_sizes': '(64, 32)', 'learning_rate_init': 0.001806393055544281, 'prep__num__scale': 'StandardScaler()'}
+16:25:30 mlp_v2 fold 3/5: outer acc 0.77750 | inner 0.77837 | 14s | {'alpha': 0.007726718477963434, 'batch_size': 256, 'hidden_layer_sizes': '(64,)', 'learning_rate_init': 0.00045598044903929434, 'prep__num__scale': 'StandardScaler()'}
+16:25:46 mlp_v2 fold 4/5: outer acc 0.78250 | inner 0.77775 | 16s | {'alpha': 0.00234238498471129, 'batch_size': 128, 'hidden_layer_sizes': '(64, 64, 32)', 'learning_rate_init': 0.001215251334398902, 'prep__num__scale': 'StandardScaler()'}
+16:26:02 mlp_v2 fold 5/5: outer acc 0.78575 | inner 0.77931 | 16s | {'alpha': 0.00234238498471129, 'batch_size': 128, 'hidden_layer_sizes': '(64, 64, 32)', 'learning_rate_init': 0.001215251334398902, 'prep__num__scale': 'StandardScaler()'}
+16:26:05 dt_v2 fold 1/5: outer acc 0.83650 | inner 0.83438 | 3s | {'min_samples_leaf': 5, 'max_depth': 12, 'criterion': 'entropy', 'ccp_alpha': 0.001}
+16:26:08 dt_v2 fold 2/5: outer acc 0.83550 | inner 0.83113 | 3s | {'min_samples_leaf': 5, 'max_depth': 12, 'criterion': 'entropy', 'ccp_alpha': 0.001}
+16:26:11 dt_v2 fold 3/5: outer acc 0.83050 | inner 0.82844 | 3s | {'min_samples_leaf': 5, 'max_depth': 12, 'criterion': 'entropy', 'ccp_alpha': 0.001}
+16:26:14 dt_v2 fold 4/5: outer acc 0.83450 | inner 0.83269 | 3s | {'min_samples_leaf': 5, 'max_depth': 12, 'criterion': 'entropy', 'ccp_alpha': 0.001}
+16:26:17 dt_v2 fold 5/5: outer acc 0.83500 | inner 0.82850 | 3s | {'min_samples_leaf': 5, 'max_depth': 12, 'criterion': 'entropy', 'ccp_alpha': 0.001}
+16:26:17 nested CV finished in 4.0 min
+16:27:16 final knn_v2: {'n_neighbors': 35, 'p': 1, 'weights': 'distance', 'select__k': 6} | 5-fold 0.78730 | unknown default rate 0.325 | 59s
+16:27:50 final mlp_v2: {'alpha': 0.00234238498471129, 'batch_size': 128, 'hidden_layer_sizes': '(64, 64, 32)', 'learning_rate_init': 0.001215251334398902, 'prep__num__scale': 'StandardScaler()'} | 5-fold 0.78450 | unknown default rate 0.325 | 34s
+16:27:57 final dt_v2: {'min_samples_leaf': 5, 'max_depth': 12, 'criterion': 'entropy', 'ccp_alpha': 0.001} | 5-fold 0.83440 | unknown default rate 0.352 | 7s
+16:27:57 SELECTED for Kaggle: submission_11_knn_v2.csv
+16:27:57 SELECTED for Kaggle: submission_12_dt_v2.csv
+16:27:57 STAGE 4 FINISHED in 5.7 min

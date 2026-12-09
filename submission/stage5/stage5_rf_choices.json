@@ -1,0 +1,113 @@
+{
+  "rf_woe": [
+    {
+      "fold": 1,
+      "oob_accuracy": 0.85119,
+      "max_features": 0.3,
+      "min_samples_leaf": 3,
+      "outer_accuracy": 0.85025
+    },
+    {
+      "fold": 2,
+      "oob_accuracy": 0.85256,
+      "max_features": 0.3,
+      "min_samples_leaf": 3,
+      "outer_accuracy": 0.852
+    },
+    {
+      "fold": 3,
+      "oob_accuracy": 0.85225,
+      "max_features": 0.3,
+      "min_samples_leaf": 3,
+      "outer_accuracy": 0.8515
+    },
+    {
+      "fold": 4,
+      "oob_accuracy": 0.85213,
+      "max_features": 0.3,
+      "min_samples_leaf": 5,
+      "outer_accuracy": 0.84925
+    },
+    {
+      "fold": 5,
+      "oob_accuracy": 0.85037,
+      "max_features": 0.5,
+      "min_samples_leaf": 5,
+      "outer_accuracy": 0.85525
+    }
+  ],
+  "rf_score": [
+    {
+      "fold": 1,
+      "oob_accuracy": 0.85156,
+      "max_features": 0.3,
+      "min_samples_leaf": 5,
+      "outer_accuracy": 0.85175
+    },
+    {
+      "fold": 2,
+      "oob_accuracy": 0.85094,
+      "max_features": 0.3,
+      "min_samples_leaf": 5,
+      "outer_accuracy": 0.8545
+    },
+    {
+      "fold": 3,
+      "oob_accuracy": 0.85237,
+      "max_features": 0.7,
+      "min_samples_leaf": 3,
+      "outer_accuracy": 0.8585
+    },
+    {
+      "fold": 4,
+      "oob_accuracy": 0.85019,
+      "max_features": 0.5,
+      "min_samples_leaf": 3,
+      "outer_accuracy": 0.85375
+    },
+    {
+      "fold": 5,
+      "oob_accuracy": 0.84844,
+      "max_features": 0.3,
+      "min_samples_leaf": 5,
+      "outer_accuracy": 0.859
+    }
+  ],
+  "rf_score_woe": [
+    {
+      "fold": 1,
+      "oob_accuracy": 0.85269,
+      "max_features": 0.3,
+      "min_samples_leaf": 3,
+      "outer_accuracy": 0.85175
+    },
+    {
+      "fold": 2,
+      "oob_accuracy": 0.85262,
+      "max_features": 0.5,
+      "min_samples_leaf": 5,
+      "outer_accuracy": 0.856
+    },
+    {
+      "fold": 3,
+      "oob_accuracy": 0.85231,
+      "max_features": 0.5,
+      "min_samples_leaf": 5,
+      "outer_accuracy": 0.8595
+    },
+    {
+      "fold": 4,
+      "oob_accuracy": 0.85162,
+      "max_features": 0.5,
+      "min_samples_leaf": 3,
+      "outer_accuracy": 0.85525
+    },
+    {
+      "fold": 5,
+      "oob_accuracy": 0.85013,
+      "max_features": 0.5,
+      "min_samples_leaf": 3,
+      "outer_accuracy": 0.8625
+    }
+  ]
+}

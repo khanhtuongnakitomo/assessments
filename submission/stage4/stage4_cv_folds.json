@@ -1,0 +1,246 @@
+{
+  "folds": {
+    "knn_v2": [
+      {
+        "fold": 1,
+        "outer_accuracy": 0.7855,
+        "inner_cv_accuracy": 0.7865,
+        "params": {
+          "n_neighbors": 35,
+          "p": 1,
+          "weights": "distance",
+          "select__k": 6
+        },
+        "seconds": 30.7
+      },
+      {
+        "fold": 2,
+        "outer_accuracy": 0.7885,
+        "inner_cv_accuracy": 0.77894,
+        "params": {
+          "n_neighbors": 54,
+          "p": 1,
+          "weights": "distance",
+          "select__k": 12
+        },
+        "seconds": 27.3
+      },
+      {
+        "fold": 3,
+        "outer_accuracy": 0.777,
+        "inner_cv_accuracy": 0.77413,
+        "params": {
+          "n_neighbors": 114,
+          "p": 2,
+          "weights": "distance",
+          "select__k": 8
+        },
+        "seconds": 26.1
+      },
+      {
+        "fold": 4,
+        "outer_accuracy": 0.79475,
+        "inner_cv_accuracy": 0.775,
+        "params": {
+          "n_neighbors": 35,
+          "p": 1,
+          "weights": "distance",
+          "select__k": 6
+        },
+        "seconds": 26.0
+      },
+      {
+        "fold": 5,
+        "outer_accuracy": 0.78075,
+        "inner_cv_accuracy": 0.777,
+        "params": {
+          "n_neighbors": 35,
+          "p": 1,
+          "weights": "distance",
+          "select__k": 6
+        },
+        "seconds": 26.5
+      }
+    ],
+    "mlp_v2": [
+      {
+        "fold": 1,
+        "outer_accuracy": 0.7835,
+        "inner_cv_accuracy": 0.78063,
+        "params": {
+          "alpha": 0.007726718477963434,
+          "batch_size": 256,
+          "hidden_layer_sizes": "(64,)",
+          "learning_rate_init": 0.00045598044903929434,
+          "prep__num__scale": "StandardScaler()"
+        },
+        "seconds": 13.8
+      },
+      {
+        "fold": 2,
+        "outer_accuracy": 0.7885,
+        "inner_cv_accuracy": 0.77731,
+        "params": {
+          "alpha": 0.00031489116479568613,
+          "batch_size": 128,
+          "hidden_layer_sizes": "(64, 32)",
+          "learning_rate_init": 0.001806393055544281,
+          "prep__num__scale": "StandardScaler()"
+        },
+        "seconds": 13.9
+      },
+      {
+        "fold": 3,
+        "outer_accuracy": 0.7775,
+        "inner_cv_accuracy": 0.77837,
+        "params": {
+          "alpha": 0.007726718477963434,
+          "batch_size": 256,
+          "hidden_layer_sizes": "(64,)",
+          "learning_rate_init": 0.00045598044903929434,
+          "prep__num__scale": "StandardScaler()"
+        },
+        "seconds": 13.8
+      },
+      {
+        "fold": 4,
+        "outer_accuracy": 0.7825,
+        "inner_cv_accuracy": 0.77775,
+        "params": {
+          "alpha": 0.00234238498471129,
+          "batch_size": 128,
+          "hidden_layer_sizes": "(64, 64, 32)",
+          "learning_rate_init": 0.001215251334398902,
+          "prep__num__scale": "StandardScaler()"
+        },
+        "seconds": 15.7
+      },
+      {
+        "fold": 5,
+        "outer_accuracy": 0.78575,
+        "inner_cv_accuracy": 0.77931,
+        "params": {
+          "alpha": 0.00234238498471129,
+          "batch_size": 128,
+          "hidden_layer_sizes": "(64, 64, 32)",
+          "learning_rate_init": 0.001215251334398902,
+          "prep__num__scale": "StandardScaler()"
+        },
+        "seconds": 15.9
+      }
+    ],
+    "dt_v2": [
+      {
+        "fold": 1,
+        "outer_accuracy": 0.8365,
+        "inner_cv_accuracy": 0.83438,
+        "params": {
+          "min_samples_leaf": 5,
+          "max_depth": 12,
+          "criterion": "entropy",
+          "ccp_alpha": 0.001
+        },
+        "seconds": 2.9
+      },
+      {
+        "fold": 2,
+        "outer_accuracy": 0.8355,
+        "inner_cv_accuracy": 0.83113,
+        "params": {
+          "min_samples_leaf": 5,
+          "max_depth": 12,
+          "criterion": "entropy",
+          "ccp_alpha": 0.001
+        },
+        "seconds": 3.0
+      },
+      {
+        "fold": 3,
+        "outer_accuracy": 0.8305,
+        "inner_cv_accuracy": 0.82844,
+        "params": {
+          "min_samples_leaf": 5,
+          "max_depth": 12,
+          "criterion": "entropy",
+          "ccp_alpha": 0.001
+        },
+        "seconds": 2.9
+      },
+      {
+        "fold": 4,
+        "outer_accuracy": 0.8345,
+        "inner_cv_accuracy": 0.83269,
+        "params": {
+          "min_samples_leaf": 5,
+          "max_depth": 12,
+          "criterion": "entropy",
+          "ccp_alpha": 0.001
+        },
+        "seconds": 3.0
+      },
+      {
+        "fold": 5,
+        "outer_accuracy": 0.835,
+        "inner_cv_accuracy": 0.8285,
+        "params": {
+          "min_samples_leaf": 5,
+          "max_depth": 12,
+          "criterion": "entropy",
+          "ccp_alpha": 0.001
+        },
+        "seconds": 3.0
+      }
+    ]
+  },
+  "fold_accuracy": {
+    "hgb_control": [
+      0.8515,
+      0.85275,
+      0.85725,
+      0.85075,
+      0.8535
+    ],
+    "knn_v2_stage1": [
+      0.72625,
+      0.7285,
+      0.721,
+      0.7175,
+      0.728
+    ],
+    "mlp_v2_stage1": [
+      0.7765,
+      0.776,
+      0.76625,
+      0.773,
+      0.78125
+    ],
+    "dt_v2_stage1": [
+      0.81175,
+      0.80775,
+      0.813,
+      0.8065,
+      0.80375
+    ],
+    "knn_v2": [
+      0.7855,
+      0.7885,
+      0.777,
+      0.79475,
+      0.78075
+    ],
+    "mlp_v2": [
+      0.7835,
+      0.7885,
+      0.7775,
+      0.7825,
+      0.78575
+    ],
+    "dt_v2": [
+      0.8365,
+      0.8355,
+      0.8305,
+      0.8345,
+      0.835
+    ]
+  }
+}

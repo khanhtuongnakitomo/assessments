@@ -1,0 +1,73 @@
+Scenario
+
+This assignment is a practical data analytics project that follows from the data exploration you did in Assignment 2.
+
+You will be acting as a data scientist at a consultant company and you need to make a prediction on a dataset. The dataset can be found below.
+
+You need to build classifiers using the techniques covered in the lectures to predict the class attribute. At the very minimum, you need to produce a classifier for each method we have covered (Decision Tree, K-Nearest Neioghbour, Random Forest, Support Vector Machine and Neural Network). However, if you explore the problem very thoroughly (as you should do in the industry), preprocessing the data, looking at different methods, choosing their best parameters settings and identifying the best classifier in a principled and explainable way, then you should be able to get a better mark.
+
+If  you show 'expert' use (i.e. exploring multiple classifiers, with different settings, choosing the best in a principled way and being able to explain why you built the model the way you did), optimise and test different models, this will attract a better mark. 
+
+You need to write a report describing how you solved the problem and the results you found. This includes individual justifications of your decision making, as well as interpretation of the results you have found. See below for requirements.
+Datasets
+
+Below you will find 3 datasets: a "Loan Dataset" to build and optimise your model (it contains the target values), an "Unknown Dataset" for the final model assessment (it does not have the target values - you need to predict them) and a "Kaggle Submission Sample" which shows you what the file submitted to Kaggle should look like. In particular, you will need to set the column names in your submission file correctly - that is, "row ID" and "Predicted-Loan-Default".
+
+Assignment3-Loan-Dataset.csvDownload Assignment3-Loan-Dataset.csv
+
+Assignment3-Unknown-Dataset.csvDownload Assignment3-Unknown-Dataset.csv
+
+Assignment3-Kaggle-Submission-Sample.csvDownload Assignment3-Kaggle-Submission-Sample.csv
+
+
+Classification task
+
+Build a classifier that classifies the “loan_default” attribute - with 0 if it is No and 1 for Yes.
+
+You can do different data pre-processing and transformations (e.g. grouping values of attributes, converting them to binary, etc.), providing explanations for why you have chosen to do that. You may need to split the training set into training, validation and test sets to accurately set the parameters and evaluate the quality of the classifier.
+
+You can use Python to build classifiers and explain more about your classifier - and be sure that you are producing valid results! You don't need to limit yourself to the classifiers we used in class, but if you do use other classifiers, you need to describe them in your report and make sure you are producing valid results.
+
+A hint: usually it's not a case of having a 'better' classifier that will produce good results. Rather, it's a case of identifying or generating good features that can be used to solve the problem.
+Kaggle Competition
+
+For this assignment, you will use the Kaggle website (kaggle.com) to submit your assignment solution. Go to this link to sign up for the competition on Kaggle: LinkLinks to an external site. . You need to use the link to access the project because it is a private project for students in 31250 only. Sharing the competition with anyone not relevant to the subject is strictly prohibited. To submit to Kaggle you will need to make a Kaggle login using your UTS email address, and set your display name (in My Profile -> Edit Profile -> Display Name) as UTS_31250_xxxx where xxxx is your student ID. Submissions will not be considered if they don't meet these criteria.
+Kaggle Assessment
+
+Kaggle assessment in real-time means that as soon as you submit the file, Kaggle will assess the performance of your classifier and provide you with the result. You can submit multiple times, but Kaggle has a limit for the number of times you can do this per day.
+
+Do not use the measure of performance reported by Kaggle as a measure of your test error in the final competition and optimise to it. This is because Kaggle has two measures: a public measure, which it reports to you, and a private measure, which it keeps hidden. Instead, develop several models and estimate the test error yourself before submitting it to Kaggle. Remember that your estimate of test error is just that: an estimate. The actual private measure will probably be a little bit different.
+Kaggle Submission
+
+The predictions on the unknown set should be submitted as a .csv file to the Kaggle competition here:  Kaggle LinkLinks to an external site.. Submission to Kaggle is mandatory.
+Assignment report
+
+Your report should include the following information:
+
+    A description of the data mining problem;
+    The data preprocessing and transformations you did (if any);
+    How you went about solving the problem;
+    Classification techniques used and summary of the results and parameter settings;
+    The best classifier that you selected - the type, its performance, how it solved the problem (if it makes sense for that type of classifier), and reasons for selecting it; compare at least three different evaluation tools to determine with classifier performed best.
+    Kaggle Submission Score of all models 
+    Best model based on Kaggle score
+    Appendix: Screenshot of your  or copy of Python Code (it will not count as the number of pages)
+    GenAI Statement: clear list of when and how GenAI was used. Provide screenshots of prompts and AI output. Justify each use of AI.
+
+
+
+
+Length
+The task requires a report of around 15 pages (more or less as appropriate), including the information and sections described above. Use Times New Roman or Arial font in 11- or 12-point size.
+Submission format
+
+Submit your report in Adobe PDF (preferred) or Microsoft Word (.doc) format, using the filename:
+(ida_a3_xxx.pdf) or (ida_a3_xxx.doc), where xxx is your student ID.
+
+In addition to the report, you must also submit:
+
+    Python notebook (ida_a3_xxx.ipynb), and
+    The predicted results file (ida_a3_xxx.csv) from the best-performing model at the Kaggle competition.
+
+All files should be submitted as individual files.
+Note: Zipped files are not allowed for submission and will be considered as no submission provided.

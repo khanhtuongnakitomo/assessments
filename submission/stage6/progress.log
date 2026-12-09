@@ -1,0 +1,8 @@
+23:23:54 fold 1/5 done in 118s | scorecard_v2 0.84825 | rf_card2 0.85900 | hgb_card2 0.85600 | flagship_13 0.85175 | hgb_control 0.85150 | RF 0.3/3 | HGB 63/20 | card v2 dropped ['loan_amount', 'income', 'payment_to_income']
+23:25:43 fold 2/5 done in 109s | scorecard_v2 0.84900 | rf_card2 0.86400 | hgb_card2 0.85975 | flagship_13 0.85600 | hgb_control 0.85275 | RF 0.3/3 | HGB 63/20 | card v2 dropped []
+23:27:33 fold 3/5 done in 110s | scorecard_v2 0.84175 | rf_card2 0.85850 | hgb_card2 0.85750 | flagship_13 0.85950 | hgb_control 0.85725 | RF 0.3/3 | HGB 15/100 | card v2 dropped ['monthly_expenses', 'income']
+23:29:22 fold 4/5 done in 109s | scorecard_v2 0.84250 | rf_card2 0.85575 | hgb_card2 0.85750 | flagship_13 0.85525 | hgb_control 0.85075 | RF 0.5/5 | HGB 63/100 | card v2 dropped ['payment_to_income', 'income', 'loan_amount']
+23:31:07 fold 5/5 done in 105s | scorecard_v2 0.84750 | rf_card2 0.86125 | hgb_card2 0.86250 | flagship_13 0.86250 | hgb_control 0.85350 | RF 0.5/5 | HGB 15/20 | card v2 dropped ['income']
+23:31:08 nested comparison done in 9.2 min | winner: rf_card2 (0.85970) | beats flagship 13: True
+23:32:52 final rf_card2: {'max_features': 0.7, 'min_samples_leaf': 5} | unknown default rate 0.356 | 104s | written to submission\submission_14_scorecard2_rf.csv
+23:32:54 STAGE 6 FINISHED in 11.0 min

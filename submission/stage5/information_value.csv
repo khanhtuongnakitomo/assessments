@@ -1,0 +1,26 @@
+,IV,strength,in_scorecard
+credit_score,0.71,very strong,True
+debt_to_income_pct,0.3709,strong,True
+loan_to_income,0.2069,medium,True
+balance_to_loan,0.1573,medium,True
+loan_amount,0.1426,medium,True
+years_employed,0.1275,medium,True
+payment_to_income,0.107,medium,True
+monthly_payment,0.0662,weak,True
+num_prev_loans,0.064,weak,True
+account_balance,0.0578,weak,True
+loan_duration_months,0.0327,weak,True
+income,0.0303,weak,True
+monthly_expenses,0.0201,weak,True
+application_year,0.0052,useless,False
+expense_to_income,0.0042,useless,False
+num_dependents,0.0027,useless,False
+age,0.0026,useless,False
+app_month,0.0017,useless,False
+marital_status,0.0012,useless,False
+region,0.0011,useless,False
+employment_status,0.0008,useless,False
+education_level,0.0003,useless,False
+app_weekday,0.0002,useless,False
+loan_purpose,0.0002,useless,False
+gender,0.0001,useless,False

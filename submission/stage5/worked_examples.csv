@@ -1,0 +1,18 @@
+,Row3561 (low risk),Row11626 (borderline),Row9170 (high risk)
+credit_score,36.0,69.0,36.0
+debt_to_income_pct,55.0,22.0,-16.0
+loan_to_income,44.0,44.0,44.0
+balance_to_loan,47.0,25.0,29.0
+loan_amount,39.0,38.0,39.0
+years_employed,53.0,16.0,44.0
+payment_to_income,38.0,38.0,38.0
+monthly_payment,40.0,38.0,40.0
+num_prev_loans,43.0,43.0,26.0
+account_balance,39.0,34.0,34.0
+loan_duration_months,27.0,43.0,43.0
+income,38.0,39.0,39.0
+monthly_expenses,39.0,39.0,39.0
+TOTAL points,538.0,488.0,435.0
+scorecard P(default),0.148,0.485,0.861
+hybrid forest P(default),0.022,0.5,0.988
+decision,predict repay,predict default,predict default

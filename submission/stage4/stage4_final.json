@@ -1,0 +1,54 @@
+{
+  "knn_v2": {
+    "label": "KNN v2",
+    "final_params": {
+      "n_neighbors": 35,
+      "p": 1,
+      "weights": "distance",
+      "select__k": 6
+    },
+    "final_cv_accuracy": 0.7873,
+    "nested_cv_accuracy": 0.7853,
+    "gain_vs_stage1": 0.06105,
+    "unknown_default_rate": 0.3249,
+    "eligible": true,
+    "candidate_csv": "submission\\stage4\\candidate_knn_v2.csv",
+    "submission_file": "submission\\submission_11_knn_v2.csv",
+    "rows_differing_from_hgb": 2037
+  },
+  "mlp_v2": {
+    "label": "Neural network (MLP) v2",
+    "final_params": {
+      "alpha": 0.00234238498471129,
+      "batch_size": 128,
+      "hidden_layer_sizes": "(64, 64, 32)",
+      "learning_rate_init": 0.001215251334398902,
+      "prep__num__scale": "StandardScaler()"
+    },
+    "final_cv_accuracy": 0.7845,
+    "nested_cv_accuracy": 0.78355,
+    "gain_vs_stage1": 0.00895,
+    "unknown_default_rate": 0.3249,
+    "eligible": true,
+    "candidate_csv": "submission\\stage4\\candidate_mlp_v2.csv",
+    "submission_file": null,
+    "rows_differing_from_hgb": 1868
+  },
+  "dt_v2": {
+    "label": "Decision tree v2 (pruned)",
+    "final_params": {
+      "min_samples_leaf": 5,
+      "max_depth": 12,
+      "criterion": "entropy",
+      "ccp_alpha": 0.001
+    },
+    "final_cv_accuracy": 0.8344,
+    "nested_cv_accuracy": 0.8344,
+    "gain_vs_stage1": 0.02585,
+    "unknown_default_rate": 0.3521,
+    "eligible": true,
+    "candidate_csv": "submission\\stage4\\candidate_dt_v2.csv",
+    "submission_file": "submission\\submission_12_dt_v2.csv",
+    "rows_differing_from_hgb": 698
+  }
+}
