@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- View and update the selected candidate. Changes are stored as you type. -->
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml"
+		fx:controller="com.mycompany.examapp.controller.CandidateController">
+	<padding>
+		<Insets top="12" right="12" bottom="12" left="12"/>
+	</padding>
+	<Label fx:id="idLbl" style="-fx-font-weight: bold;"/>
+	<VBox spacing="6" style="-fx-border-color: #666666; -fx-padding: 10;">
+		<Label text="Name" style="-fx-font-weight: bold;"/>
+		<Label text="Family name:"/>
+		<TextField fx:id="familyTf" prefWidth="280"/>
+		<Label text="Middle name:"/>
+		<TextField fx:id="middleTf" prefWidth="280"/>
+		<Label text="Given name:"/>
+		<TextField fx:id="givenTf" prefWidth="280"/>
+	</VBox>
+	<VBox spacing="6" style="-fx-border-color: #666666; -fx-padding: 10;">
+		<Label text="Scores" style="-fx-font-weight: bold;"/>
+		<Label text="Subject 1 (x2):"/>
+		<TextField fx:id="score1Tf" prefWidth="120"/>
+		<Label text="Subject 2 (x1):"/>
+		<TextField fx:id="score2Tf" prefWidth="120"/>
+		<Label text="Subject 3 (x1):"/>
+		<TextField fx:id="score3Tf" prefWidth="120"/>
+		<Label text="Average:"/>
+		<TextField fx:id="averageTf" editable="false" prefWidth="120"/>
+	</VBox>
+</VBox>

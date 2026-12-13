@@ -1,0 +1,494 @@
+{
+  "experiment": "stage3b",
+  "seed": 42,
+  "cutoff": 0.5,
+  "required_net": 100,
+  "gate_reference": "reference",
+  "historical_hgb_v3_accuracy": 0.85495,
+  "rows": 20000,
+  "unknown_rows": 15000,
+  "variants": {
+    "catboost": [
+      "shallow",
+      "medium"
+    ],
+    "band_svm": [
+      "main",
+      "interactions"
+    ]
+  },
+  "versions": {
+    "catboost": "1.2.10",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3"
+  },
+  "outer_folds": [
+    {
+      "fold": 1,
+      "family": "reference",
+      "selected": "reference",
+      "inner_accuracy": {},
+      "metrics": {
+        "accuracy": 0.8515,
+        "precision": 0.83298392732355,
+        "recall": 0.7705235940530059,
+        "f1": 0.8005372733378107,
+        "roc_auc": 0.8617602392332016,
+        "confusion": [
+          [
+            2214,
+            239
+          ],
+          [
+            355,
+            1192
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 1,
+      "family": "catboost",
+      "selected": "medium",
+      "inner_accuracy": {
+        "shallow": 0.84275,
+        "medium": 0.84575
+      },
+      "metrics": {
+        "accuracy": 0.845,
+        "precision": 0.8275618374558303,
+        "recall": 0.7569489334195216,
+        "f1": 0.7906819716407832,
+        "roc_auc": 0.8637956609468084,
+        "confusion": [
+          [
+            2209,
+            244
+          ],
+          [
+            376,
+            1171
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 1,
+      "family": "band_svm",
+      "selected": "main",
+      "inner_accuracy": {
+        "main": 0.841,
+        "interactions": 0.829
+      },
+      "metrics": {
+        "accuracy": 0.8415,
+        "precision": 0.8235294117647058,
+        "recall": 0.751131221719457,
+        "f1": 0.7856659905341447,
+        "roc_auc": 0.8612376808103529,
+        "confusion": [
+          [
+            2204,
+            249
+          ],
+          [
+            385,
+            1162
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "family": "reference",
+      "selected": "reference",
+      "inner_accuracy": {},
+      "metrics": {
+        "accuracy": 0.85275,
+        "precision": 0.8392351274787535,
+        "recall": 0.7659987071751778,
+        "f1": 0.8009462656302805,
+        "roc_auc": 0.8609501814460927,
+        "confusion": [
+          [
+            2226,
+            227
+          ],
+          [
+            362,
+            1185
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "family": "catboost",
+      "selected": "shallow",
+      "inner_accuracy": {
+        "shallow": 0.84225,
+        "medium": 0.841
+      },
+      "metrics": {
+        "accuracy": 0.84975,
+        "precision": 0.8452554744525548,
+        "recall": 0.7485455720749838,
+        "f1": 0.7939664038395612,
+        "roc_auc": 0.8591466565615866,
+        "confusion": [
+          [
+            2241,
+            212
+          ],
+          [
+            389,
+            1158
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "family": "band_svm",
+      "selected": "main",
+      "inner_accuracy": {
+        "main": 0.8375,
+        "interactions": 0.82225
+      },
+      "metrics": {
+        "accuracy": 0.84875,
+        "precision": 0.8427947598253275,
+        "recall": 0.7485455720749838,
+        "f1": 0.7928791509756933,
+        "roc_auc": 0.8570664365969036,
+        "confusion": [
+          [
+            2237,
+            216
+          ],
+          [
+            389,
+            1158
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "family": "reference",
+      "selected": "reference",
+      "inner_accuracy": {},
+      "metrics": {
+        "accuracy": 0.85725,
+        "precision": 0.8417366946778712,
+        "recall": 0.7769877181641888,
+        "f1": 0.8080672268907563,
+        "roc_auc": 0.8604033792638381,
+        "confusion": [
+          [
+            2227,
+            226
+          ],
+          [
+            345,
+            1202
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "family": "catboost",
+      "selected": "medium",
+      "inner_accuracy": {
+        "shallow": 0.83575,
+        "medium": 0.8385
+      },
+      "metrics": {
+        "accuracy": 0.85125,
+        "precision": 0.8484626647144948,
+        "recall": 0.7491919844861021,
+        "f1": 0.7957432200480604,
+        "roc_auc": 0.8566724755065562,
+        "confusion": [
+          [
+            2246,
+            207
+          ],
+          [
+            388,
+            1159
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "family": "band_svm",
+      "selected": "main",
+      "inner_accuracy": {
+        "main": 0.837,
+        "interactions": 0.8305
+      },
+      "metrics": {
+        "accuracy": 0.84675,
+        "precision": 0.842375366568915,
+        "recall": 0.7427278603749192,
+        "f1": 0.7894194434902095,
+        "roc_auc": 0.8559781026148738,
+        "confusion": [
+          [
+            2238,
+            215
+          ],
+          [
+            398,
+            1149
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "family": "reference",
+      "selected": "reference",
+      "inner_accuracy": {},
+      "metrics": {
+        "accuracy": 0.85075,
+        "precision": 0.8476190476190476,
+        "recall": 0.7483829236739974,
+        "f1": 0.7949158364823085,
+        "roc_auc": 0.8589150327210847,
+        "confusion": [
+          [
+            2246,
+            208
+          ],
+          [
+            389,
+            1157
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "family": "catboost",
+      "selected": "medium",
+      "inner_accuracy": {
+        "shallow": 0.848,
+        "medium": 0.84975
+      },
+      "metrics": {
+        "accuracy": 0.84475,
+        "precision": 0.8469617404351087,
+        "recall": 0.7302716688227684,
+        "f1": 0.7843001042028482,
+        "roc_auc": 0.8572004310094878,
+        "confusion": [
+          [
+            2250,
+            204
+          ],
+          [
+            417,
+            1129
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "family": "band_svm",
+      "selected": "main",
+      "inner_accuracy": {
+        "main": 0.84025,
+        "interactions": 0.82975
+      },
+      "metrics": {
+        "accuracy": 0.83975,
+        "precision": 0.837434750186428,
+        "recall": 0.7263906856403622,
+        "f1": 0.7779702112919986,
+        "roc_auc": 0.8529153764321734,
+        "confusion": [
+          [
+            2236,
+            218
+          ],
+          [
+            423,
+            1123
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 5,
+      "family": "reference",
+      "selected": "reference",
+      "inner_accuracy": {},
+      "metrics": {
+        "accuracy": 0.8535,
+        "precision": 0.8478260869565217,
+        "recall": 0.7567917205692108,
+        "f1": 0.7997265892002734,
+        "roc_auc": 0.8686296154547687,
+        "confusion": [
+          [
+            2244,
+            210
+          ],
+          [
+            376,
+            1170
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 5,
+      "family": "catboost",
+      "selected": "medium",
+      "inner_accuracy": {
+        "shallow": 0.837,
+        "medium": 0.838
+      },
+      "metrics": {
+        "accuracy": 0.84925,
+        "precision": 0.8429090909090909,
+        "recall": 0.7496765847347995,
+        "f1": 0.7935638479972612,
+        "roc_auc": 0.8664735136867653,
+        "confusion": [
+          [
+            2238,
+            216
+          ],
+          [
+            387,
+            1159
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 5,
+      "family": "band_svm",
+      "selected": "main",
+      "inner_accuracy": {
+        "main": 0.8295,
+        "interactions": 0.818
+      },
+      "metrics": {
+        "accuracy": 0.8415,
+        "precision": 0.8387815750371471,
+        "recall": 0.7302716688227684,
+        "f1": 0.780774550484094,
+        "roc_auc": 0.864904145725067,
+        "confusion": [
+          [
+            2237,
+            217
+          ],
+          [
+            417,
+            1129
+          ]
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "reference": {
+      "accuracy": 0.85315,
+      "precision": 0.8417901938426454,
+      "recall": 0.7637398163713953,
+      "f1": 0.800867855447827,
+      "roc_auc": 0.8620599628438375,
+      "confusion": [
+        [
+          11157,
+          1110
+        ],
+        [
+          1827,
+          5906
+        ]
+      ],
+      "fixed": 0,
+      "regressed": 0,
+      "net": 0,
+      "gain": 0.0,
+      "eligible": false,
+      "fold_net": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "catboost": {
+      "accuracy": 0.848,
+      "precision": 0.8421052631578947,
+      "recall": 0.7469287469287469,
+      "f1": 0.7916666666666666,
+      "roc_auc": 0.8604204010235597,
+      "confusion": [
+        [
+          11184,
+          1083
+        ],
+        [
+          1957,
+          5776
+        ]
+      ],
+      "fixed": 347,
+      "regressed": 450,
+      "net": -103,
+      "gain": -0.00515,
+      "eligible": false,
+      "fold_net": [
+        -26,
+        -12,
+        -24,
+        -24,
+        -17
+      ]
+    },
+    "band_svm": {
+      "accuracy": 0.84365,
+      "precision": 0.8368929198361615,
+      "recall": 0.7398163713953188,
+      "f1": 0.7853661884823941,
+      "roc_auc": 0.85836360640392,
+      "confusion": [
+        [
+          11152,
+          1115
+        ],
+        [
+          2012,
+          5721
+        ]
+      ],
+      "fixed": 468,
+      "regressed": 658,
+      "net": -190,
+      "gain": -0.0095,
+      "eligible": false,
+      "fold_net": [
+        -40,
+        -16,
+        -42,
+        -44,
+        -48
+      ]
+    }
+  },
+  "elapsed_s": 718.98,
+  "exported_csvs": []
+}

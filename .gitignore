@@ -4,3 +4,11 @@ __pycache__/
 .venv/
 .DS_Store
 Thumbs.db
+.jupyter-agent-bridge/
+.env
+.env.*
+*.class
+out/
+.vscode/
+.idea/
+DataAnalytics/Assignment3/preview.ipynb

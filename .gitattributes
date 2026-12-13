@@ -1,0 +1,4 @@
+# Keep datasets, predictions and the submitted notebook byte-for-byte.
+*.csv -text whitespace=cr-at-eol
+*.ipynb -text whitespace=cr-at-eol
+*.cmd text eol=crlf

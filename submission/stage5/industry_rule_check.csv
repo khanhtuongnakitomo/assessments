@@ -1,9 +1,0 @@
-variable,threshold,window,rule,rows_below,rate_below,rows_above,rate_above,nearest_learned_cut
-debt_to_income_pct,36.0,2.0,28/36 rule: total DTI above 36% is a common warning line,729,0.361,721,0.479,34.945
-debt_to_income_pct,43.0,2.0,43% DTI: US qualified-mortgage limit,551,0.475,492,0.439,44.985
-credit_score,580.0,20.0,FICO 'poor' below 580,1156,0.734,1414,0.417,580.5
-credit_score,670.0,20.0,FICO 'good' from 670,1742,0.223,1711,0.229,649.5
-credit_score,740.0,20.0,FICO 'very good' from 740,1172,0.231,938,0.213,649.5
-years_employed,2.0,1.0,lenders often want 2 years in a job,2736,0.512,2256,0.363,1.95
-loan_to_income,0.5,0.05,loan above half of income,666,0.375,583,0.377,0.439
-age,25.0,2.0,young-borrower risk,646,0.365,671,0.383,46.5

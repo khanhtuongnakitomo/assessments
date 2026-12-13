@@ -1,0 +1,55 @@
+{
+  "winner": "rf_card2",
+  "description": "Scorecard v2 -> Random Forest (points + WoE + raw columns)",
+  "beats_flagship_13": true,
+  "written_to": "reproduce\\submission_14_scorecard2_rf.csv",
+  "final_params": {
+    "max_features": 0.7,
+    "min_samples_leaf": 5
+  },
+  "final_selection_score": 0.85985,
+  "nested_cv_accuracy": 0.8597,
+  "nested_cv_correct": 17194,
+  "unknown_default_rate": 0.3565,
+  "rows_differing_from_submission_7_hgb": 535,
+  "rows_differing_from_submission_13_scorecard_rf": 303,
+  "scorecard_v2_variables": [
+    "credit_score_x_debt_to_income_pct",
+    "credit_score",
+    "debt_to_income_pct",
+    "loan_to_income",
+    "balance_to_loan",
+    "years_employed",
+    "monthly_payment",
+    "num_prev_loans",
+    "account_balance",
+    "loan_duration_months"
+  ],
+  "scorecard_v2_dropped_for_negative_weight": [
+    "income",
+    "payment_to_income",
+    "loan_amount"
+  ],
+  "scorecard_v2_shapes": {
+    "age": "not monotone (bins kept)",
+    "income": "risk falls",
+    "credit_score": "risk falls",
+    "loan_amount": "risk rises",
+    "debt_to_income_pct": "risk rises",
+    "num_dependents": "not monotone (bins kept)",
+    "years_employed": "risk falls",
+    "account_balance": "risk falls",
+    "num_prev_loans": "risk rises",
+    "monthly_expenses": "risk falls",
+    "application_year": "not monotone (bins kept)",
+    "loan_duration_months": "risk rises",
+    "loan_to_income": "risk rises",
+    "expense_to_income": "not monotone (bins kept)",
+    "monthly_payment": "risk rises",
+    "payment_to_income": "risk rises",
+    "balance_to_loan": "risk falls",
+    "app_month": "not monotone (bins kept)",
+    "app_weekday": "not monotone (bins kept)"
+  },
+  "scorecard_v2_only_unknown_default_rate": 0.3444
+}

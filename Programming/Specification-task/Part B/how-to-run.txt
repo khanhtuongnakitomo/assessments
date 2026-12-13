@@ -1,0 +1,17 @@
+HOW TO RUN  (needs Java JDK 17 or newer; JavaFX is already in the lib folder)
+
+Easiest (Windows): open a terminal in this folder and type
+   .\run
+
+By hand, in a terminal opened in this folder:
+
+1. Compile
+   javac --module-path lib --add-modules javafx.controls,javafx.fxml
+         questionbank/*.java questionbank/model/*.java questionbank/controller/*.java
+   (type it as one line)
+
+2. Run
+   java --module-path lib --add-modules javafx.controls,javafx.fxml questionbank.Launcher
+
+3. In the window, press Load. It fills everything from data/questions.txt
+   (course, topics, CLOs and questions), so nothing has to be typed.

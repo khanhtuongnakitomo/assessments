@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan default analysis</title>
+<meta name="claude:search" content="A full write-up of a loan-default classification project: data, preprocessing, fourteen Kaggle submissions, the scorecard-plus-random-forest final model and its evaluation. Each section has a notes box where the reader saves their own insights. Plain white report with hairline rules, small charts and tables, like a research memo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm research memo for a marker and for the student who wrote it.
+   IDEA: an annotated lab notebook - findings printed, the margin left for the reader's own notes.
+   PICTURE: the step-shaped default-rate curves and the credit x DTI grid, drawn plainly.
+   COLOUR and TYPE: white ground, black ink, greys, one teal accent for data marks and links; Inter only.
+   LAYOUT: one 860px reading column, sticky section links, hairlines between sections, notes under each. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181b,#e8eaec);--mute:light-dark(#5d636b,#9aa1a9);
+--faint:light-dark(#8a9099,#6f767e);--rule:light-dark(#e3e5e8,#2a2e33);--acc:light-dark(#0b5d63,#5fb8bd);
+--accs:light-dark(rgba(11,93,99,.10),rgba(95,184,189,.14));--field:light-dark(#ffffff,#181b1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:48px 0 28px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:700;margin:0 0 12px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.2;font-weight:600;margin:0 0 6px;text-wrap:balance}
+h3{font-size:16px;font-weight:600;margin:28px 0 8px}
+p{margin:0 0 14px}.lede{font-size:17px;color:var(--mute);max-width:68ch}
+.meta{font-size:13px;color:var(--faint)}
+a{color:var(--acc)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav.toc .scroll{display:flex;gap:18px;padding:10px 0;white-space:nowrap}
+nav.toc a{font-size:13px;color:var(--mute);text-decoration:none}nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink)}
+@media(max-width:900px){nav.toc{position:static}}
+section{padding:44px 0 36px;border-bottom:1px solid var(--rule)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:28px 0 8px;border-top:1px solid var(--rule);padding-top:18px}
+.kpi b{display:block;font-size:clamp(24px,3.4vw,32px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ol,ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left;color:var(--mute);font-size:13px}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.hi td{font-weight:600}
+.scroll{overflow-x:auto}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}
+.cap{font-size:13px;color:var(--mute);margin-top:4px}
+.fig{position:relative;min-height:260px;margin:10px 0 4px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.tall{min-height:430px}
+svg text{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.bars{margin:8px 0 14px}.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.bar .t{height:10px;background:var(--rule)}.bar .t i{display:block;height:100%;background:var(--acc)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.bar .t i.g{background:var(--faint)}
+.heat td{text-align:center;padding:9px 4px}.heat th{text-align:center}.heat td:first-child,.heat th:first-child{text-align:left}
+.cm td{text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+/* notes */
+.notes{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px}
+.notes h4{font-size:13px;font-weight:600;margin:0 0 8px;color:var(--mute)}
+.note{padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.note p{margin:0 0 4px;white-space:pre-wrap}
+.note .row{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--faint)}
+.note .row button{all:unset;cursor:pointer;color:var(--mute);font-size:12px;padding:4px 0}
+.note .row button:hover,.note .row button:focus-visible{color:var(--ink);text-decoration:underline}
+textarea{width:100%;min-height:76px;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:10px;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.act{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.btn{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;cursor:pointer;border:1px solid var(--rule);background:transparent;color:var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme=dark] .btn.p{color:#0d1112}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p{color:#0d1112}}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.st{font-size:13px;color:var(--faint)}
+#store{font-size:13px;color:var(--faint);margin-top:10px}
+footer{padding:28px 0 60px;font-size:13px;color:var(--faint)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:no-preference){.note{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(3px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<p class="meta">31250 Introduction to Data Analytics · Assignment 3 · student 26226403 · analysis as of 10 December 2026</p>
+<h1>A scorecard feeding a random forest predicts loan default best: 0.860 in cross-validation</h1>
+<p class="lede">The full data mining record of the project, from the raw data to the final model, written up section by section. Under each section is a notes box: save your own insights there, and they will be gathered into the report.</p>
+<p id="store">Connecting to note storage…</p>
+<div class="kpis">
+<div class="kpi"><b>0.8597</b><span>best 5-fold CV accuracy (submission 14)</span></div>
+<div class="kpi"><b>0.86123</b><span>Kaggle public, submission 14</span></div>
+<div class="kpi"><b>0.86200</b><span>best Kaggle public (HGB, submission 7)</span></div>
+<div class="kpi"><b>14</b><span>models submitted, all 5 required families</span></div>
+</div>
+</header>
+</div>
+<nav class="toc"><div class="wrap"><div class="scroll">
+<a href="#summary">Summary</a><a href="#problem">Problem</a><a href="#data">Data</a><a href="#steps">Risk steps</a><a href="#prep">Preprocessing</a><a href="#approach">Approach</a><a href="#models">All models</a><a href="#best">Best model</a><a href="#scorecard">Scorecard</a><a href="#fairness">Fairness</a><a href="#kaggle">Kaggle</a><a href="#limits">Limits</a><a href="#general">Your notes</a>
+</div></div></nav>
+<div class="wrap">
+
+<section id="summary" data-n="Summary">
+<h2>Summary: how the data is represented matters more than which algorithm</h2>
+<ol>
+<li><b>Default is driven by a few financial variables with sharp steps.</b> Credit score, debt-to-income (DTI), loan size relative to income or balance, years employed and previous loans carry almost all the signal. Default jumps from 26% to 48% between 34% and 35% DTI.</li>
+<li><b>Models that handle steps win.</b> Tree models reach 0.83–0.86; tuned KNN and MLP stall near 0.78–0.79, because a smooth distance or activation fits a step badly.</li>
+<li><b>The final model is a credit scorecard whose points feed a random forest</b> (submission 14). It is the best by nested CV (17,194 of 20,000 correct, 0.8597). It beats the best boosting model in all five folds (McNemar p &lt; 0.001), and every prediction can be explained through the scorecard's points.</li>
+<li><b>Credit score and DTI interact.</b> Applicants with credit ≤ 580 and DTI above 35% default 86–88% of the time, far more than the two effects added together would predict.</li>
+<li><b>Demographics carry no signal</b> (information value ≤ 0.005). Gender is left out of the final model.</li>
+<li><b>About 0.86 is the ceiling.</b> Fourteen models, five families and three feature generations all stop near it. The remaining errors look like label noise.</li>
+</ol>
+</section>
+
+<section id="problem" data-n="Problem">
+<h2>The problem: a yes/no decision on 15,000 loan applicants</h2>
+<p>Acting as a consultant to a lender, the task is to predict <code>loan_default</code> (1 = the loan defaulted, 0 = repaid) from 19 attributes of the applicant and the loan. It is a supervised binary classification problem.</p>
+<table class="stack"><thead><tr><th>Set</th><th class="n">Rows</th><th>Target</th><th>Use</th></tr></thead><tbody>
+<tr><td>Loan dataset</td><td class="n">20,000</td><td>given</td><td>training, tuning and cross-validation</td></tr>
+<tr><td>Unknown dataset</td><td class="n">15,000</td><td>hidden</td><td>predictions submitted to Kaggle (about 70% public, 30% private)</td></tr>
+</tbody></table>
+<p><b>Inputs.</b> Numeric: age, income, credit score, loan amount, DTI %, dependents, years employed, account balance, previous loans, monthly expenses, loan duration, application year. Categorical: gender, employment status, education, loan purpose, region, marital status. Plus the application date.</p>
+<p><b>Output.</b> One 0/1 label per unknown row, in the format <code>row ID, Predicted-Loan-Default</code>, ids Row0 to Row14999.</p>
+<p><b>Measure.</b> Kaggle scores behave like accuracy. 38.7% of the labelled loans defaulted (7,733 of 20,000), so always predicting "repay" already scores 0.613. That is the floor every model must beat.</p>
+</section>
+
+<section id="data" data-n="Data">
+<h2>The data: clean ranges, scattered gaps, and a train set that matches the unknown set</h2>
+<p>No impossible values were found: ages run from 18 to 74, credit scores from 315 to 850, DTI from 1% to 93.5%. The unknown set has the same averages as the training set (for example credit score 649.8 vs 649.4, DTI 28.4% vs 28.7%), so a model trained on one should carry over to the other.</p>
+<h3>Missing values, and whether missing means riskier</h3>
+<div class="scroll"><table><thead><tr><th>Column</th><th class="n">Missing (train)</th><th class="n">Missing (unknown)</th><th class="n">Default when missing</th><th class="n">Default when present</th></tr></thead><tbody id="missT"></tbody></table></div>
+<p class="cap">Missing account balance signals risk (47.7% vs 38.0%), missing years employed signals safety (31.1% vs 39.3%). The other gaps look random. That is why later stages keep "missing" as its own value instead of filling it in.</p>
+<h3>Linear correlation with default</h3>
+<div class="bars" id="corrB"></div>
+<p class="cap">Pearson correlation with the 0/1 target. Credit score and DTI dominate; age, dependents and expenses are near zero. Correlation only measures straight-line effects, so the step shapes in the next section matter more.</p>
+<h3>Oddities to mention in the report</h3>
+<ul>
+<li><b>Units.</b> Monthly expenses × 12 is usually larger than income, so the "annual or monthly" income in the attribute sheet is ambiguous. Expense-to-income ratios were built without the ×12 and turned out to be useless (information value 0.004).</li>
+<li><code>application_year</code> repeats the year of <code>application_date</code>; the date was dropped and month and weekday were tested (no signal).</li>
+<li>Longer loans are riskier: 60 and 84 months default 44.6% and 43.5% of the time, against 32–36% for 12–48 months.</li>
+</ul>
+</section>
+
+<section id="steps" data-n="Risk steps">
+<h2>Risk rises in steps, not slopes, at round-number thresholds</h2>
+<p>Plotting the default rate across each financial variable shows flat plateaus separated by sudden jumps. This one observation shaped the whole project: models that can draw steps (trees, banded scorecards) beat models that draw smooth curves.</p>
+<div class="two">
+<div><h3>Credit score</h3><div class="fig" id="figCredit"><svg></svg></div><p class="cap">Default rate per 25-point band (bands under 50 rows hidden). Plateaus near 71%, 43% and 22%, with jumps at about 580 and 650.</p></div>
+<div><h3>Debt-to-income %</h3><div class="fig" id="figDti"><svg></svg></div><p class="cap">Default rate per 5-point band. Flat near 29% up to 35%, then 46%, then 68% above 45%.</p></div>
+</div>
+<h3>The learned breakpoints match common lending rules</h3>
+<table class="stack"><thead><tr><th>Lending rule</th><th>Learned cut</th><th class="n">Default just below</th><th class="n">Default just above</th><th>Stable in folds</th></tr></thead><tbody>
+<tr><td>FICO "poor" below 580</td><td>credit 580</td><td class="n">73.4%</td><td class="n">41.7%</td><td>5 of 5</td></tr>
+<tr><td>DTI above 36% is a warning line</td><td>DTI 35%</td><td class="n">36.1%</td><td class="n">47.9%</td><td>5 of 5</td></tr>
+<tr><td>43% DTI mortgage limit</td><td>DTI 45%</td><td class="n">32.9%</td><td class="n">67.8%</td><td>5 of 5</td></tr>
+<tr><td>Two years in the job</td><td>1.9 years</td><td class="n">51.2%</td><td class="n">36.3%</td><td>5 of 5</td></tr>
+<tr><td>FICO "good" from 670</td><td>credit 650</td><td class="n">55.0%</td><td class="n">22.3%</td><td>5 of 5</td></tr>
+</tbody></table>
+<p class="cap">Rows within a small window either side of the industry threshold (from <code>industry_rule_check.csv</code>); the 650 and 45% rows compare all rows below and above (<code>breakpoint_stability.csv</code>). "Stable" counts the folds whose own trees chose the same cut.</p>
+</section>
+
+<section id="prep" data-n="Preprocessing">
+<h2>Preprocessing: from filling gaps to building risk bands</h2>
+<table class="stack"><thead><tr><th>Step</th><th>What was done</th><th>Why</th></tr></thead><tbody>
+<tr><td>Baseline (Stage 1)</td><td>Drop the date; median-impute and standardise numbers; fill missing categories as "Missing" and one-hot encode</td><td>A fair, simple starting point for all five required models</td></tr>
+<tr><td>Ratio features (Stage 2)</td><td>loan/income, payment/income, balance/loan, monthly payment (loan ÷ duration), expense/income</td><td>A tree needs many splits to express "a large loan for this income" but only one on a ratio</td></tr>
+<tr><td>Missing flags (Stage 2)</td><td>One 0/1 flag per column with gaps</td><td>Imputing hides that missing balance and missing employment carry risk</td></tr>
+<tr><td>Date parts (Stage 2)</td><td>Application month and weekday</td><td>Cheap to test; they proved useless</td></tr>
+<tr><td>Feature selection (Stage 4)</td><td>KNN keeps 6 features chosen by mutual information</td><td>45 one-hot columns drown the distance; KNN gained +0.061</td></tr>
+<tr><td>Risk bands and WoE (Stages 3B, 5, 6)</td><td>Each variable cut into up to 6 bins at its breakpoints; each bin coded by its weight of evidence, missing as its own bin</td><td>Matches the step-shaped risk; turns every variable into the same log-odds scale</td></tr>
+<tr><td>Monotone, round bands (Stage 6)</td><td>Neighbouring bins merged until risk only rises or only falls; cuts moved to round numbers such as 580 and 35%</td><td>Removes noise splits and makes the bands readable to a credit officer</td></tr>
+<tr><td>Credit × DTI cells (Stage 6)</td><td>20 cells, one per credit band and DTI band, each with its own WoE</td><td>The two variables interact; an additive scorecard cannot see it</td></tr>
+<tr><td>Fairness (Stage 5 on)</td><td>Gender removed from the scorecard and the final model</td><td>Protected attribute in lending, and no signal (IV 0.0001)</td></tr>
+</tbody></table>
+<p class="cap">Every learned step (bins, WoE, weights, imputation) is fitted inside the training folds only, so no label from a test fold leaks into its own prediction.</p>
+</section>
+
+<section id="approach" data-n="Approach">
+<h2>Approach: six stages, each one built on the evidence of the last</h2>
+<ol>
+<li><b>Baseline.</b> The five required families, untuned, on an 80/20 hold-out. Trees won; KNN, SVM and MLP lagged.</li>
+<li><b>Features and boosting.</b> Ratios and missing flags; RF v2, HistGradientBoosting and XGBoost tuned with randomised search on stratified 5-fold CV (seed 42). HGB became the model to beat (0.8535).</li>
+<li><b>Interpretable challengers.</b> EBM, an HGB with income repair and risk bands, CatBoost and a linear SVM on risk-band indicators. None beat HGB, but the band SVM showed that a linear model jumps from 0.79 to 0.84 once it sees the steps.</li>
+<li><b>Tuned required families.</b> KNN, MLP and Decision Tree with nested CV (tuning inside each training fold).</li>
+<li><b>Flagship.</b> A credit scorecard computed out-of-fold and fed into a random forest. The first model to beat HGB significantly.</li>
+<li><b>Final model.</b> Scorecard v2 with monotone bands and the credit × DTI cells, fed into a random forest.</li>
+</ol>
+<h3>Rules that kept the results honest</h3>
+<ul>
+<li>Models are chosen on 5-fold CV over all 20,000 rows, never on the public leaderboard, whose noise (about ±0.006) is larger than the gaps between the top models.</li>
+<li>Each stage fixed its submission rule before running (for example, beat the reference by at least 0.005, or by 100 correct rows).</li>
+<li>Paired McNemar tests on the rows where two models disagree decide whether a gain is real.</li>
+<li>No voting or blending of different models, and no seed averaging. The one exception, approved for the flagship, is the scorecard feeding the forest.</li>
+<li>Finished stages were frozen in the notebook so Run All cannot rewrite the record.</li>
+</ul>
+</section>
+
+<section id="models" data-n="All models">
+<h2>All fourteen submissions, ranked by stage</h2>
+<div class="fig tall" id="figModels"><svg></svg></div>
+<p class="cap">Hollow mark: validation accuracy (hold-out for models 1, 2, 4 and 5, 5-fold CV otherwise). Filled mark: Kaggle public score. The two agree closely. Kaggle is higher than validation for 11 of the 14, by up to 0.010; only the smooth-boundary models (SVM, MLP, KNN v2) score lower.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>Model</th><th>Main settings</th><th class="n">Validation</th><th class="n">Kaggle public</th></tr></thead><tbody id="modelT"></tbody></table></div>
+<p class="cap">Also tested, not submitted: EBM 0.8486, HGB v3 0.8550, MLP v2 0.7836, scorecard alone 0.8466, scorecard v2 → HGB 0.8587 (all 5-fold CV).</p>
+</section>
+
+<section id="best" data-n="Best model">
+<h2>The best classifier: scorecard v2 feeding a random forest</h2>
+<p><b>How it works.</b> First, a credit scorecard turns each applicant into points: every variable is cut into risk bands, each band earns points, and the total (scaled so 600 points means odds of 50 to 1 against default, and every 20 points doubles the odds) summarises the risk. Then a 400-tree random forest receives those points, the band codes and the raw columns, and corrects the scorecard where risk is not additive. The points for the forest's training rows are computed out-of-fold, so the forest never sees a score produced from its own labels.</p>
+<p><b>Settings.</b> 400 trees, max_features 0.7, min_samples_leaf 5, threshold 0.5, chosen by out-of-bag accuracy (0.8599). The scorecard keeps 10 variables, all with positive weights.</p>
+<h3>Compared on five measures (nested 5-fold CV, same 20,000 rows)</h3>
+<div class="scroll"><table><thead><tr><th>Model</th><th class="n">Correct</th><th class="n">Accuracy</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">ROC-AUC</th><th class="n">Rows vs 14</th></tr></thead><tbody id="bestT"></tbody></table></div>
+<p class="cap">"Rows vs 14" is how many fewer of the 20,000 rows each model gets right. Exact McNemar tests on the rows where two models disagree: 14 vs 13 p = 0.014, 14 vs HGB 7 p &lt; 0.001, 13 vs HGB 7 p = 0.0099.</p>
+<div class="two">
+<div><h3>Accuracy in each fold</h3><div class="fig" id="figFolds"><svg></svg></div><p class="cap">Submission 14 beats HGB in all five folds and the first flagship (13) in three.</p></div>
+<div><h3>Confusion matrix, submission 14</h3>
+<table class="cm"><thead><tr><th></th><th class="n">Predicted repay</th><th class="n">Predicted default</th></tr></thead><tbody>
+<tr><td>Repaid</td><td>11,187</td><td>1,080</td></tr><tr><td>Defaulted</td><td>1,726</td><td>6,007</td></tr></tbody></table>
+<p class="cap">Out-of-fold over 20,000 rows. Of every 100 applicants flagged as defaulters, 85 do default (precision 0.848); 78% of actual defaults are caught (recall 0.777). Missed defaults outnumber false alarms 1,726 to 1,080, so a lender who fears losses more than lost customers could lower the threshold.</p></div>
+</div>
+<h3>Why this model, not HGB</h3>
+<ul>
+<li>It is better than HGB on all five measures, and the accuracy gain is statistically significant (+131 rows, p &lt; 0.001).</li>
+<li>It explains itself: every applicant has a points breakdown a credit officer can read, and the forest only adjusts it.</li>
+<li>It encodes known lending logic (credit, DTI, employment) instead of learning it from scratch.</li>
+</ul>
+</section>
+
+<section id="scorecard" data-n="Scorecard">
+<h2>Inside the scorecard: credit score and DTI together carry the decision</h2>
+<h3>Information value of each variable</h3>
+<div class="bars" id="ivB"></div>
+<p class="cap">Information value (IV) measures how well a variable's bands separate defaulters from repayers: under 0.02 is useless, 0.1–0.3 medium, above 0.3 strong. Teal: kept in the scorecard. Grey: dropped (useless, or a negative weight in v2).</p>
+<h3>Default rate by credit band and DTI band</h3>
+<div class="scroll"><table class="heat"><thead><tr><th>Credit score</th><th>DTI ≤ 12%</th><th>12–35%</th><th>35–45%</th><th>&gt; 45%</th></tr></thead><tbody id="heatT"></tbody></table></div>
+<p class="cap">Each cell's default rate on all 20,000 rows. Low DTI barely helps a poor credit score (63–66%), but a DTI above 35% pushes it to 86–88%. Even a credit score above 662 defaults 51% of the time at DTI above 45%. This interaction is the scorecard's heaviest variable.</p>
+<h3>What the final forest relies on</h3>
+<div class="bars" id="impB"></div>
+<p class="cap">Drop in held-out accuracy when the column is shuffled. The scorecard points dominate (0.320, bar not to scale); the credit × DTI cell code is second (0.0063).</p>
+<h3>Three worked applicants</h3>
+<div class="scroll"><table><thead><tr><th>Points from</th><th class="n">Row6119 low risk</th><th class="n">Row10354 borderline</th><th class="n">Row12154 high risk</th></tr></thead><tbody id="exT"></tbody></table></div>
+<p class="cap">The high-risk applicant loses most of their points in the credit × DTI cell (−23). The borderline case gets 27 points for under two years employed and sits exactly on the forest's 0.5 line.</p>
+</section>
+
+<section id="fairness" data-n="Fairness">
+<h2>Fairness: demographics do not predict default, and gender is excluded</h2>
+<p>Default rates are almost identical across every demographic group, so leaving them out costs nothing in accuracy.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Attribute</th><th>Lowest group</th><th>Highest group</th><th class="n">IV</th></tr></thead><tbody>
+<tr><td>Gender</td><td>Male 38.4%</td><td>Female 39.0%</td><td class="n">0.0001</td></tr>
+<tr><td>Employment status</td><td>Retired 37.1%</td><td>Part-time 39.2%</td><td class="n">0.0008</td></tr>
+<tr><td>Education</td><td>PhD 37.2%</td><td>Master 39.1%</td><td class="n">0.0003</td></tr>
+<tr><td>Marital status</td><td>Divorced 36.9%</td><td>Missing 40.0%</td><td class="n">0.0012</td></tr>
+<tr><td>Region</td><td>South 37.7%</td><td>East 39.8%</td><td class="n">0.0011</td></tr>
+<tr><td>Loan purpose</td><td>Car 38.3%</td><td>Medical 39.2%</td><td class="n">0.0002</td></tr>
+<tr><td>Age</td><td colspan="2">correlation −0.002</td><td class="n">0.003</td></tr>
+</tbody></table></div>
+<p class="cap">Gender is a protected attribute in lending. It is removed from the scorecard and the final forest. Note that "employment status" is flat while "years employed" is not: how long someone has worked matters, not the type of work.</p>
+</section>
+
+<section id="kaggle" data-n="Kaggle">
+<h2>Kaggle: the leaderboard confirms CV within its noise</h2>
+<ul>
+<li>The Kaggle ranking follows the validation ranking, except at the very top: HGB 7 edges 14 and 13 by 0.001–0.002, inside the public board's noise.</li>
+<li>Submission 14 (0.86123) beats the first flagship 13 (0.85990), as CV predicted.</li>
+<li>HGB 7 leads the public board by 0.00077, about 8 rows of the roughly 10,500 public rows. Over 20,000 CV rows, 14 is ahead by 131 rows (p &lt; 0.001). The public gap is noise; the CV gap is not.</li>
+<li>Recommended final Kaggle selection: <b>14 and 7</b>. They are the two best models and come from different families (535 unknown rows differ), so they hedge each other on the private 30%.</li>
+</ul>
+<h3>Decision still open</h3>
+<p>The brief asks for the CSV of "the best model based on Kaggle score". Read literally, that is HGB 7. Read as "the best model you would submit", it is 14, which is better in every validated measure. Either is defensible if the report explains the choice.</p>
+</section>
+
+<section id="limits" data-n="Limits">
+<h2>Limits and caveats</h2>
+<ul>
+<li><b>The 0.86 ceiling.</b> Very different models converge on 0.85–0.86 with ROC-AUC near 0.86. The remaining 14% of errors are most likely label noise: applicants who look identical on paper but ended differently.</li>
+<li><b>Small differences.</b> The top four models are within 0.007 in CV. Only the McNemar tests separate them, and only 14 vs HGB is clearly significant.</li>
+<li><b>Software versions.</b> Stages 1–3 ran on Colab (scikit-learn 1.6.1), later stages locally (1.9.1). Refits differ on a handful of rows, so the submitted files are the record.</li>
+<li><b>Threshold.</b> All models use 0.5 because Kaggle scores accuracy. A real lender would set the threshold from the cost of a missed default against a refused good customer.</li>
+<li><b>Income units.</b> The attribute sheet leaves income monthly or annual, so ratio features are relative, not absolute.</li>
+</ul>
+</section>
+
+<section id="general" data-n="Your notes">
+<h2>Your overall insights</h2>
+<p>Notes that do not belong to one section: conclusions, ideas for the report's summary, questions to raise.</p>
+</section>
+
+<footer>Sources: the project's stage logs and result files under <code>submission/</code> (stage 4, 5 and 6 CV summaries, scorecard tables, permutation importance), the two CSV datasets, and the Kaggle public scores recorded from screenshots. All figures are recomputed from those files.<br><button class="btn" id="copyAll" type="button" style="margin-top:14px">Copy all my notes</button> <span class="st" id="copySt"></span></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>(v*100).toFixed(1)+'%';
+
+/* ---------- static data ---------- */
+const miss=[["account_balance",7.0,6.9,47.7,38.0],["years_employed",7.9,7.4,31.1,39.3],["education_level",16.3,16.5,38.9,38.6],["marital_status",12.4,11.6,40.0,38.5],["monthly_expenses",9.3,9.3,38.7,38.7],["income",6.2,5.7,37.7,38.7],["num_dependents",5.2,5.1,37.7,38.7]];
+$('#missT').innerHTML=miss.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}%</td><td class="n">${r[2]}%</td><td class="n">${r[3]}%</td><td class="n">${r[4]}%</td></tr>`).join('');
+
+const corr=[["credit_score",-.344],["debt_to_income_pct",.249],["loan_amount",.173],["years_employed",-.12],["num_prev_loans",.116],["loan_duration_months",.073],["income",-.058],["account_balance",-.058],["monthly_expenses",-.047],["num_dependents",.002],["age",-.002]];
+$('#corrB').innerHTML=corr.map(([k,v])=>`<div class="bar"><span>${k}</span><span class="t"><i style="width:${Math.abs(v)/.344*100}%"></i></span><span class="v">${v>0?'+':'−'}${Math.abs(v).toFixed(3)}</span></div>`).join('');
+
+const models=[
+[1,"Decision Tree","depth 8, leaf 20",.811,.81409],[2,"KNN","k = 15",.734,.73761],[3,"Random Forest","300 trees, leaf 5",.8235,.82761],[4,"SVM","RBF, C = 1",.794,.78314],[5,"Neural network (MLP)","(64, 32), early stopping",.786,.78171],
+[6,"Random Forest v2","ratios + flags, max_features 0.5, leaf 5",.8457,.85590],[7,"HistGradientBoosting","lr 0.02, 63 leaves, leaf 20, L2 0.1",.8535,.86200],[8,"XGBoost","300 trees, depth 5, lr 0.02",.8492,.85561],
+[9,"CatBoost","native categories; depth 4×500 or 6×650 compared",.8480,.85123],[10,"Risk-band linear SVM","SVM on risk-band indicators",.8437,.84857],
+[11,"KNN v2","6 MI features, k = 35, distance, Manhattan",.7853,.77409],[12,"Decision Tree v2","entropy, depth 12, leaf 5, ccp 0.001",.8344,.84057],
+[13,"Scorecard → Random Forest","400 trees, max_features 0.3, leaf 3",.8570,.85990],[14,"Scorecard v2 → Random Forest","400 trees, max_features 0.7, leaf 5",.8597,.86123]];
+const bestCV=14,bestPub=7;
+$('#modelT').innerHTML=models.map(m=>`<tr class="${m[0]===bestCV?'hi':''}"><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td><td class="n">${m[3].toFixed(4)}</td><td class="n">${m[4].toFixed(5)}${m[0]===bestPub?' best':''}</td></tr>`).join('');
+
+const best=[["Scorecard v2 → RF (14)",17194,.8597,.848,.777,.811,.865,1],["Scorecard v2 → HGB",17173,.85865,.847,.774,.809,.862],["Scorecard → RF (13)",17140,.857,.845,.772,.807,.864],["HistGradientBoosting (7)",17063,.85315,.842,.764,.801,.862],["Scorecard v2 alone",16916,.8458,.839,.743,.788,.859],["Random Forest v2 (6)",16916,.8458,.830,.756,.791,.861]];
+$('#bestT').innerHTML=best.map(r=>`<tr class="${r[7]?'hi':''}"><td>${r[0]}</td><td class="n">${r[1].toLocaleString('en')}</td><td class="n">${r[2].toFixed(4)}</td><td class="n">${r[3].toFixed(3)}</td><td class="n">${r[4].toFixed(3)}</td><td class="n">${r[5].toFixed(3)}</td><td class="n">${r[6].toFixed(3)}</td><td class="n">${r[7]?'—':'−'+(17194-r[1])}</td></tr>`).join('');
+
+const iv=[["credit_score",.708,1],["debt_to_income_pct",.367,1],["loan_to_income",.207,1],["balance_to_loan",.157,1],["loan_amount",.145,0],["years_employed",.126,1],["payment_to_income",.107,0],["monthly_payment",.067,1],["num_prev_loans",.064,1],["account_balance",.058,1],["loan_duration_months",.032,1],["income",.029,0],["monthly_expenses",.020,0],["application_year",.0055,0],["age",.0033,0],["marital_status",.0012,0],["gender",.0001,0]];
+$('#ivB').innerHTML=iv.map(([k,v,u])=>`<div class="bar"><span>${k}</span><span class="t"><i class="${u?'':'g'}" style="width:${v/.708*100}%"></i></span><span class="v">${v<.01?v.toFixed(4):v.toFixed(3)}</span></div>`).join('');
+
+const heat=[["≤ 580",[.633,.658,.861,.878]],["581–616",[.262,.311,.561,.857]],["617–649",[.261,.262,.544,.795]],["650–662",[.220,.163,.295,.489]],["&gt; 662",[.147,.145,.252,.505]]];
+$('#heatT').innerHTML=heat.map(([k,r])=>`<tr><td>${k}</td>${r.map(v=>`<td style="background:color-mix(in srgb,var(--acc) ${Math.round(v*95)}%,transparent);color:${v>.6?'var(--bg)':'var(--ink)'}">${Math.round(v*100)}%</td>`).join('')}</tr>`).join('');
+
+const imp=[["scorecard points",.3202,1],["credit × DTI cell (WoE)",.0063],["credit score (WoE)",.00123],["years employed (WoE)",.00113],["balance / loan (WoE)",.0011],["balance / loan",.00107],["credit score",.00105],["previous loans",.00105],["DTI %",.00103],["previous loans (WoE)",.0009]];
+$('#impB').innerHTML=imp.map(([k,v,big])=>`<div class="bar"><span>${k}</span><span class="t"><i style="width:${big?100:v/.0063*90}%"></i></span><span class="v">${v.toFixed(4)}</span></div>`).join('');
+
+const ex=[["credit × DTI cell",93,69,-23],["credit score",52,50,50],["DTI %",51,51,47],["loan / income",55,51,55],["balance / loan",51,51,41],["years employed",64,27,66],["monthly payment",50,49,52],["previous loans",40,40,37],["account balance",52,52,46],["loan duration",55,55,39],["Total points",563,495,410,1],["Scorecard P(default)",.064,.421,.939,2],["Forest P(default)",.023,.5,.986,2],["Decision","repay","repay","default",3]];
+$('#exT').innerHTML=ex.map(r=>`<tr class="${r[4]===1?'hi':''}"><td>${r[0]}</td>${[1,2,3].map(i=>`<td class="n">${r[4]===2?r[i].toFixed(3):r[i]}</td>`).join('')}</tr>`).join('');
+
+/* ---------- charts ---------- */
+const credit=[[350,.769,13],[375,.686,35],[400,.728,81],[425,.711,135],[450,.681,251],[475,.718,458],[500,.704,696],[525,.735,1069],[550,.729,1332],[575,.465,1747],[600,.429,2030],[625,.402,2246],[650,.221,2194],[675,.226,2042],[700,.234,1686],[725,.215,1351],[750,.217,966],[775,.232,656],[800,.242,450],[825,.197,554]].filter(d=>d[2]>=50);
+const dti=[[0,.277],[5,.296],[10,.302],[15,.314],[20,.294],[25,.302],[30,.279],[35,.481],[40,.45],[45,.688],[50,.675],[55,.664],[60,.707],[65,.674],[70,.64]];
+function stepChart(sel,data,x0,x1,w,cuts,unit){
+  const s=document.querySelector(sel+' svg');
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=40,R=10,T=12,B=28;
+    const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-v)*(H-T-B);
+    let g='';for(const v of [0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`;
+    for(const c of cuts)g+=`<line x1="${X(c)}" x2="${X(c)}" y1="${T}" y2="${H-B}" stroke="var(--faint)" stroke-dasharray="3 3"/><text x="${X(c)+4}" y="${T+10}">${c}${unit}</text>`;
+    let d='';data.forEach(([a,v],i)=>{d+=(i?'L':'M')+X(a)+','+Y(v)+'H'+X(Math.min(a+w,x1))});
+    g+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.2"/>`;
+    const ticks=[];for(let v=x0;v<=x1;v+=(x1-x0)/(W<520?3:5))ticks.push(Math.round(v));
+    for(const v of ticks)g+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle">${v}</text>`;
+    s.innerHTML=g};
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+stepChart('#figCredit',credit,400,850,25,[580,650],'');
+stepChart('#figDti',dti,0,75,5,[35,45],'%');
+
+{const s=$('#figModels svg');const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<520;const L=narrow?30:190,R=14,T=10,B=26,x0=.72,x1=.87;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),rowH=(H-T-B)/models.length;
+  let g='';for(let v=.72;v<=.8701;v+=.03)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${X(v)}" y="${H-8}" text-anchor="middle">${v.toFixed(2)}</text>`;
+  models.forEach((m,i)=>{const y=T+rowH*(i+.5);const lab=narrow?m[0]:m[0]+'  '+m[1];
+    g+=`<text x="${L-8}" y="${y+4}" text-anchor="end" style="fill:var(--ink)">${esc(lab)}</text><line x1="${X(Math.min(m[3],m[4]))}" x2="${X(Math.max(m[3],m[4]))}" y1="${y}" y2="${y}" stroke="var(--faint)"/><circle cx="${X(m[3])}" cy="${y}" r="4.5" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.6"/><circle cx="${X(m[4])}" cy="${y}" r="4.5" fill="var(--acc)"/>`});
+  s.innerHTML=g};const ro2=new ResizeObserver(draw);ro2.observe(s);}
+
+{const folds={"14 scorecard v2 → RF":[.859,.864,.8585,.85575,.86125],"13 scorecard → RF":[.85175,.856,.8595,.85525,.8625],"7 HGB":[.8515,.85275,.85725,.85075,.8535]};
+ const s=$('#figFolds svg');const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=46,R=12,T=26,B=26,y0=.848,y1=.866;
+  const X=i=>L+i/4*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);let g='';
+  for(const v of [.85,.855,.86,.865])g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(3)}</text>`;
+  for(let i=0;i<5;i++)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">fold ${i+1}</text>`;
+  const st=[["var(--acc)","",2.4],["var(--faint)","5 4",1.6],["var(--mute)","",1.2]];let lx=L;
+  Object.entries(folds).forEach(([k,a],j)=>{g+=`<polyline points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${st[j][0]}" stroke-dasharray="${st[j][1]}" stroke-width="${st[j][2]}"/>`;
+    const lbl=W<520?k.split(' ')[0]:k;g+=`<line x1="${lx}" x2="${lx+16}" y1="10" y2="10" stroke="${st[j][0]}" stroke-dasharray="${st[j][1]}" stroke-width="${st[j][2]}"/><text x="${lx+20}" y="14">${esc(lbl)}</text>`;lx+=W<520?60:(k.length*6.4+34)});
+  s.innerHTML=g};const ro3=new ResizeObserver(draw);ro3.observe(s);}
+
+/* ---------- notes ---------- */
+const secs=[...document.querySelectorAll('section[data-n]')];
+const LS='da-a3-notes-v1';
+let notes=[],mode='loading',db=null;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fmt=t=>{try{return new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
+for(const s of secs){const id=s.id;const box=document.createElement('div');box.className='notes';
+  box.innerHTML=`<h4>Your notes on ${esc(s.dataset.n)}</h4><div class="list" id="l-${id}"></div><label class="st" for="t-${id}" style="display:block;margin:10px 0 6px">Add an insight</label><textarea id="t-${id}" placeholder="What did you notice? What should the report say here?"></textarea><div class="act"><button class="btn p" type="button" id="b-${id}">Save note</button><span class="st" id="s-${id}"></span></div>`;
+  s.appendChild(box);
+  const ta=box.querySelector('textarea');
+  try{const d=localStorage.getItem(LS+'-draft-'+id);if(d)ta.value=d}catch(e){}
+  ta.addEventListener('input',()=>{try{localStorage.setItem(LS+'-draft-'+id,ta.value)}catch(e){}});
+  box.querySelector('button').addEventListener('click',()=>saveNote(id));
+}
+function render(){
+  for(const s of secs){const list=notes.filter(n=>n.section===s.id).sort((a,b)=>a.createdAt-b.createdAt);
+    const el=document.getElementById('l-'+s.id);
+    el.innerHTML=list.length?list.map(n=>`<div class="note" data-id="${esc(n.id)}"><p>${esc(n.text)}</p><div class="row"><span>${esc(fmt(n.updatedAt||n.createdAt))}</span><button type="button" data-a="edit">Edit</button><button type="button" data-a="del">Delete</button></div></div>`).join(''):'<p class="st" style="margin:0 0 4px">No notes yet.</p>';
+  }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.note button');if(!b)return;const id=b.closest('.note').dataset.id;const n=notes.find(x=>x.id===id);if(!n)return;
+  if(b.dataset.a==='del'){if(b.dataset.c){removeNote(id)}else{b.dataset.c='1';b.textContent='Confirm delete';setTimeout(()=>{b.textContent='Delete';delete b.dataset.c},4000)}}
+  if(b.dataset.a==='edit'){const ta=document.getElementById('t-'+n.section);ta.value=n.text;ta.dataset.edit=id;ta.focus();document.getElementById('b-'+n.section).textContent='Update note'}});
+function status(id,t){const el=document.getElementById('s-'+id);if(el)el.textContent=t}
+async function saveNote(sec){const ta=document.getElementById('t-'+sec);const text=ta.value.trim();if(!text){status(sec,'Write something first.');return}
+  const now=Date.now();const editId=ta.dataset.edit;const old=editId&&notes.find(n=>n.id===editId);
+  const rec=old?{...old,text,updatedAt:now}:{id:uid(),section:sec,sectionName:document.getElementById(sec).dataset.n,text,createdAt:now,updatedAt:now};
+  const btn=document.getElementById('b-'+sec);btn.disabled=true;status(sec,'Saving…');
+  try{
+    if(mode==='db'){await db.collection('notes').doc(rec.id).set(rec)}
+    else{notes=notes.filter(n=>n.id!==rec.id).concat(rec);saveLocal();render()}
+    ta.value='';delete ta.dataset.edit;btn.textContent='Save note';try{localStorage.removeItem(LS+'-draft-'+sec)}catch(e){}
+    status(sec,mode==='db'?'Saved.':'Saved in this browser only.');
+  }catch(e){status(sec,'Could not save. Your text is still here; try again.')}
+  btn.disabled=false}
+async function removeNote(id){try{if(mode==='db'){await db.collection('notes').doc(id).delete()}else{notes=notes.filter(n=>n.id!==id);saveLocal();render()}}catch(e){alertStore('Could not delete that note.')}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(notes))}catch(e){}}
+function loadLocal(){try{notes=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){notes=[]}}
+function alertStore(t){$('#store').textContent=t}
+function useLocal(why){mode='local';loadLocal();render();alertStore(why+' Notes are kept in this browser only, so Claude cannot read them yet. Use "Copy all my notes" at the bottom to pass them on.')}
+render();
+(async()=>{
+  const timer=setTimeout(()=>{if(mode==='loading')useLocal('Note storage did not answer.')},10000);
+  try{
+    const c=window.claude&&window.claude.use?await window.claude.use('db'):null;
+    if(!c){clearTimeout(timer);if(mode==='loading')useLocal('Note storage is not available here.');return}
+    db=c;
+    db.collection('notes').onSnapshot(snap=>{clearTimeout(timer);mode='db';notes=snap.docs.map(d=>d.data());render();
+      alertStore('Notes are saved to this page and synced. Claude can read them to complete the report.')},
+      ()=>{clearTimeout(timer);if(mode!=='db')useLocal('Note storage could not be read.')});
+  }catch(e){clearTimeout(timer);if(mode==='loading')useLocal('Note storage is not available here.')}
+})();
+$('#copyAll').addEventListener('click',async()=>{const out=secs.map(s=>{const l=notes.filter(n=>n.section===s.id).sort((a,b)=>a.createdAt-b.createdAt);return l.length?'## '+s.dataset.n+'\n'+l.map(n=>'- '+n.text).join('\n'):''}).filter(Boolean).join('\n\n');
+  if(!out){$('#copySt').textContent='No notes to copy yet.';return}
+  try{await navigator.clipboard.writeText(out);$('#copySt').textContent='Copied.'}catch(e){$('#copySt').textContent='Copy was blocked by the browser.'}});
+}
+</script>
+</body>
+</html>

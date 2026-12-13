@@ -1,0 +1,17 @@
+HOW TO RUN  (needs Java JDK 17 or newer)
+
+Easiest (Windows): open a terminal in this folder and type
+   .\run          compile and run, type the commands yourself
+   .\run input    compile and run with input.txt fed in
+
+By hand:
+
+1. Compile
+   javac *.java
+
+2a. Run with the ready-made input (no typing needed)
+   Command Prompt:  java App < input.txt
+   PowerShell:      Get-Content input.txt | java App
+
+2b. Or run it and type by hand (shows the menus)
+   java App

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Candidates. View/Update stays disabled until a row is selected. -->
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
+		fx:controller="com.mycompany.examapp.controller.CandidateListController">
+	<padding>
+		<Insets top="12" right="12" bottom="12" left="12"/>
+	</padding>
+	<ListView fx:id="candidatesLv" prefWidth="540" prefHeight="220"
+			items="${controller.z.candidates}">
+		<placeholder>
+			<Label text="No candidates"/>
+		</placeholder>
+	</ListView>
+	<Label fx:id="formulaLbl" wrapText="true" prefWidth="540"
+			text="Select a candidate to see the score"
+			style="-fx-background-color: #d6ebff; -fx-padding: 8;"/>
+	<HBox spacing="10">
+		<Button fx:id="viewBtn" text="View/Update" disable="true" onAction="#handleView"/>
+		<Button text="Add" onAction="#handleAdd"/>
+	</HBox>
+</VBox>

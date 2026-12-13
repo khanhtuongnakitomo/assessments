@@ -1,0 +1,30 @@
+{
+  "winner": "rf_score_woe",
+  "description": "RF + scorecard points + WoE columns (A + B)",
+  "final_rf_params": {
+    "max_features": 0.3,
+    "min_samples_leaf": 3
+  },
+  "final_oob_accuracy": 0.85565,
+  "n_trees": 400,
+  "nested_cv_accuracy": 0.857,
+  "unknown_default_rate": 0.3544,
+  "rows_differing_from_hgb_submission": 552,
+  "rows_differing_from_rf_v2_submission": 603,
+  "scorecard_variables": [
+    "credit_score",
+    "debt_to_income_pct",
+    "loan_to_income",
+    "balance_to_loan",
+    "loan_amount",
+    "years_employed",
+    "payment_to_income",
+    "monthly_payment",
+    "num_prev_loans",
+    "account_balance",
+    "loan_duration_months",
+    "income",
+    "monthly_expenses"
+  ],
+  "scorecard_only_unknown_default_rate": 0.3457
+}

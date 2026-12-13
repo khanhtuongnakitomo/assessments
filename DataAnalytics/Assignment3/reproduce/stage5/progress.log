@@ -1,0 +1,25 @@
+16:37:00 Stage 5 started (quick=False)
+16:37:13 breakpoint analysis done in 13s
+16:39:00 fold 1/5 rf_woe: outer acc 0.85025 | OOB 0.85119 | {'max_features': 0.3, 'min_samples_leaf': 3}
+16:40:15 fold 1/5 rf_score: outer acc 0.85175 | OOB 0.85156 | {'max_features': 0.3, 'min_samples_leaf': 5}
+16:42:06 fold 1/5 rf_score_woe: outer acc 0.85175 | OOB 0.85269 | {'max_features': 0.3, 'min_samples_leaf': 3}
+16:42:06 fold 1/5 done in 294s | RF v2 0.84450 | scorecard 0.84400
+16:43:51 fold 2/5 rf_woe: outer acc 0.85200 | OOB 0.85256 | {'max_features': 0.3, 'min_samples_leaf': 3}
+16:45:04 fold 2/5 rf_score: outer acc 0.85450 | OOB 0.85094 | {'max_features': 0.3, 'min_samples_leaf': 5}
+16:46:45 fold 2/5 rf_score_woe: outer acc 0.85600 | OOB 0.85262 | {'max_features': 0.5, 'min_samples_leaf': 5}
+16:46:45 fold 2/5 done in 279s | RF v2 0.84550 | scorecard 0.84800
+16:48:30 fold 3/5 rf_woe: outer acc 0.85150 | OOB 0.85225 | {'max_features': 0.3, 'min_samples_leaf': 3}
+16:49:46 fold 3/5 rf_score: outer acc 0.85850 | OOB 0.85237 | {'max_features': 0.7, 'min_samples_leaf': 3}
+16:51:32 fold 3/5 rf_score_woe: outer acc 0.85950 | OOB 0.85231 | {'max_features': 0.5, 'min_samples_leaf': 5}
+16:51:32 fold 3/5 done in 287s | RF v2 0.84475 | scorecard 0.84550
+16:53:15 fold 4/5 rf_woe: outer acc 0.84925 | OOB 0.85213 | {'max_features': 0.3, 'min_samples_leaf': 5}
+16:54:31 fold 4/5 rf_score: outer acc 0.85375 | OOB 0.85019 | {'max_features': 0.5, 'min_samples_leaf': 3}
+16:56:18 fold 4/5 rf_score_woe: outer acc 0.85525 | OOB 0.85162 | {'max_features': 0.5, 'min_samples_leaf': 3}
+16:56:18 fold 4/5 done in 286s | RF v2 0.84475 | scorecard 0.84550
+16:58:02 fold 5/5 rf_woe: outer acc 0.85525 | OOB 0.85037 | {'max_features': 0.5, 'min_samples_leaf': 5}
+16:59:17 fold 5/5 rf_score: outer acc 0.85900 | OOB 0.84844 | {'max_features': 0.3, 'min_samples_leaf': 5}
+17:01:02 fold 5/5 rf_score_woe: outer acc 0.86250 | OOB 0.85013 | {'max_features': 0.5, 'min_samples_leaf': 3}
+17:01:02 fold 5/5 done in 283s | RF v2 0.84950 | scorecard 0.84975
+17:01:02 nested comparison done in 23.8 min | winner: rf_score_woe (RF + scorecard points + WoE columns (A + B))
+17:02:49 final rf_score_woe: {'max_features': 0.3, 'min_samples_leaf': 3} | OOB 0.85565 | unknown default rate 0.354 | 107s
+17:02:52 STAGE 5 FINISHED in 25.9 min

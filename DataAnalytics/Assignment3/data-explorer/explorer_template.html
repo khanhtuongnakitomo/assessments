@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan default data explorer</title>
+<style>
+/* Minimal: white ground, greys, one blue accent for data marks and links. Hairlines, no boxes. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --ink:#191919; --mute:#5f6368; --faint:#8a9099; --rule:#e4e6e9; --grid:#eef0f2;
+  --acc:#257de0; --bar:#c9cdd2; --unk:#191919; --hl:rgba(37,125,224,.07); --mid:#efefef;
+}
+@media (prefers-color-scheme: dark){
+  :root{ color-scheme:dark;
+    --bg:#191919; --ink:#efefef; --mute:#a3a8ae; --faint:#7d838a; --rule:#2e3237; --grid:#25282c;
+    --acc:#338ced; --bar:#4b5057; --unk:#efefef; --hl:rgba(51,140,237,.12); --mid:#383838; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.55 -apple-system,"Segoe UI",Arial,Helvetica,sans-serif}
+.xp{max-width:1280px;margin:0 auto;padding:40px 28px 80px}
+h1{font-size:28px;line-height:1.2;font-weight:650;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:650;margin:0 0 6px}
+h3{font-size:15px;font-weight:650;margin:0}
+.xp-sub{color:var(--mute);margin:0 0 28px;max-width:760px}
+.xp-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);
+  display:flex;gap:22px;flex-wrap:wrap;padding:10px 0;margin-bottom:8px;z-index:5;font-size:14px}
+.xp-nav a{color:var(--mute);text-decoration:none}
+.xp-nav a:hover{color:var(--acc)}
+.xp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;
+  padding:22px 0;border-bottom:1px solid var(--rule)}
+.xp-kpi b{display:block;font-size:26px;font-weight:600;line-height:1.15}
+.xp-kpi span{color:var(--mute);font-size:13px}
+section{padding:40px 0;border-bottom:1px solid var(--rule)}
+.xp-lead{color:var(--mute);max-width:820px;margin:0 0 18px}
+.xp-ask{color:var(--mute);font-size:14px;margin:0 0 20px;padding-left:18px}
+.xp-ask li{margin:2px 0}
+.xp-controls{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:0 0 22px;font-size:14px;color:var(--mute)}
+select,button,textarea{font:inherit;color:var(--ink);background:var(--bg)}
+select{border:1px solid var(--rule);border-radius:4px;padding:4px 6px}
+.xp-link{border:0;background:none;color:var(--acc);padding:0;cursor:pointer;font-size:14px}
+.xp-link:hover{text-decoration:underline}
+.xp-btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:4px;padding:7px 14px;cursor:pointer}
+.xp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:44px 36px}
+.xp-group{grid-column:1/-1;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);
+  border-bottom:1px solid var(--rule);padding-bottom:6px;margin-top:8px}
+.xp-card{min-width:0}
+.xp-card header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.xp-tag{font-size:12px;color:var(--faint)}
+.xp-stats{font-size:12.5px;color:var(--mute);margin:4px 0 8px;line-height:1.5}
+.xp-chart{width:100%}
+.xp-svg{display:block;overflow:visible}
+.xp-svg text{font-size:10.5px;fill:var(--faint)}
+.xp-svg .xp-val{fill:var(--ink);font-size:12px;font-weight:600}
+.xp-svg .xp-small{font-size:10px;fill:var(--mute)}
+.xp-grid{stroke:var(--grid);stroke-width:1}
+.xp-axis{stroke:var(--rule);stroke-width:1}
+.xp-base{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.xp-ci{stroke:var(--faint);stroke-width:1}
+.xp-line{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round}
+.xp-dot{fill:var(--acc);stroke:var(--bg);stroke-width:1.5}
+.xp-dot-weak{fill:var(--bg);stroke:var(--acc);stroke-width:1.5}
+.xp-bar{fill:var(--bar)}
+.xp-unkline{stroke:var(--unk);stroke-width:1.5}
+.xp-hit{fill:transparent;cursor:default}
+.xp-hit:hover{fill:var(--hl)}
+.xp-sel{stroke:var(--ink);stroke-width:1.5;fill:none}
+textarea{width:100%;min-height:58px;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:8px 0;margin-top:10px;resize:vertical;font-size:13.5px;outline:none}
+textarea:focus{border-color:var(--acc)}
+textarea::placeholder{color:var(--faint)}
+.xp-legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin:0 0 22px}
+.xp-legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.xp-key-dot{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.xp-key-hollow{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--acc)}
+.xp-key-line{width:18px;border-top:1px dashed var(--mute)}
+.xp-key-bar{width:10px;height:10px;background:var(--bar)}
+.xp-key-unk{width:14px;border-top:1.5px solid var(--unk)}
+.xp-key-ci{width:1px;height:12px;background:var(--faint)}
+.xp-key-grey{width:8px;height:8px;border-radius:50%;background:var(--bar)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+.xp-twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:40px}
+.xp-tip{position:fixed;z-index:50;pointer-events:none;background:var(--bg);color:var(--ink);
+  border:1px solid var(--rule);border-radius:4px;padding:8px 10px;font-size:12.5px;line-height:1.45;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);max-width:300px}
+.xp-tip-h{font-weight:600;margin-bottom:2px}
+.xp-note{font-size:12.5px;color:var(--faint);margin:8px 0 0}
+.xp-big{min-height:220px;font-size:14.5px}
+.xp-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.xp-scroll{overflow-x:auto}
+@media (max-width:640px){ .xp{padding:24px 16px 60px} .xp-cards{grid-template-columns:1fr} .xp-twocol{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="xp">
+  <h1>Loan default data explorer</h1>
+  <p class="xp-sub">Every attribute of the Assignment 3 loan data, charted against <em>loan_default</em>, so you can draw your own conclusions. Training set: Assignment3-Loan-Dataset-1.csv; the unknown set is shown alongside to check whether the two match. Notes you type are saved in this browser.</p>
+
+  <nav class="xp-nav">
+    <a href="#overview">Overview</a><a href="#signal">Signal strength</a><a href="#missing">Missing values</a>
+    <a href="#attributes">Every attribute</a><a href="#pairs">Two attributes together</a>
+    <a href="#correlations">Correlations</a><a href="#conclusions">My conclusions</a>
+  </nav>
+
+  <div class="xp-kpis" id="overview"></div>
+
+  <section id="signal">
+    <h2>Signal strength of each attribute</h2>
+    <p class="xp-lead">Information value (IV) measures how well an attribute's values separate defaulters from repayers, computed on ten equal-count bins plus a Missing bin. Common rule of thumb (Siddiqi, 2006): below 0.02 no signal, 0.02–0.1 weak, 0.1–0.3 medium, above 0.3 strong. Click a bar to jump to that attribute.</p>
+    <div class="xp-chart" id="iv-chart"></div>
+    <textarea data-note="signal" placeholder="Which attributes carry the signal, and which carry none?"></textarea>
+  </section>
+
+  <section id="missing">
+    <h2>Missing values and the default rate</h2>
+    <p class="xp-lead">Share of rows with a blank value in each column, in the training and unknown sets, and the default rate of applicants who left it blank compared with those who filled it in.</p>
+    <div class="xp-scroll"><table id="missing-table"></table></div>
+    <p class="xp-note" id="missing-note"></p>
+    <textarea data-note="missing" placeholder="Is missingness random, or does a blank tell you something?"></textarea>
+  </section>
+
+  <section id="attributes">
+    <h2>Every attribute against default</h2>
+    <p class="xp-lead">Each panel has two charts on the same horizontal axis. Top: the default rate in each band of the attribute. Bottom: how many applicants fall in each band. Money attributes are split into log-spaced bands, other numbers into equal-width bands, and values with few levels are shown one by one. The end bands hold the extreme 0.5% on each side.</p>
+    <ul class="xp-ask">
+      <li>Is the rate line flat (no signal), a slope, or a step at a particular value?</li>
+      <li>Is the Missing point above or below the dashed overall line?</li>
+      <li>Do the unknown set's marks sit on top of the training bars? If not, the two sets differ.</li>
+      <li>Are hollow points (fewer than 30 rows) driving what you see?</li>
+    </ul>
+    <div class="xp-legend">
+      <span><i class="xp-key-dot"></i>default rate in band</span>
+      <span><i class="xp-key-hollow"></i>fewer than 30 rows</span>
+      <span><i class="xp-key-ci"></i>95% confidence interval</span>
+      <span><i class="xp-key-line"></i>overall default rate</span>
+      <span><i class="xp-key-bar"></i>training share of rows</span>
+      <span><i class="xp-key-unk"></i>unknown-set share of rows</span>
+    </div>
+    <div class="xp-controls">
+      <label>Order <select id="sort-sel"><option value="iv">by signal strength</option><option value="group">by topic</option></select></label>
+      <label>Show <select id="group-sel"></select></label>
+      <label><input type="checkbox" id="unk-chk" checked> unknown-set share</label>
+    </div>
+    <div class="xp-cards" id="cards"></div>
+  </section>
+
+  <section id="pairs">
+    <h2>Two attributes together</h2>
+    <p class="xp-lead">The default rate in each combination of two attributes. Numbers are split into five equal-count bands (quintiles); categories keep their own values. Cells with fewer than 30 applicants are faded. If both attributes are numeric, a scatter of a random sample of 4,000 applicants is drawn below.</p>
+    <ul class="xp-ask">
+      <li>Does the second attribute change the rate within each row, or are the rows parallel (no interaction)?</li>
+      <li>Is there a corner where risk is much higher than either attribute alone suggests?</li>
+    </ul>
+    <div class="xp-controls">
+      <label>Rows <select id="pair-a"></select></label>
+      <label>Columns <select id="pair-b"></select></label>
+      <button class="xp-link" id="pair-swap" type="button">swap</button>
+    </div>
+    <div class="xp-controls" id="pair-suggest"><span>Try:</span></div>
+    <h3 id="pair-title"></h3>
+    <div class="xp-chart xp-scroll" id="pair-heat" style="margin-top:10px"></div>
+    <div id="scatter-wrap" style="margin-top:28px">
+      <h3 id="scatter-title"></h3>
+      <div class="xp-legend" style="margin:8px 0 6px">
+        <span><i class="xp-key-grey"></i>repaid</span><span><i class="xp-key-dot"></i>defaulted</span>
+        <label><input type="checkbox" id="log-chk" checked> log scale for skewed money axes</label>
+      </div>
+      <div class="xp-chart" id="pair-scatter"></div>
+      <p class="xp-note">Linear axes are cut at the 0.5th and 99.5th percentiles of the sample; rows with a blank value on either attribute are left out.</p>
+    </div>
+    <textarea data-note="pairs" placeholder="Which combinations did you find, and what do they mean?"></textarea>
+  </section>
+
+  <section id="correlations">
+    <h2>Correlations between numeric attributes</h2>
+    <p class="xp-lead">Pearson correlation on the training rows where both values are present, including loan_default (0/1) in the last row and column. Blue is negative, red positive. Pearson only sees straight-line relationships, so a step-shaped effect can look weak here and still be strong in the panels above.</p>
+    <div class="xp-chart xp-scroll" id="corr-chart"></div>
+    <textarea data-note="correlations" placeholder="Which predictors are redundant with each other? Which relate to default?"></textarea>
+  </section>
+
+  <section id="conclusions" style="border-bottom:0">
+    <h2>My conclusions</h2>
+    <p class="xp-lead">Collect your insights here. Download gathers this box and every note above into one Markdown file.</p>
+    <textarea class="xp-big" data-note="conclusions" placeholder="1. …"></textarea>
+    <div class="xp-row"><button class="xp-btn" id="download" type="button">Download all notes (.md)</button><span class="xp-note" id="saved-note"></span></div>
+  </section>
+</div>
+
+<script type="application/json" id="explorer-data">__DATA__</script>
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('explorer-data').textContent);
+const P = D.profiles, BASE = D.overview.base, OV = D.overview;
+const GROUP_OF = {}; Object.entries(D.groups).forEach(([g, list]) => list.forEach(a => GROUP_OF[a] = g));
+const ATTRS = Object.values(D.groups).flat();
+const NS = 'http://www.w3.org/2000/svg';
+const dark = matchMedia('(prefers-color-scheme: dark)');
+
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in (attrs||{})) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, cls, anchor, extra){ const t = el('text', Object.assign({x, y, 'text-anchor': anchor || 'start'}, cls ? {class: cls} : {}, extra || {}), parent); t.textContent = s; return t; }
+function h(tag, cls, text, parent){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+const pct = (x, d) => (x == null || isNaN(x)) ? '–' : (x * 100).toFixed(d == null ? 1 : d) + '%';
+const int = x => Number(x).toLocaleString('en-US');
+function num(v){ if (v == null) return '–'; const a = Math.abs(v);
+  if (a >= 1e6) return (v / 1e6).toFixed(2) + 'M'; if (a >= 1e4) return (v / 1e3).toFixed(1) + 'k';
+  if (a >= 1000) return v.toLocaleString('en-US', {maximumFractionDigits: 0}); if (a >= 100) return v.toFixed(0);
+  if (a >= 10) return v.toFixed(1); return v.toFixed(2); }
+function wilson(d, n){ if (!n) return [NaN, NaN]; const z = 1.96, p = d / n, den = 1 + z*z/n, c = p + z*z/(2*n),
+  m = z * Math.sqrt(p*(1-p)/n + z*z/(4*n*n)); return [(c - m)/den, (c + m)/den]; }
+function strength(iv){ return iv < .02 ? 'no signal' : iv < .1 ? 'weak' : iv < .3 ? 'medium' : 'strong'; }
+const nice = s => s.replace(/_/g, ' ');
+
+/* ---------- tooltip ---------- */
+const tip = h('div', 'xp-tip', null, document.body); tip.hidden = true;
+function moveTip(ev){ const pad = 14, r = tip.getBoundingClientRect(); let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - pad; if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px'; }
+function hover(node, lines){ node.addEventListener('mouseenter', ev => { tip.replaceChildren();
+    lines().filter(Boolean).forEach((l, i) => h('div', i ? '' : 'xp-tip-h', l, tip)); tip.hidden = false; moveTip(ev); });
+  node.addEventListener('mousemove', moveTip); node.addEventListener('mouseleave', () => tip.hidden = true); }
+
+/* ---------- colour ramps ---------- */
+function hex(c){ return [1,3,5].map(i => parseInt(c.slice(i, i+2), 16)); }
+function ramp(stops, t){ t = Math.max(0, Math.min(1, t)); const s = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(s)), f = s - i;
+  const a = hex(stops[i]), b = hex(stops[i+1]); return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',') + ')'; }
+const SEQ = () => dark.matches ? ['#1f2a37', '#0f4a96', '#1b64be', '#338ced', '#84b9f3', '#cce3fd'] : ['#f2f7fe', '#cce3fd', '#84b9f3', '#338ced', '#1b64be', '#0e3d7e'];
+const DIV = () => dark.matches ? ['#1b64be', '#383838', '#eb6263'] : ['#2370cd', '#efefef', '#dc3c3d'];
+function lum(rgb){ const v = rgb.match(/\d+/g).map(Number); return (0.299*v[0] + 0.587*v[1] + 0.114*v[2]) / 255; }
+
+/* ---------- overview numbers ---------- */
+(function(){ const k = document.getElementById('overview');
+  [[int(OV.rows), 'labelled applications (training)'], [pct(OV.base), 'defaulted (' + int(OV.defaults) + ' rows)'],
+   [int(OV.unknown_rows), 'unknown applications to predict'], [pct(OV.complete_rows / OV.rows), 'of training rows have no blank'],
+   [int(OV.duplicates), 'duplicate rows'], [OV.date_min.slice(0,4) + '–' + OV.date_max.slice(0,4), 'application dates']]
+   .forEach(([v, l]) => { const d = h('div', 'xp-kpi', null, k); h('b', null, v, d); h('span', null, l, d); }); })();
+
+/* ---------- IV chart ---------- */
+function drawIV(){ const box = document.getElementById('iv-chart'); box.replaceChildren();
+  const list = ATTRS.slice().sort((a, b) => P[b].stats.iv - P[a].stats.iv);
+  const W = Math.max(300, box.clientWidth), lw = Math.min(190, W * .36), rh = 22, top = 22, H = top + list.length * rh + 4;
+  const maxIV = Math.max(.35, ...list.map(a => P[a].stats.iv)) * 1.05, x = v => lw + v / maxIV * (W - lw - 60);
+  const s = el('svg', {width: W, height: H, class: 'xp-svg', role: 'img', 'aria-label': 'Information value by attribute'}, box);
+  [[.02, '0.02'], [.1, '0.1'], [.3, '0.3']].forEach(([v, l]) => { el('line', {x1: x(v), x2: x(v), y1: top - 6, y2: H, class: 'xp-base'}, s); txt(s, x(v), top - 10, l, null, 'middle'); });
+  list.forEach((a, i) => { const iv = P[a].stats.iv, y = top + i * rh;
+    txt(s, lw - 10, y + rh/2 + 4, nice(a), null, 'end', {style: 'font-size:12px;fill:var(--ink)'});
+    el('rect', {x: lw, y: y + 5, width: Math.max(1.5, x(iv) - lw), height: rh - 10, style: 'fill:' + (iv >= .02 ? 'var(--acc)' : 'var(--bar)')}, s);
+    txt(s, x(iv) + 6, y + rh/2 + 4, iv.toFixed(3), 'xp-small');
+    const hit = el('rect', {x: 0, y, width: W, height: rh, class: 'xp-hit', style: 'cursor:pointer'}, s);
+    hover(hit, () => [nice(a), 'IV ' + iv.toFixed(4) + ' (' + strength(iv) + ')', GROUP_OF[a]]);
+    hit.addEventListener('click', () => { groupSel.value = 'all'; renderCards(); document.getElementById('attr-' + a).scrollIntoView({behavior: 'smooth'}); }); }); }
+
+/* ---------- missing table ---------- */
+(function(){ const t = document.getElementById('missing-table');
+  const head = h('tr', null, null, h('thead', null, null, t));
+  ['Column', 'Missing (training)', 'Missing (unknown)', 'Default if blank', 'Default if filled', 'Difference'].forEach(c => h('th', null, c, head));
+  const body = h('tbody', null, null, t);
+  const cols = ATTRS.filter(a => P[a].missing.n > 0 && !GROUP_OF[a].startsWith('Derived')).sort((a, b) => P[b].missing.n - P[a].missing.n);
+  cols.forEach(a => { const p = P[a], m = p.missing, nPres = OV.rows - m.n, dPres = p.bins.reduce((s, b) => s + b.d, 0);
+    const rm = m.d / m.n, rp = dPres / nPres, unkTotal = OV.unknown_rows;
+    const tr = h('tr', null, null, body);
+    [nice(a), pct(m.n / OV.rows), pct(m.nu / unkTotal), pct(rm), pct(rp), (rm - rp >= 0 ? '+' : '−') + Math.abs((rm - rp) * 100).toFixed(1) + ' pts']
+      .forEach(v => h('td', null, v, tr)); });
+  document.getElementById('missing-note').textContent = int(OV.rows - OV.complete_rows) + ' of ' + int(OV.rows) +
+    ' training rows (' + pct(1 - OV.complete_rows / OV.rows) + ') have at least one blank. Derived ratios inherit the blanks of the columns they are built from.'; })();
+
+/* ---------- attribute panels ---------- */
+const sortSel = document.getElementById('sort-sel'), groupSel = document.getElementById('group-sel'), unkChk = document.getElementById('unk-chk');
+h('option', null, 'all attributes', groupSel).value = 'all';
+Object.keys(D.groups).forEach(g => h('option', null, g, groupSel).value = g);
+
+function statLine(a){ const p = P[a], s = p.stats, tot = OV.rows;
+  const miss = p.missing.n ? 'missing ' + pct(p.missing.n / tot) + ' (unknown ' + pct(p.missing.nu / OV.unknown_rows) + ')' : 'no blanks';
+  if (p.type === 'categorical') return [s.levels + ' levels', 'mode ' + s.mode, miss, 'chi-square p = ' + (s.chi2_p < .001 ? '< .001' : s.chi2_p.toFixed(3))].join(' · ');
+  return ['median ' + num(s.median), 'mean ' + num(s.mean) + ' (unknown ' + num(s.unknown_mean) + ')', 'range ' + num(s.min) + ' to ' + num(s.max),
+    'skew ' + s.skew, miss, 'r with default ' + (s.r >= 0 ? '+' : '') + s.r.toFixed(3),
+    'Tukey outliers ' + int(s.outliers) + (s.outliers ? ' (default ' + pct(s.outlier_rate, 0) + ')' : '')].join(' · '); }
+
+function drawAttr(box, a){ box.replaceChildren(); const p = P[a];
+  const items = p.bins.map(b => Object.assign({}, b)); const hasMiss = p.missing.n > 0;
+  if (hasMiss) items.push(Object.assign({}, p.missing, {label: 'Missing', miss: true}));
+  const isCat = p.type === 'categorical' || p.binning === 'discrete';
+  const W = Math.max(280, box.clientWidth), ml = 36, mr = 6, k = items.length, gap = hasMiss ? .7 : 0;
+  const step = (W - ml - mr) / (k + gap), cx = i => ml + step * (i + (items[i].miss ? gap : 0)) + step / 2;
+  const totT = OV.rows, totU = OV.unknown_rows;
+  items.forEach(b => { b.rate = b.n ? b.d / b.n : null; b.ci = wilson(b.d, b.n); b.share = b.n / totT; b.ushare = b.nu / totU; });
+  // top: default rate
+  const H1 = 150, t1 = 8, b1 = 12, y1 = v => t1 + (1 - v) * (H1 - t1 - b1);
+  const s1 = el('svg', {width: W, height: H1, class: 'xp-svg', role: 'img', 'aria-label': 'Default rate by ' + nice(a)}, box);
+  [0, .25, .5, .75, 1].forEach(v => { el('line', {x1: ml, x2: W - mr, y1: y1(v), y2: y1(v), class: v ? 'xp-grid' : 'xp-axis'}, s1); txt(s1, ml - 6, y1(v) + 3.5, (v * 100) + '%', null, 'end'); });
+  el('line', {x1: ml, x2: W - mr, y1: y1(BASE), y2: y1(BASE), class: 'xp-base'}, s1);
+  items.forEach((b, i) => { if (b.rate != null && b.n >= 10) el('line', {x1: cx(i), x2: cx(i), y1: y1(b.ci[0]), y2: y1(b.ci[1]), class: 'xp-ci'}, s1); });
+  if (!isCat) { let d = '', j = 0; items.forEach((b, i) => { if (b.miss || b.rate == null || b.n < 30) return; d += (j++ ? 'L' : 'M') + cx(i).toFixed(1) + ',' + y1(b.rate).toFixed(1); });
+    el('path', {d, class: 'xp-line'}, s1); }
+  items.forEach((b, i) => { if (b.rate == null) return; el('circle', {cx: cx(i), cy: y1(b.rate), r: isCat ? 4.5 : 3.2, class: b.n >= 30 ? 'xp-dot' : 'xp-dot xp-dot-weak'}, s1); });
+  // bottom: distribution
+  const longest = Math.max(...items.map(b => b.label.length));
+  const rotate = isCat && longest * 6.2 > step;
+  const labH = rotate ? Math.min(84, 14 + longest * 4.6) : 20;
+  const H2 = 92 + labH, t2 = 6, base2 = 92;
+  const ymax = Math.max(...items.map(b => Math.max(b.share, unkChk.checked ? b.ushare : 0))) * 1.12 || 1;
+  const y2 = v => t2 + (1 - v / ymax) * (base2 - t2);
+  const s2 = el('svg', {width: W, height: H2, class: 'xp-svg', role: 'img', 'aria-label': 'Distribution of ' + nice(a)}, box);
+  el('line', {x1: ml, x2: W - mr, y1: base2, y2: base2, class: 'xp-axis'}, s2);
+  txt(s2, ml - 6, t2 + 8, pct(ymax / 1.12, 0), null, 'end'); txt(s2, ml - 6, base2, '0', null, 'end');
+  const bw = Math.max(1, Math.min(step - 2, 46));
+  items.forEach((b, i) => { el('rect', {x: cx(i) - bw / 2, y: y2(b.share), width: bw, height: Math.max(0, base2 - y2(b.share)), class: 'xp-bar'}, s2);
+    if (unkChk.checked && b.nu) el('line', {x1: cx(i) - bw / 2, x2: cx(i) + bw / 2, y1: y2(b.ushare), y2: y2(b.ushare), class: 'xp-unkline'}, s2); });
+  // x labels
+  const every = isCat ? 1 : Math.max(1, Math.ceil(k / Math.max(2, Math.floor((W - ml) / 70))));
+  items.forEach((b, i) => { const show = b.miss || isCat || (i % every === 0);
+    if (!show) return; let lab = b.label; if (!isCat && !b.miss) lab = lab.replace(/^≤ /, '').replace(/^≥ /, '').split('–')[0];
+    if (rotate) txt(s2, cx(i), base2 + 12, lab, null, 'end', {transform: 'rotate(-35 ' + cx(i) + ' ' + (base2 + 12) + ')'});
+    else txt(s2, cx(i), base2 + 14, lab, null, 'middle'); });
+  // hover targets on both charts
+  items.forEach((b, i) => { const lines = () => [nice(a) + ': ' + b.label,
+      'Default rate ' + pct(b.rate) + (b.n ? ' (95% CI ' + pct(b.ci[0], 0) + '–' + pct(b.ci[1], 0) + ')' : ''),
+      int(b.n) + ' training rows (' + pct(b.share) + '), ' + int(b.d) + ' defaulted',
+      int(b.nu) + ' unknown rows (' + pct(b.ushare) + ')', b.n < 30 ? 'Fewer than 30 rows: treat with caution' : ''];
+    [[s1, 0, H1], [s2, 0, base2]].forEach(([svg, y, hh]) => hover(el('rect', {x: cx(i) - step / 2, y, width: step, height: hh, class: 'xp-hit'}, svg), lines)); }); }
+
+function renderCards(){ const box = document.getElementById('cards'); box.replaceChildren();
+  let list = ATTRS.filter(a => groupSel.value === 'all' || GROUP_OF[a] === groupSel.value);
+  const byIV = sortSel.value === 'iv'; if (byIV) list = list.slice().sort((a, b) => P[b].stats.iv - P[a].stats.iv);
+  let lastGroup = null; const charts = [];
+  list.forEach(a => { if (!byIV && GROUP_OF[a] !== lastGroup) { lastGroup = GROUP_OF[a]; h('div', 'xp-group', lastGroup, box); }
+    const p = P[a], card = h('article', 'xp-card', null, box); card.id = 'attr-' + a;
+    const hd = h('header', null, null, card); h('h3', null, a, hd);
+    h('span', 'xp-tag', (p.type === 'categorical' ? 'categorical' : 'numeric, ' + p.binning) + ' · IV ' + p.stats.iv.toFixed(3) + ' (' + strength(p.stats.iv) + ')', hd);
+    h('p', 'xp-stats', statLine(a), card);
+    const c = h('div', 'xp-chart', null, card); charts.push([c, a]);
+    const ta = h('textarea', null, null, card); ta.dataset.note = 'attr:' + a; ta.placeholder = 'What do you notice about ' + a + '?'; bindNote(ta); });
+  charts.forEach(([c, a]) => drawAttr(c, a)); }
+
+/* ---------- pairs ---------- */
+const pa = document.getElementById('pair-a'), pb = document.getElementById('pair-b');
+[pa, pb].forEach(sel => Object.entries(D.groups).forEach(([g, list]) => { const og = h('optgroup', null, null, sel); og.label = g; list.forEach(a => h('option', null, a, og).value = a); }));
+pa.value = 'credit_score'; pb.value = 'debt_to_income_pct';
+[['credit_score', 'debt_to_income_pct'], ['income', 'monthly_expenses'], ['age', 'employment_status'], ['years_employed', 'employment_status'],
+ ['loan_amount', 'income'], ['num_prev_loans', 'debt_to_income_pct'], ['loan_purpose', 'loan_duration_months'], ['account_balance', 'credit_score']]
+ .forEach(([a, b]) => { const btn = h('button', 'xp-link', a + ' × ' + b, document.getElementById('pair-suggest')); btn.type = 'button';
+   btn.addEventListener('click', () => { pa.value = a; pb.value = b; drawPair(); }); });
+document.getElementById('pair-swap').addEventListener('click', () => { const t = pa.value; pa.value = pb.value; pb.value = t; drawPair(); });
+pa.addEventListener('change', drawPair); pb.addEventListener('change', drawPair);
+document.getElementById('log-chk').addEventListener('change', drawPair);
+
+function pairCells(a, b){ const ia = ATTRS.indexOf(a), ib = ATTRS.indexOf(b), flip = ia > ib;
+  const g = D.pairs[flip ? b + '|' + a : a + '|' + b], la = D.coarse[a], lb = D.coarse[b];
+  return {la, lb, cell: (i, j) => { const idx = flip ? j * la.length + i : i * lb.length + j; return {n: g.n[idx], d: g.d[idx]}; }}; }
+
+function drawPair(){ const a = pa.value, b = pb.value, box = document.getElementById('pair-heat'); box.replaceChildren();
+  const title = document.getElementById('pair-title');
+  if (a === b) { title.textContent = 'Choose two different attributes.'; document.getElementById('scatter-wrap').hidden = true; return; }
+  title.textContent = 'Default rate by ' + a + ' (rows) and ' + b + ' (columns)';
+  const {la, lb, cell} = pairCells(a, b), seq = SEQ();
+  const W = Math.max(320, box.clientWidth), lw = Math.min(150, 20 + Math.max(...la.map(s => s.length)) * 6.4);
+  const cw = Math.max(58, Math.min(130, (W - lw - 80) / lb.length)), ch = 46, longest = Math.max(...lb.map(s => s.length));
+  const rot = longest * 6.4 > cw - 6, top = rot ? Math.min(90, 16 + longest * 4.8) : 24;
+  const Wd = lw + cw * lb.length + 80, H = top + ch * la.length + 8;
+  const s = el('svg', {width: Wd, height: H, class: 'xp-svg', role: 'img', 'aria-label': title.textContent}, box);
+  lb.forEach((l, j) => { const x = lw + cw * j + cw / 2; if (rot) txt(s, x, top - 8, l, null, 'start', {transform: 'rotate(-35 ' + x + ' ' + (top - 8) + ')', style: 'font-size:11px'}); else txt(s, x, top - 8, l, null, 'middle', {style: 'font-size:11px'}); });
+  txt(s, lw + cw * lb.length + 10, top - 8, 'row overall', null, 'start', {style: 'font-size:11px'});
+  la.forEach((l, i) => { const y = top + ch * i; txt(s, lw - 10, y + ch / 2 + 4, l, null, 'end', {style: 'font-size:11.5px;fill:var(--ink)'});
+    let rn = 0, rd = 0;
+    lb.forEach((_, j) => { const c = cell(i, j), x = lw + cw * j; rn += c.n; rd += c.d;
+      const rate = c.n ? c.d / c.n : null, fill = rate == null ? 'var(--bg)' : ramp(seq, rate);
+      el('rect', {x: x + 1, y: y + 1, width: cw - 2, height: ch - 2, rx: 2, style: 'fill:' + fill + ';opacity:' + (c.n >= 30 ? 1 : .35)}, s);
+      if (rate != null) { const ink = (c.n >= 30 && lum(fill) < .55) ? '#ffffff' : 'var(--ink)';
+        txt(s, x + cw / 2, y + ch / 2 + 1, pct(rate, 0), 'xp-val', 'middle', {style: 'fill:' + ink});
+        txt(s, x + cw / 2, y + ch / 2 + 14, 'n ' + int(c.n), 'xp-small', 'middle', {style: 'fill:' + ink + ';opacity:.8'}); }
+      const ci = wilson(c.d, c.n);
+      hover(el('rect', {x, y, width: cw, height: ch, class: 'xp-hit'}, s), () => [a + ': ' + l, b + ': ' + lb[j],
+        'Default rate ' + pct(rate) + (c.n ? ' (95% CI ' + pct(ci[0], 0) + '–' + pct(ci[1], 0) + ')' : ''), int(c.n) + ' applicants, ' + int(c.d) + ' defaulted',
+        c.n < 30 ? 'Fewer than 30 applicants: unreliable' : '']); });
+    txt(s, lw + cw * lb.length + 10, y + ch / 2 + 4, pct(rn ? rd / rn : null, 0) + '  (n ' + int(rn) + ')', null, 'start', {style: 'font-size:11.5px;fill:var(--mute)'}); });
+  drawScatter(a, b); }
+
+function ticks(lo, hi, log){ if (log) { const out = []; for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) [1, 2, 5].forEach(m => { const v = m * 10 ** e; if (v >= lo && v <= hi) out.push(v); }); return out.length > 7 ? out.filter(v => /^1/.test(String(v))) : out; }
+  const span = hi - lo, st0 = 10 ** Math.floor(Math.log10(span / 5)), st = [1, 2, 5, 10].map(m => m * st0).find(v => span / v <= 6);
+  const out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) out.push(+v.toFixed(10)); return out; }
+
+function drawScatter(a, b){ const wrap = document.getElementById('scatter-wrap'), box = document.getElementById('pair-scatter'); box.replaceChildren();
+  const numeric = x => P[x].type !== 'categorical'; wrap.hidden = !(numeric(a) && numeric(b)); if (wrap.hidden) return;
+  document.getElementById('scatter-title').textContent = b + ' against ' + a + ' (random sample of 4,000 training applicants)';
+  const S = D.sample, useLog = document.getElementById('log-chk').checked;
+  const axis = (key) => { const vals = S[key].filter(v => v != null).sort((p, q) => p - q), st = P[key].stats;
+    const log = useLog && st.skew > 1.5 && vals[0] > 0; const q = f => vals[Math.min(vals.length - 1, Math.floor(f * vals.length))];
+    let lo = log ? vals[0] : q(.005), hi = log ? vals[vals.length - 1] : q(.995); if (lo === hi) { lo -= 1; hi += 1; }
+    return {log, lo, hi, f: v => log ? (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) : (v - lo) / (hi - lo)}; };
+  const ax = axis(a), ay = axis(b);
+  const W = Math.max(300, box.clientWidth), H = Math.min(420, Math.max(260, W * .5)), ml = 52, mb = 34, mt = 8, mr = 10;
+  const X = v => ml + ax.f(v) * (W - ml - mr), Y = v => mt + (1 - ay.f(v)) * (H - mt - mb);
+  const s = el('svg', {width: W, height: H, class: 'xp-svg', role: 'img', 'aria-label': document.getElementById('scatter-title').textContent}, box);
+  ticks(ax.lo, ax.hi, ax.log).forEach(v => { el('line', {x1: X(v), x2: X(v), y1: mt, y2: H - mb, class: 'xp-grid'}, s); txt(s, X(v), H - mb + 14, num(v), null, 'middle'); });
+  ticks(ay.lo, ay.hi, ay.log).forEach(v => { el('line', {x1: ml, x2: W - mr, y1: Y(v), y2: Y(v), class: 'xp-grid'}, s); txt(s, ml - 6, Y(v) + 3.5, num(v), null, 'end'); });
+  txt(s, W - mr, H - 4, a + (ax.log ? ' (log)' : ''), null, 'end', {style: 'font-size:11px;fill:var(--mute)'});
+  txt(s, ml + 4, mt + 10, b + (ay.log ? ' (log)' : ''), null, 'start', {style: 'font-size:11px;fill:var(--mute)'});
+  const acc = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim(), bar = getComputedStyle(document.documentElement).getPropertyValue('--bar').trim();
+  const g = el('g', null, s);
+  for (let i = 0; i < S.y.length; i++) { const vx = S[a][i], vy = S[b][i]; if (vx == null || vy == null) continue;
+    const fx = ax.f(vx), fy = ay.f(vy); if (fx < 0 || fx > 1 || fy < 0 || fy > 1) continue;
+    el('circle', {cx: X(vx).toFixed(1), cy: Y(vy).toFixed(1), r: 2.3, fill: S.y[i] ? acc : bar, 'fill-opacity': S.y[i] ? .7 : .8}, g); } }
+
+/* ---------- correlations ---------- */
+function drawCorr(){ const box = document.getElementById('corr-chart'); box.replaceChildren();
+  const cols = D.corr.cols, R = D.corr.r, n = cols.length, div = DIV();
+  const lw = 150, W = Math.max(320, box.clientWidth), cs = Math.max(20, Math.min(40, (W - lw - 10) / n)), top = 118;
+  const s = el('svg', {width: lw + cs * n + 10, height: top + cs * n + 6, class: 'xp-svg', role: 'img', 'aria-label': 'Correlation matrix'}, box);
+  cols.forEach((c, j) => { const x = lw + cs * j + cs / 2; txt(s, x, top - 8, c, null, 'start', {transform: 'rotate(-50 ' + x + ' ' + (top - 8) + ')', style: 'font-size:11px' + (c === 'loan_default' ? ';fill:var(--ink);font-weight:600' : '')}); });
+  cols.forEach((c, i) => { const y = top + cs * i; txt(s, lw - 8, y + cs / 2 + 4, c, null, 'end', {style: 'font-size:11px' + (c === 'loan_default' ? ';fill:var(--ink);font-weight:600' : '')});
+    cols.forEach((d, j) => { const r = R[i][j], x = lw + cs * j, fill = i === j ? 'var(--grid)' : ramp(div, (r + 1) / 2);
+      el('rect', {x: x + 1, y: y + 1, width: cs - 2, height: cs - 2, style: 'fill:' + fill}, s);
+      if (cs >= 30 && i !== j) txt(s, x + cs / 2, y + cs / 2 + 3.5, (Math.abs(r) < .005 ? '0' : (r < 0 ? '−' : '') + Math.abs(r).toFixed(2).replace(/^0/, '')), null, 'middle', {style: 'font-size:9.5px;fill:' + (Math.abs(r) > .55 ? '#fff' : 'var(--ink)')});
+      if (i !== j) hover(el('rect', {x, y, width: cs, height: cs, class: 'xp-hit'}, s), () => [c + ' × ' + d, 'r = ' + r.toFixed(3)]); }); }); }
+
+/* ---------- notes ---------- */
+const KEY = 'a3-explorer-note:';
+function bindNote(ta){ ta.value = localStorage.getItem(KEY + ta.dataset.note) || '';
+  ta.addEventListener('input', () => { localStorage.setItem(KEY + ta.dataset.note, ta.value); document.getElementById('saved-note').textContent = 'Saved in this browser.'; }); }
+document.querySelectorAll('section > textarea[data-note]').forEach(bindNote);
+document.getElementById('download').addEventListener('click', () => {
+  const parts = ['# Loan default data explorer: my notes', ''];
+  const add = (title, id) => { const v = (localStorage.getItem(KEY + id) || '').trim(); if (v) parts.push('## ' + title, '', v, ''); };
+  add('Conclusions', 'conclusions'); add('Signal strength', 'signal'); add('Missing values', 'missing');
+  ATTRS.forEach(a => add(a, 'attr:' + a)); add('Two attributes together', 'pairs'); add('Correlations', 'correlations');
+  const blob = new Blob([parts.join('\n')], {type: 'text/markdown'}), link = document.createElement('a');
+  link.href = URL.createObjectURL(blob); link.download = 'loan-explorer-notes.md'; document.body.appendChild(link); link.click(); link.remove(); });
+
+/* ---------- render & resize ---------- */
+sortSel.addEventListener('change', renderCards); groupSel.addEventListener('change', renderCards); unkChk.addEventListener('change', renderCards);
+function renderAll(){ drawIV(); renderCards(); drawPair(); drawCorr(); }
+renderAll();
+let lastW = innerWidth, timer;
+addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) < 20) return; clearTimeout(timer); timer = setTimeout(() => { lastW = innerWidth; renderAll(); }, 200); });
+dark.addEventListener('change', renderAll);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+{
+  "choices": {
+    "rf_card2": [
+      {
+        "fold": 1,
+        "selection_score": 0.85637,
+        "max_features": 0.3,
+        "min_samples_leaf": 3,
+        "outer_accuracy": 0.859
+      },
+      {
+        "fold": 2,
+        "selection_score": 0.85781,
+        "max_features": 0.3,
+        "min_samples_leaf": 3,
+        "outer_accuracy": 0.864
+      },
+      {
+        "fold": 3,
+        "selection_score": 0.85725,
+        "max_features": 0.3,
+        "min_samples_leaf": 3,
+        "outer_accuracy": 0.8585
+      },
+      {
+        "fold": 4,
+        "selection_score": 0.8555,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "outer_accuracy": 0.85575
+      },
+      {
+        "fold": 5,
+        "selection_score": 0.85288,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "outer_accuracy": 0.86125
+      }
+    ],
+    "hgb_card2": [
+      {
+        "fold": 1,
+        "selection_score": 0.85344,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 20,
+        "n_iter": 239,
+        "outer_accuracy": 0.856
+      },
+      {
+        "fold": 2,
+        "selection_score": 0.85419,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 20,
+        "n_iter": 282,
+        "outer_accuracy": 0.85975
+      },
+      {
+        "fold": 3,
+        "selection_score": 0.85119,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "n_iter": 210,
+        "outer_accuracy": 0.8575
+      },
+      {
+        "fold": 4,
+        "selection_score": 0.85406,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 100,
+        "n_iter": 271,
+        "outer_accuracy": 0.8575
+      },
+      {
+        "fold": 5,
+        "selection_score": 0.85169,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "n_iter": 190,
+        "outer_accuracy": 0.8625
+      }
+    ]
+  },
+  "dropped_per_fold": [
+    [
+      "loan_amount",
+      "income",
+      "payment_to_income"
+    ],
+    [],
+    [
+      "monthly_expenses",
+      "income"
+    ],
+    [
+      "payment_to_income",
+      "income",
+      "loan_amount"
+    ],
+    [
+      "income"
+    ]
+  ],
+  "shapes_per_fold": [
+    {
+      "age": "not monotone (bins kept)",
+      "income": "risk falls",
+      "credit_score": "risk falls",
+      "loan_amount": "risk rises",
+      "debt_to_income_pct": "risk rises",
+      "num_dependents": "not monotone (bins kept)",
+      "years_employed": "risk falls",
+      "account_balance": "risk falls",
+      "num_prev_loans": "risk rises",
+      "monthly_expenses": "risk falls",
+      "application_year": "not monotone (bins kept)",
+      "loan_duration_months": "risk rises",
+      "loan_to_income": "risk rises",
+      "expense_to_income": "not monotone (bins kept)",
+      "monthly_payment": "risk rises",
+      "payment_to_income": "risk rises",
+      "balance_to_loan": "risk falls",
+      "app_month": "not monotone (bins kept)",
+      "app_weekday": "not monotone (bins kept)"
+    },
+    {
+      "age": "not monotone (bins kept)",
+      "income": "risk falls",
+      "credit_score": "risk falls",
+      "loan_amount": "risk rises",
+      "debt_to_income_pct": "risk rises",
+      "num_dependents": "not monotone (bins kept)",
+      "years_employed": "risk falls",
+      "account_balance": "risk falls",
+      "num_prev_loans": "risk rises",
+      "monthly_expenses": "risk falls",
+      "application_year": "not monotone (bins kept)",
+      "loan_duration_months": "risk rises",
+      "loan_to_income": "risk rises",
+      "expense_to_income": "not monotone (bins kept)",
+      "monthly_payment": "risk rises",
+      "payment_to_income": "risk rises",
+      "balance_to_loan": "risk falls",
+      "app_month": "not monotone (bins kept)",
+      "app_weekday": "not monotone (bins kept)"
+    },
+    {
+      "age": "not monotone (bins kept)",
+      "income": "risk falls",
+      "credit_score": "risk falls",
+      "loan_amount": "risk rises",
+      "debt_to_income_pct": "risk rises",
+      "num_dependents": "not monotone (bins kept)",
+      "years_employed": "risk falls",
+      "account_balance": "risk falls",
+      "num_prev_loans": "risk rises",
+      "monthly_expenses": "risk falls",
+      "application_year": "not monotone (bins kept)",
+      "loan_duration_months": "risk rises",
+      "loan_to_income": "risk rises",
+      "expense_to_income": "not monotone (bins kept)",
+      "monthly_payment": "risk rises",
+      "payment_to_income": "risk rises",
+      "balance_to_loan": "risk falls",
+      "app_month": "not monotone (bins kept)",
+      "app_weekday": "not monotone (bins kept)"
+    },
+    {
+      "age": "not monotone (bins kept)",
+      "income": "risk falls",
+      "credit_score": "risk falls",
+      "loan_amount": "risk rises",
+      "debt_to_income_pct": "risk rises",
+      "num_dependents": "not monotone (bins kept)",
+      "years_employed": "risk falls",
+      "account_balance": "risk falls",
+      "num_prev_loans": "risk rises",
+      "monthly_expenses": "risk falls",
+      "application_year": "not monotone (bins kept)",
+      "loan_duration_months": "risk rises",
+      "loan_to_income": "risk rises",
+      "expense_to_income": "not monotone (bins kept)",
+      "monthly_payment": "risk rises",
+      "payment_to_income": "risk rises",
+      "balance_to_loan": "risk falls",
+      "app_month": "not monotone (bins kept)",
+      "app_weekday": "not monotone (bins kept)"
+    },
+    {
+      "age": "not monotone (bins kept)",
+      "income": "risk falls",
+      "credit_score": "risk falls",
+      "loan_amount": "risk rises",
+      "debt_to_income_pct": "risk rises",
+      "num_dependents": "not monotone (bins kept)",
+      "years_employed": "risk falls",
+      "account_balance": "risk falls",
+      "num_prev_loans": "risk rises",
+      "monthly_expenses": "risk falls",
+      "application_year": "not monotone (bins kept)",
+      "loan_duration_months": "risk rises",
+      "loan_to_income": "risk rises",
+      "expense_to_income": "not monotone (bins kept)",
+      "monthly_payment": "risk rises",
+      "payment_to_income": "risk rises",
+      "balance_to_loan": "risk falls",
+      "app_month": "not monotone (bins kept)",
+      "app_weekday": "not monotone (bins kept)"
+    }
+  ]
+}

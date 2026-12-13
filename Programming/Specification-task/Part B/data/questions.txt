@@ -1,0 +1,105 @@
+# QuestionBank practice file (Part B).
+# Order: the course, then topics and CLOs, then the questions that name them.
+# Blank lines and lines starting with # are skipped.
+
+COURSE
+code: 48024
+name: Programming 2
+language: en
+
+TOPIC
+code: lists
+title: Linked lists
+
+TOPIC
+code: design
+title: Object design
+
+TOPIC
+code: gui
+title: JavaFX windows
+
+CLO
+code: L.O.2
+text: Explain has-a and is-a.
+
+CLO
+code: L.O.3
+text: Use a list to store many items.
+
+CLO
+code: L.O.5
+text: Build an event-driven window.
+
+QUESTION
+qcode: lists.general.1.0100
+topic: lists
+clo: L.O.3
+difficulty: easy
+marks: 2
+type: MCQ
+In a typical Java implementation, which structure gives the fastest access
+to the element at a known index k?
+choice!: ArrayList
+choice: LinkedList
+choice: HashMap
+choice: TreeMap
+
+QUESTION
+qcode: lists.remove.2.0100
+topic: lists
+clo: L.O.3
+difficulty: medium
+marks: 3
+type: MCQ
+What happens if you call remove on a list while a for-each loop is walking that same list?
+choice: The item is removed safely
+choice!: A ConcurrentModificationException is usually thrown
+choice: The loop restarts from the first item
+choice: Nothing; remove is ignored inside a loop
+
+QUESTION
+qcode: design.isa.1.0100
+topic: design
+clo: L.O.2
+difficulty: easy
+marks: 1
+type: TF
+A QuestionBank should extend McqQuestion, because the bank is a kind of question.
+choice: true
+choice!: false
+
+QUESTION
+qcode: design.hasa.1.0100
+topic: design
+clo: L.O.2
+difficulty: easy
+marks: 1
+type: TF
+A course has its topics and its CLOs; this is composition, not inheritance.
+choice!: true
+choice: false
+
+QUESTION
+qcode: design.abstract.2.0100
+topic: design
+clo: L.O.2
+difficulty: hard
+marks: 4
+type: MCQ
+Which statement about an abstract class Question is correct?
+choice: It can be created with new Question()
+choice!: It can hold the fields every question shares
+choice: It cannot have any constructor
+choice: Its subclasses cannot add fields
+
+QUESTION
+qcode: gui.observable.1.0100
+topic: gui
+clo: L.O.5
+difficulty: medium
+marks: 2
+type: TF
+A TableView updates by itself when the ObservableList it shows changes.
+choice!: true
+choice: false

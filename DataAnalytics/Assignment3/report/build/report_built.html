@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>ida_a3_26226403</title>
+<style>
+/* APA 7 student-paper layout, adapted from the Assignment 2 report */
+@page{size:A4;margin:2.54cm 2.54cm 2.54cm 2.54cm;
+  @top-right{content:counter(page);font:12pt "Times New Roman",Times,serif;color:#000}}
+*{box-sizing:border-box}
+html{font:12pt/1.15 "Times New Roman",Times,serif;color:#000}
+body{margin:0}
+h1{font-size:12pt;font-weight:700;text-align:center;margin:0 0 12pt;line-height:1.5}
+h2{font-size:12pt;font-weight:700;text-align:center;margin:12pt 0 4pt;break-after:avoid}
+h3{font-size:12pt;font-weight:700;text-align:left;margin:8pt 0 3pt;break-after:avoid}
+h4{font-size:12pt;font-weight:700;font-style:italic;margin:10pt 0 3pt;break-after:avoid}
+p{margin:0 0 4pt;text-indent:1.27cm;orphans:3;widows:3}
+li p,td p,.note,.tn,.tt,.title p,.toc,.refs p,.noind,.code p{text-indent:0}
+ul,ol{margin:0 0 6pt;padding-left:1.27cm}li{margin:0 0 2pt}
+.mute{color:#444}
+.small{font-size:11pt}
+table{border-collapse:collapse;width:100%;font-size:11pt;line-height:1.15;margin:2pt 0 2pt;break-inside:avoid;font-variant-numeric:lining-nums tabular-nums}
+th{text-align:left;font-weight:400;border-top:1px solid #000;border-bottom:1px solid #000;padding:2pt 6pt 2pt 0;vertical-align:bottom}
+td{padding:1pt 6pt 1pt 0;vertical-align:top}
+tbody tr:last-child td{border-bottom:1px solid #000}
+td.n,th.n{text-align:right}
+tr.hi td{font-weight:700}
+tr.grp td{font-style:italic;padding-top:5pt}
+.tab,.fig{break-inside:avoid;margin:8pt 0 8pt}
+.tab,table,.tab.long,table.long{break-inside:auto}tr{break-inside:avoid}tr.grp{break-after:avoid}.tab.nb,.tab.nb table{break-inside:avoid}.refl{text-indent:0;margin:4pt 1.27cm 6pt}.tn,.tt{break-after:avoid}.tab .note,.fig .note{break-before:avoid}thead{display:table-header-group}.flow{break-inside:avoid}table.long{font-size:11pt}table.long tr{break-inside:avoid}.tab.nb,.tab.nb table{break-inside:avoid}.refl{text-indent:0;margin:4pt 1.27cm 6pt}
+.tn{font-weight:700;margin:0 0 6pt}
+.tt{font-style:italic;margin:0 0 6pt}
+.note{font-size:11pt;margin:4pt 0 0;line-height:1.35}
+figure{margin:0}
+figure img{width:100%;display:block}
+figure.w90 img{width:90%;margin:0 auto}figure.w85 img{width:85%;margin:0 auto}figure.w75 img{width:75%;margin:0 auto}
+figure.w70 img{width:70%;margin:0 auto}figure.w60 img{width:60%;margin:0 auto}figure.w50 img{width:50%;margin:0 auto}figure.w65 img{width:65%;margin:0 auto}figure.w55 img{width:55%;margin:0 auto}
+.title{text-align:center;padding-top:5.2cm}
+.title h1{margin-bottom:30pt}
+.title p{text-align:center;margin:0;line-height:2}
+.toc{list-style:none;padding:0;margin:0;font-size:12pt;line-height:1.45}
+.toc li{display:flex;align-items:baseline;margin:0}
+.toc li .t{white-space:nowrap}
+.toc li .d{flex:1;border-bottom:1.2pt dotted #000;margin:0 3pt;transform:translateY(-3pt)}
+.toc li.sub{padding-left:0.6cm}
+.toc li.sub2{padding-left:1.2cm}
+.pb{break-before:page}
+.flow{display:flex;align-items:stretch;gap:0;margin:4pt 0 2pt;break-inside:avoid}
+.flow .box{flex:1;border:.8pt solid #000;padding:5pt 6pt;font-size:11pt;line-height:1.25}
+.flow .box b{display:block;font-size:11pt;margin-bottom:2pt}
+.flow .box.acc{border:1.6pt solid #000}
+.flow .ar{width:14pt;display:flex;align-items:center;justify-content:center;font-size:12pt}
+pre{font:7.5pt/1.2 Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word;margin:0 0 8pt}
+.code h3{font-size:11pt;margin:9pt 0 2pt}
+.shot{border:.8pt dashed #777;color:#777;font-size:11pt;padding:14pt 10pt;margin:4pt 0 10pt;text-align:center}
+.two{display:flex;gap:16pt}.two>div{flex:1}
+.refs p{padding-left:1.27cm;text-indent:-1.27cm;line-height:1.5;margin-bottom:4pt}
+.kf{margin:0 0 6pt}
+</style>
+</head>
+<body>
+
+<!-- ============ TITLE PAGE ============ -->
+<section class="title">
+<h1>Predicting Loan Default: From Risk Thresholds in the Data to a Scorecard-Guided Random Forest</h1>
+<p>Khanh Tuong Huynh (Student ID: 26226403)</p>
+<p>Faculty of Engineering and Information Technology, University of Technology Sydney</p>
+<p>31250 Introduction to Data Analytics: Assessment Task 3</p>
+<p>Tobias Cibis</p>
+<p>December 10, 2026</p>
+</section>
+
+<section class="pb">
+<h2 style="margin-top:0">Table of Contents</h2>
+<ol class="toc"><li><span class='t'>Executive Summary</span><span class='d'></span><span>3</span></li>
+<li><span class='t'>1. The Data Mining Problem</span><span class='d'></span><span>4</span></li>
+<li><span class='t'>2. Understanding the Data: Notable Findings</span><span class='d'></span><span>5</span></li>
+<li class='sub'><span class='t'>2.1 Quality and Consistency</span><span class='d'></span><span>5</span></li>
+<li class='sub'><span class='t'>2.2 Missing Values Carry Information</span><span class='d'></span><span>6</span></li>
+<li class='sub'><span class='t'>2.3 Risk Changes in Steps at Round-Number Thresholds</span><span class='d'></span><span>6</span></li>
+<li class='sub'><span class='t'>2.4 Credit Score and Debt Combine</span><span class='d'></span><span>8</span></li>
+<li class='sub'><span class='t'>2.5 What Carries No Signal</span><span class='d'></span><span>8</span></li>
+<li class='sub'><span class='t'>2.6 Common Assumptions Versus the Evidence</span><span class='d'></span><span>8</span></li>
+<li class='sub'><span class='t'>2.7 A Ceiling Set by Label Noise</span><span class='d'></span><span>10</span></li>
+<li class='sub'><span class='t'>2.8 From the Data to the Model: A Credit Officer&#x27;s Analogy</span><span class='d'></span><span>10</span></li>
+<li><span class='t'>3. Data Preprocessing and Transformations</span><span class='d'></span><span>11</span></li>
+<li class='sub'><span class='t'>3.1 Justification of the Main Choices</span><span class='d'></span><span>12</span></li>
+<li><span class='t'>4. How the Problem Was Approached</span><span class='d'></span><span>13</span></li>
+<li class='sub'><span class='t'>4.1 The Benchmark: Submissions 1 to 5</span><span class='d'></span><span>13</span></li>
+<li class='sub'><span class='t'>4.2 Diagnosing Where the Limit Was</span><span class='d'></span><span>13</span></li>
+<li class='sub'><span class='t'>4.3 The Decisions Behind Submissions 6 to 14</span><span class='d'></span><span>13</span></li>
+<li class='sub'><span class='t'>4.4 Evaluation Rules</span><span class='d'></span><span>15</span></li>
+<li><span class='t'>5. Classification Techniques, Parameter Settings and Results</span><span class='d'></span><span>15</span></li>
+<li class='sub'><span class='t'>5.1 The Five Required Families</span><span class='d'></span><span>15</span></li>
+<li class='sub'><span class='t'>5.2 Additional Classifiers</span><span class='d'></span><span>16</span></li>
+<li class='sub'><span class='t'>5.3 Summary of All Results</span><span class='d'></span><span>17</span></li>
+<li><span class='t'>6. The Most Engineered Model: A Scorecard Feeding a Random Forest</span><span class='d'></span><span>17</span></li>
+<li class='sub'><span class='t'>6.1 Building the Scorecard</span><span class='d'></span><span>17</span></li>
+<li class='sub'><span class='t'>6.2 Feeding the Forest Without Leakage</span><span class='d'></span><span>19</span></li>
+<li class='sub'><span class='t'>6.3 How the Model Solves the Problem</span><span class='d'></span><span>19</span></li>
+<li class='sub'><span class='t'>6.4 What the Engineering Bought</span><span class='d'></span><span>19</span></li>
+<li><span class='t'>7. Selecting the Best Classifier</span><span class='d'></span><span>20</span></li>
+<li><span class='t'>8. Kaggle Submission Scores</span><span class='d'></span><span>21</span></li>
+<li class='sub'><span class='t'>8.1 Best Local Model Versus Best Kaggle Model</span><span class='d'></span><span>22</span></li>
+<li><span class='t'>9. Discussion and Limitations</span><span class='d'></span><span>22</span></li>
+<li><span class='t'>10. Conclusion</span><span class='d'></span><span>22</span></li>
+<li><span class='t'>References</span><span class='d'></span><span>23</span></li>
+<li><span class='t'>Appendix A. Python Code</span><span class='d'></span><span>24</span></li>
+<li><span class='t'>Appendix B. GenAI Statement</span><span class='d'></span><span>38</span></li></ol>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="pb">
+<h1>Predicting Loan Default: From Risk Thresholds in the Data to a Scorecard-Guided Random Forest</h1>
+<h2 id="s0">Executive Summary</h2>
+<p>This summary is written for the client's credit and risk managers, who need to know what the model can do for their approval decisions, what drives default in their loan book, and what to do next. The technical detail behind each statement is in Sections 1 to 9.</p>
+<p><b>What was asked.</b> The client wants to predict, at the time of application, whether a borrower will default. Using 20,000 past loans with known outcomes (7,733, or 38.7%, defaulted), I built and compared fourteen prediction models and used them to predict the outcome of 15,000 new applications, which were scored independently on the subject's Kaggle competition.</p>
+<p><b>What the recommended model achieves.</b> The recommended model is a credit scorecard whose points are reviewed by a random forest (Section 6). On loans it had not seen during training, it predicts the outcome correctly for 86 of every 100 applicants (accuracy 0.8597), against 61 of 100 for the naive rule of approving everyone. It identifies 78 of every 100 future defaulters, and when it flags an applicant as a likely defaulter it is right 85% of the time. Its independent Kaggle score of 0.86123 confirms this level on new applicants. Each decision can be explained as a sum of points, so a refusal can be justified to the applicant and to a regulator.</p>
+<p><b>What drives default in this loan book.</b> The findings below are the ones the client can act on directly.</p>
+<ol>
+<li><b>Credit score works as a set of cut-offs, not a sliding scale.</b> About 72% of applicants with a score below 580 defaulted, 43% between 580 and 650, and 22% above 650. Within each of these ranges a higher score makes little difference. <i>For the client:</i> 580 and 650 are natural decision points for approval policy.</li>
+<li><b>Debt-to-income (DTI) above 35% is a warning line.</b> Default rises from 26% for applicants at 34–35% DTI to 48% at 35–36%, and to 68% above 45%. <i>For the client:</i> a 35% DTI limit, close to the 36% rule many lenders already use, separates safe from risky borrowers in this data.</li>
+<li><b>The worst profile is a low score combined with high debt.</b> Applicants with a score of 580 or less default 63–66% of the time when their DTI is low, but 86–88% when it is above 35%. Even the best credit band defaults 51% of the time above 45% DTI. <i>For the client:</i> score and DTI should be assessed together; a policy that checks them one at a time will approve some of the riskiest applicants.</li>
+<li><b>Short employment, many previous loans and a blank account balance add risk.</b> Risk drops once an applicant has been employed for about two years, rises from 36% to 45% between five and six previous loans, and is 48% for applicants who leave their account balance blank, against 38% for those who state it. <i>For the client:</i> a missing balance should trigger a request for evidence rather than be ignored.</li>
+<li><b>Demographics do not predict default.</b> Default rates differ by at most two percentage points across gender, region, education, marital status and employment type. <i>For the client:</i> these attributes can be left out of decisions, which also avoids unfair treatment; gender is excluded from the model.</li>
+<li><b>About one outcome in eight cannot be predicted from the application.</b> Even among the applicants the model rates safest, 11% still default, and 12% of the riskiest still repay, which is consistent with events after approval such as illness or job loss. <i>For the client:</i> no model on this data will be much more accurate than about 86–88%, so the remaining errors should be managed through pricing and monitoring rather than a search for a better algorithm.</li>
+</ol>
+<p><b>Recommendations.</b></p>
+<ol>
+<li>Adopt the scorecard-guided random forest for application screening, and use its points to explain each decision.</li>
+<li>Choose the approval threshold by cost. The model is tuned for overall accuracy; if a missed default costs much more than a refused customer, lowering the threshold from 0.5 to 0.35 catches 80 instead of 78 of every 100 defaulters, at the cost of more refusals (Section 7).</li>
+<li>Refer applicants below a 580 score with a DTI above 35% for manual review, and request evidence when the account balance is missing.</li>
+<li>Confirm the data definitions before deployment. Monthly expenses exceed one twelfth of income for 85% of applicants, and several records are implausible (for example, retirees under 40), so the units and the source of the data should be checked (Section 2.1).</li>
+<li>Monitor the model's accuracy and its outcomes for different applicant groups after deployment, and refit it when the loan book changes.</li>
+</ol>
+</section>
+
+<!-- ============ 1 PROBLEM ============ -->
+<section>
+<h2 id="s1">1. The Data Mining Problem</h2>
+<p><b>Business problem.</b> A consulting client (a lender) needs to decide whether to approve loan applications. Approving an applicant who later defaults loses the loan; refusing one who would have repaid loses a customer. The task is to learn, from past loans with known outcomes, a rule that predicts which new applicants will default.</p>
+<p><b>Data mining task.</b> This is a supervised, binary classification problem.</p>
+<ul>
+<li><b>Input:</b> one row per application with 19 attributes (Table 1).</li>
+<li><b>Output:</b> a class label, 1 for "will default" and 0 for "will repay".</li>
+<li><b>Training set:</b> <i>Assignment3-Loan-Dataset</i>, 20,000 rows with the label.</li>
+<li><b>Prediction set:</b> <i>Assignment3-Unknown-Dataset</i>, 15,000 rows without it. Their predictions are submitted to Kaggle as <code>row ID, Predicted-Loan-Default</code> (Row0 to Row14999).</li>
+</ul>
+<div class="tab nb"><p class="tn">Table 1</p><p class="tt">Input Attributes and Target, Grouped by What They Describe</p><table>
+<thead><tr><th>Group</th><th>Attributes</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td>Repayment capacity</td><td>income, monthly_expenses, account_balance, debt_to_income_pct, years_employed, employment_status</td><td>numeric; categorical</td></tr>
+<tr><td>Credit history</td><td>credit_score, num_prev_loans</td><td>numeric</td></tr>
+<tr><td>The loan</td><td>loan_amount, loan_duration_months (12–84), loan_purpose</td><td>numeric; categorical</td></tr>
+<tr><td>Applicant profile</td><td>age, gender, num_dependents, education_level, marital_status, region</td><td>numeric; categorical</td></tr>
+<tr><td>Timing</td><td>application_date, application_year (2010–2024)</td><td>date; numeric</td></tr>
+<tr><td>Target</td><td>loan_default (0/1)</td><td>binary</td></tr>
+</tbody></table></div>
+<p><b>Evaluation measure.</b> Kaggle's score behaves like classification accuracy: it matched hold-out accuracy within about 0.01 for every submission. In the training data 38.7% of loans defaulted (7,733 of 20,000), so a model that always predicts "repay" already reaches 0.613. That is the floor any useful model must clear. Kaggle reports a <i>public</i> score on about 70% of the unknown rows and keeps a <i>private</i> score on the other 30% for the final ranking. As the brief warns, the public score must not be used to tune models. All model choices in this project were therefore made on cross-validation over the 20,000 labelled rows, and Kaggle served only as an independent check.</p>
+</section>
+
+<!-- ============ 2 DATA ============ -->
+<section>
+<h2 id="s2">2. Understanding the Data: Notable Findings</h2>
+<p>Before modelling, the data was examined for quality problems, for how each attribute relates to default, and for patterns that should shape the model. The exploration builds on Assignment 2, where a sample of 3,000 loans from the same lender showed a credit-score cliff near 580 (73.9% default below it) and a sharp rise in risk above 35% DTI. The full set of 20,000 loans was used to test whether those patterns hold at scale and how exactly they should enter a model. Each finding below ends with <i>What this means</i>: its meaning for the lender and its consequence for modelling.</p>
+
+<h3 id="s21">2.1 Quality and Consistency</h3>
+<ul>
+<li><b>Clean and consistent with the unknown set.</b> There are no duplicate rows and no overlap between the training and unknown sets, and every column lies within a plausible range (age 18–74, credit score 315–850, DTI 1–93.5%). The unknown set has the same averages as the training set (mean credit score 649.8 vs 649.4, DTI 28.4% vs 28.7%), so a model fitted on one should transfer to the other.</li>
+<li><b>Heavily skewed money columns.</b> Account balance has a median of 4,918 but a maximum of 632,158 (skewness 8.6). Loan amount (skewness 3.4) and income (2.2) are also skewed. Distance-based models (KNN, SVM, MLP) are sensitive to this; tree models, which only compare a value with a threshold, are not.</li>
+<li><b>Ambiguous units.</b> Monthly expenses × 12 exceeds income in 85% of rows, although expenses never exceed income itself; the median is 23.5% of income. Either "income" is not annual or "monthly expenses" is not monthly, and the attribute sheet allows both. Ratios built from these columns are therefore treated as relative measures only.</li>
+<li><b>Signs of synthetic data.</b> 37.9% of "Retired" applicants are under 40, "Unemployed" applicants earn the same median income as full-time workers (48,921 vs 48,455), and 5.9% of applicants have worked more years than is possible since age 16. The columns appear to have been generated largely independently of each other. Credit score is also unrelated to income, age and savings (all |r| &lt; 0.02), high-school graduates earn the most (median 49,252) and every marital status averages about three dependants. <i>What this means:</i> attributes such as employment status cannot be expected to carry the meaning their names suggest, so each must earn its place by evidence.</li>
+<li><b>Redundant pair.</b> Income and monthly expenses are almost the same variable (r = 0.90), the only strongly correlated pair of predictors. <i>What this means:</i> for a lender the two columns measure the same thing, the size of the applicant's household budget, so one adds little once the other is known. For modelling, a linear model given both can assign one of them a meaningless negative weight, as happened in Stage 5 (Section 6), so the final scorecard keeps only variables whose weights point in the expected direction.</li>
+</ul>
+
+<h3 id="s22">2.2 Missing Values Carry Information</h3>
+<p>Seven columns have gaps, and 49.6% of all rows miss at least one value. Deleting incomplete rows would discard half of the training data. It is also impossible for the unknown set, where every row needs a prediction. Table 2 compares default rates with and without each value.</p>
+<div class="tab nb"><p class="tn">Table 2</p><p class="tt">Missing Values and the Default Rate With and Without Them</p><table>
+<thead><tr><th>Column</th><th class="n">Missing (train)</th><th class="n">Missing (unknown)</th><th class="n">Default rate if missing</th><th class="n">Default rate if present</th></tr></thead>
+<tbody>
+<tr class="hi"><td>account_balance</td><td class="n">7.0%</td><td class="n">6.9%</td><td class="n">47.7%</td><td class="n">38.0%</td></tr>
+<tr class="hi"><td>years_employed</td><td class="n">7.9%</td><td class="n">7.4%</td><td class="n">31.1%</td><td class="n">39.3%</td></tr>
+<tr><td>education_level</td><td class="n">16.3%</td><td class="n">16.5%</td><td class="n">38.9%</td><td class="n">38.6%</td></tr>
+<tr><td>marital_status</td><td class="n">12.4%</td><td class="n">11.6%</td><td class="n">40.0%</td><td class="n">38.5%</td></tr>
+<tr><td>monthly_expenses</td><td class="n">9.3%</td><td class="n">9.3%</td><td class="n">38.7%</td><td class="n">38.7%</td></tr>
+<tr><td>income</td><td class="n">6.2%</td><td class="n">5.7%</td><td class="n">37.7%</td><td class="n">38.7%</td></tr>
+<tr><td>num_dependents</td><td class="n">5.2%</td><td class="n">5.1%</td><td class="n">37.7%</td><td class="n">38.7%</td></tr>
+</tbody></table><p class="note"><i>Note.</i> An applicant who leaves the balance blank is riskier, and one who leaves employment years blank is safer; the other gaps behave like random omissions.</p></div>
+<p><i>What this means:</i> whether an applicant answers a question is itself evidence. A blank balance raises the default rate by almost 10 percentage points, probably because applicants with little or no savings prefer not to state them; a blank employment history lowers it by 8 points. Because the gap depends on the applicant's situation, the values are not missing completely at random (Little &amp; Rubin, 2019), and filling them with a median would erase a real signal. Missing values were therefore kept as information: later stages add a missing flag, or treat "missing" as its own risk band, instead of hiding it.</p>
+
+<h3 id="s23">2.3 Risk Changes in Steps at Round-Number Thresholds</h3>
+<p>Figure 1 plots the default rate across the four most informative numeric attributes. The striking pattern is that risk is flat over wide ranges and then jumps:</p>
+<ul>
+<li><b>Credit score:</b> about 72% below 580, 43% from 580 to 650, and 22% above 650.</li>
+<li><b>DTI:</b> about 29% up to 35%, then 46% (from 26.1% at 34–35% to 47.8% at 35–36%), and 68% above 45%.</li>
+<li><b>Employment and history:</b> risk falls after two years of employment and rises after six previous loans.</li>
+</ul>
+<div class="fig"><p class="tn">Figure 1</p><p class="tt">Default Rate Across the Four Strongest Numeric Attributes</p><figure class="w65"><img src="figures/fig1_steps.png" alt="Default rate across credit score, DTI, years employed and previous loans"></figure><p class="note"><i>Note.</i> Bands with at least 50 applicants; the grey line is the overall default rate of 38.7%. Dashed lines mark the breakpoints later learned by the scorecard. Risk forms plateaus separated by sharp steps.</p></div>
+<p>These breakpoints sit close to familiar lending rules. In every one of the five CV folds, the trees that built the scorecard independently chose the same cut. Table 3 compares the learned cuts with common rules.</p>
+<div class="tab nb"><p class="tn">Table 3</p><p class="tt">Learned Breakpoints Compared With Common Lending Rules</p><table>
+<thead><tr><th>Common lending rule</th><th>Learned breakpoint</th><th class="n">Default just below</th><th class="n">Default just above</th><th>Chosen in folds</th></tr></thead>
+<tbody>
+<tr><td>Credit score below 580 is "poor" (FICO)</td><td>580</td><td class="n">73.4%</td><td class="n">41.7%</td><td>5 of 5</td></tr>
+<tr><td>Total DTI above 36% is a warning sign</td><td>35%</td><td class="n">36.1%</td><td class="n">47.9%</td><td>5 of 5</td></tr>
+<tr><td>Lenders prefer two years in a job</td><td>1.9 years</td><td class="n">51.2%</td><td class="n">36.3%</td><td>5 of 5</td></tr>
+<tr><td>Credit score from 670 is "good" (FICO)</td><td>650</td><td class="n">55.0%*</td><td class="n">22.3%*</td><td>5 of 5</td></tr>
+</tbody></table><p class="note"><i>Note.</i> Rates are for applicants within a narrow window either side of the rule's threshold (credit ±20 points, DTI ±2 points, employment ±1 year). *All applicants below or above the cut. Rule thresholds follow myFICO (2024).</p></div>
+<p><i>What this means:</i> the lender's risk does not grow smoothly with debt or fall smoothly with credit quality; it changes at a few policy-like lines. Moving an applicant from a score of 600 to 640 changes little, but moving from 575 to 585 changes a lot. A model for this data must therefore be able to draw sharp thresholds. Tree-based models and banded scorecards do this naturally. KNN, RBF-SVMs and neural networks approximate a step with a smooth curve and need many examples near each threshold to do it well.</p>
+
+<h3 id="s24">2.4 Credit Score and Debt Combine</h3>
+<p>Credit score and DTI are unrelated to each other (r = 0.004), yet their effects are not additive (Figure 2). For applicants with a credit score of 580 or less, a low DTI barely helps (63–66% default), but a DTI above 35% pushes default to 86–88%. Even the best credit band (above 662) defaults 51% of the time when DTI exceeds 45%, against 14–15% at low DTI. Because the two variables are independent, this is a genuine interaction, not an artefact of correlation.</p>
+<div class="fig"><p class="tn">Figure 2</p><p class="tt">Default Rate by Credit Score Band and Debt-to-Income Band</p><figure class="w55"><img src="figures/fig2_credit_dti.png" alt="Default rate by credit score band and DTI band"></figure><p class="note"><i>Note.</i> All 20,000 labelled rows; n = applicants per cell; DTI cuts at 12.1%, 34.9% and 45.0%. Moving right (more debt) hurts far more when the credit score is low or middling.</p></div>
+<p><i>What this means:</i> the danger of high debt depends on the applicant's credit record: a borrower with a strong record can absorb a high repayment burden more often than one with a weak record. A model that adds up separate effects (a logistic regression, a plain scorecard, a linear SVM) will misprice these cells. The model needs either interaction terms or a learner that builds interactions, such as a tree ensemble.</p>
+
+<h3 id="s25">2.5 What Carries No Signal</h3>
+<p>Information value (IV) measures how well an attribute's bands separate defaulters from repayers. Values below 0.02 are conventionally useless, 0.1–0.3 medium, and above 0.3 strong (Siddiqi, 2006). Every demographic attribute is useless, with default rates almost identical across groups: gender 38.4–39.0% (IV 0.0001), region 37.7–39.8% (IV 0.0011), education 37.2–39.1% (IV 0.0003) and employment type 37.1–39.2% (IV 0.0008).</p>
+<p>Age, number of dependants, loan purpose and the application date are equally flat; only the length of employment matters, not its type. <i>What this means:</i> in this loan book, who the applicant is says nothing about whether they repay; only their finances and credit history do. These attributes can be left out without losing accuracy, and gender, a protected attribute in lending, was excluded from the final model on fairness grounds.</p>
+
+<h3 id="s2x">2.6 Common Assumptions Versus the Evidence</h3>
+<p>Lenders work with rules of thumb about who is a safe borrower. Table 4 sets seven of them against the 20,000 loans and notes the opportunity each result opens for the client.</p>
+<div class="tab long"><p class="tn">Table 4</p><p class="tt">Common Lending Assumptions Tested Against the Data</p><table class="long">
+<thead><tr><th style="width:22%">Common assumption</th><th style="width:46%">What the data shows</th><th>Opportunity for the lender</th></tr></thead>
+<tbody>
+<tr><td>A higher income makes a safer borrower</td><td>Only partly. Default falls from 46% in the lowest income fifth to 35% in the highest, a weak effect (IV 0.03). What matters is the loan <i>relative to</i> income: 33% when the loan is at most 0.2 times income, 54% above 0.8 times and 74% above 1.2 times</td><td>Limit the loan to a multiple of income (about 0.8) rather than set an income floor</td></tr>
+<tr><td>Large loans are risky</td><td>Risk is flat up to about 20,000 (34%), then climbs to 48% between 30,000 and 40,000 and 68% above 60,000</td><td>Add a review step for loans above 30,000</td></tr>
+<tr><td>A longer term makes repayments affordable, so it is safer</td><td>The opposite. 24-month loans are the safest (32%) and 60- and 84-month loans the riskiest (45% and 44%), although loan size, credit score and DTI are the same across terms. For applicants below a 580 score, 81% of 60-month loans default against 65% of 24-month loans</td><td>Offer weaker applicants shorter terms, and price long terms higher</td></tr>
+<tr><td>Borrowers with many previous loans are experienced and safe</td><td>Flat at 31–36% for up to five previous loans, then 45–46% from six onwards</td><td>Treat six or more loans as a sign of repeated borrowing and check current debts</td></tr>
+<tr><td>Savings act as a buffer</td><td>Confirmed. Default falls from 45% in the lowest balance fifth to 32% in the highest, and is 48% when the balance is left blank</td><td>Ask for evidence of savings when the balance is low or missing</td></tr>
+<tr><td>Unemployed and retired applicants are riskier; graduates are safer</td><td>Not in this data. Unemployed (37.8%) and retired (37.1%) applicants default slightly <i>less</i> than full-time workers (38.9%), and PhD holders (37.2%) about as often as school leavers (38.6%); no difference is significant</td><td>Judge applicants on their finances, not their labels, which also avoids unfair treatment</td></tr>
+<tr><td>Economic shocks such as COVID-19 raise defaults</td><td>2020 (39.4%) and 2021 (37.6%) were ordinary years. Rates vary between years (35.6–43.5%, p = 0.007) but with no trend</td><td>No time-based rule is justified; monitor default rates instead</td></tr>
+</tbody></table><p class="note"><i>Note.</i> Default rates from all 20,000 labelled loans; "fifth" means quintile. Loan amounts and incomes are in the dataset's own units.</p></div>
+<p><b>Putting it together: the same high-risk lender, with a prime segment inside.</b> In Assignment 2, the evidence pointed to a subprime lender, one that lends to borrowers mainstream banks would refuse. The full dataset tells the same story. The default rate is 38.7% (40.2% in the Assignment 2 sample); assuming income is annual and in Australian dollars, 77.1% of applicants earn less than the median full-time earnings of Australian women (Australian Bureau of Statistics [ABS], 2025); the median account balance is only 4,918; and 21.6% of approved applicants have a credit score in the FICO "poor" range below 580 (myFICO, 2024). Inside this book, however, two very different groups stand out. Applicants with a score of at least 650, a DTI below 35% and two or more years in their job make up 21.5% of the book and default only 12.9% of the time, a third of the average. At the other end, 689 applicants with a score below 580 and a DTI of 45% or more default 87.7% of the time. The opportunity for the client is to compete for the first group with faster approval and better rates, and to decline or price the second.</p>
+
+<p class="refl"><b><i>Reflection.</i></b> <i>The loan-term result surprised me most. I assumed that spreading a loan over more years would make it easier to repay, yet the longest loans failed most often, even for applicants with identical scores and debts. It reminded me that a rule that sounds obvious still has to be checked against the data.</i></p>
+<h3 id="s26">2.7 A Ceiling Set by Label Noise</h3>
+<p>Figure 3 is a calibration check of the final model's out-of-fold probabilities. If outcomes were fully predictable, the curve would reach 0% and 100% at its ends. Instead it flattens: applicants placed in the safest band (predicted probability below 0.1, n = 4,427) still default 11% of the time, and those in the riskiest band (above 0.9, n = 1,781) still repay 12% of the time. Moreover, 2,305 applicants are misclassified by all six models compared in Stage 6, which is 82% of the final model's 2,806 errors.</p>
+<div class="fig"><p class="tn">Figure 3</p><p class="tt">Calibration of the Final Model's Out-of-Fold Probabilities</p><figure class="w50"><img src="figures/fig3_calibration.png" alt="Calibration curve of the final model"></figure><p class="note"><i>Note.</i> Observed default rate against predicted probability, out-of-fold over 20,000 rows. The plateaus at about 11% and 88% suggest that roughly one outcome in eight is not determined by the application data.</p></div>
+<p><i>What this means:</i> some loans fail for reasons that happen after the application, such as illness, separation or job loss, and no model can see those. Accuracy therefore cannot exceed about 0.86–0.88 whatever the algorithm. Improvements near the top will therefore be small, and they must be tested statistically rather than read from a leaderboard.</p>
+
+<h3 id="s27">2.8 From the Data to the Model: A Credit Officer's Analogy</h3>
+<p>The data behaves like the records of a bank that lends by a rulebook. Its risk policy has hard thresholds (580, 35%, two years). Its senior officers know that some combinations are worse than the rules suggest (poor credit <i>and</i> high debt). And roughly one outcome in eight is decided by events that never appear on the application form, such as illness or job loss. This analogy translated directly into the design of the final model (Table 5).</p>
+<div class="tab nb"><p class="tn">Table 5</p><p class="tt">How Each Data Finding Shaped the Model, Through the Analogy of a Bank's Credit Officer</p><table>
+<thead><tr><th style="width:27%">What the data shows</th><th style="width:33%">What an experienced lender does</th><th>Modelling decision</th></tr></thead>
+<tbody>
+<tr><td>Risk jumps at a few thresholds (§2.3)</td><td>Uses a scorecard: each attribute is banded and each band earns points</td><td>Build a credit scorecard with learned, monotone risk bands at round breakpoints</td></tr>
+<tr><td>Credit and debt interact (§2.4)</td><td>A senior officer reviews the score together with the whole file</td><td>Feed the scorecard points into a random forest, a "panel" of 400 trees that each see the score and part of the file</td></tr>
+<tr><td>Blank balance means risk; blank employment means safety (§2.2)</td><td>Treats "not disclosed" as information in itself</td><td>"Missing" is its own band with its own points, not an imputed value</td></tr>
+<tr><td>Demographics are flat (§2.5)</td><td>Does not judge by gender, region or education</td><td>Exclude gender; let weak attributes earn no points</td></tr>
+<tr><td>About 12% of outcomes are unpredictable (§2.7)</td><td>Accepts that some good-looking loans fail</td><td>Expect a ceiling near 0.86 and judge small gains with paired significance tests</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============ 3 PREPROCESSING ============ -->
+<section>
+<h2 id="s3">3. Data Preprocessing and Transformations</h2>
+<p>Preprocessing grew in three generations, each motivated by the findings above. All learned steps (medians, bins, weights of evidence, logistic weights, feature selection) are fitted on the training part of each fold only and then applied to the held-out part. This prevents information from the evaluation rows leaking into the model.</p>
+<div class="tab"><p class="tn">Table 6</p><p class="tt">Preprocessing and Transformations by Generation</p><table>
+<thead><tr><th style="width:22%">Step</th><th>Transformation</th></tr></thead>
+<tbody>
+<tr><td colspan="2"><b>Generation 1: baseline (Stage 1, all five required models)</b></td></tr>
+<tr><td>Drop the date</td><td><i>application_date</i> removed (its year duplicates <i>application_year</i>)</td></tr>
+<tr><td>Numeric columns</td><td>Median imputation, then standardisation (zero mean, unit variance)</td></tr>
+<tr><td>Categorical columns</td><td>Missing filled as the category "Missing", then one-hot encoding (unknown categories ignored)</td></tr>
+<tr><td colspan="2"><b>Generation 2: engineered features (Stages 2–4)</b></td></tr>
+<tr><td>Ratio features</td><td>loan / income, balance / loan, monthly payment = loan / duration, payment / income, expenses / income</td></tr>
+<tr><td>Missing flags</td><td>0/1 flag for each column with gaps</td></tr>
+<tr><td>Date parts</td><td>Application month and weekday (tested; no signal, IV ≤ 0.002, so not kept)</td></tr>
+<tr><td>Native handling</td><td>HistGradientBoosting and CatBoost receive raw categories and missing values directly</td></tr>
+<tr><td>Feature selection</td><td>KNN keeps 6 features ranked by mutual information</td></tr>
+<tr><td colspan="2"><b>Generation 3: risk bands and scorecard (Stages 3B, 5 and 6)</b></td></tr>
+<tr><td>Scorecard inputs</td><td>Supervised risk bands per attribute (missing as its own band), made monotone, cut at round breakpoints and coded by weight of evidence, plus credit × DTI interaction cells; built inside each training fold (Section 6.1)</td></tr>
+<tr><td>Fairness</td><td>Gender excluded from the scorecard and the hybrid (protected attribute; no signal, IV 0.0001)</td></tr>
+</tbody></table><p class="note"><i>Note.</i> All learned steps are fitted inside each training fold only. The reasons for each step are given in Section 3.1.</p></div>
+<h3 id="s31">3.1 Justification of the Main Choices</h3>
+<p>Table 6 lists each step. The reasoning behind the choices that most affected the results is set out below, together with the alternatives that were considered and rejected.</p>
+<ol>
+<li><b>Keeping incomplete rows.</b> Deleting rows with any missing value would remove 49.6% of the training data, and it is not an option for the unknown set, where every applicant needs a prediction. Section 2.2 also showed that two of the gaps are informative. Rows were therefore kept and their gaps handled explicitly.</li>
+<li><b>Median rather than mean imputation in the baseline.</b> The money columns are right-skewed (skewness 2.2 to 8.6), so a few very large values pull the mean far above the typical applicant, while the median stays at the centre of the data (Han et al., 2012). From Stage 2 onwards the imputed value was paired with a missing flag, and from Stage 5 "missing" became its own band, so that the information in the gap was not lost.</li>
+<li><b>Z-score standardisation, for the distance-based models only.</b> KNN, SVM and the neural network combine all attributes into one distance or weighted sum. Without rescaling, account balance (up to 632,158) would swamp credit score (315 to 850). Z-scores were preferred to min–max scaling because the extreme values would squeeze most min–max values close to zero, as Assignment 2 showed for loan amount. Tree models compare one attribute with a threshold at a time and were left unscaled.</li>
+<li><b>One-hot encoding of categories.</b> Region, loan purpose and the other nominal attributes have no natural order. Coding them 1, 2, 3 would tell a distance-based model that "East" lies between "Central" and "North", so each category became its own 0/1 column instead.</li>
+<li><b>Ratio features.</b> Lenders judge affordability relative to income: a loan of 30,000 is small for one applicant and large for another. A tree can only approximate the ratio of two columns with many splits, whereas one split on loan / income expresses it directly. The ratios raised the random forest from 0.8235 to 0.8457 CV accuracy (Section 5).</li>
+<li><b>Supervised rather than equal-width or equal-depth bins.</b> In Assignment 2, equal-width bins on the skewed income left the upper bins almost empty, and equal-depth bins ignore where risk actually changes. A one-variable decision tree places its cuts where the default rate changes most, which is exactly the step pattern of Section 2.3. Each band must hold at least 5% of the rows (several hundred applicants even in the smallest training sample), so every band's default rate is estimated reliably.</li>
+<li><b>Monotone bands and round breakpoints.</b> A credit officer expects risk to fall as the credit score rises. A band that breaks this pattern is most likely noise, and it would also make the points hard to defend to an applicant. Rounding the breakpoints changes no applicant's band but makes the rules readable (for example, 580 instead of 580.5).</li>
+<li><b>Weight of evidence.</b> Coding each band by its WoE puts every attribute on the same log-odds scale, gives "missing" its own value, and lets a logistic regression turn the bands into additive points, the standard construction of a credit scorecard (Siddiqi, 2006).</li>
+<li><b>No outlier removal.</b> The extreme balances and incomes are plausible for real borrowers, removing them would leave the model unprepared for similar applicants in the unknown set, and tree models and banded scorecards are not distorted by extreme values.</li>
+<li><b>No class rebalancing.</b> A 39/61 split is only mildly imbalanced. Oversampling defaulters or weighting them more would push the model to predict default more often, which lowers accuracy, the competition measure. A different decision threshold was tested in Stage 2 and never improved out-of-fold accuracy by the required 0.002; the threshold is instead offered to the client as a cost decision (Section 7).</li>
+</ol>
+</section>
+
+<!-- ============ 4 APPROACH ============ -->
+<section>
+<h2 id="s4">4. How the Problem Was Approached</h2>
+<p>The work ran in six stages. Each stage asked one question that came out of the previous stage's evidence. Its decision rule was fixed before the run, and once the stage was finished its code and results were frozen in the notebook so that the record could not change. All models were built in Python with scikit-learn (Pedregosa et al., 2011), together with the xgboost, catboost and interpret libraries.</p>
+
+<h3 id="s41">4.1 The Benchmark: Submissions 1 to 5</h3>
+<p>Submissions 1 to 5 were deliberately the minimum the brief requires: one model from each of the five taught families (decision tree, KNN, random forest, SVM and neural network), with the Stage 1 preprocessing and moderate, untuned settings, scored on an 80/20 hold-out split. All five were submitted so that every required family has a Kaggle score. Their purpose was to set a benchmark that every later model had to beat, not to compete. Two reference points framed it: a model that predicts "repay" for everyone scores 0.613, and the best benchmark, the random forest, scored 0.828 on the hold-out and 0.82761 on Kaggle.</p>
+<p>The benchmark already said a lot about the problem. The tree families came first (random forest 0.828, decision tree 0.811), ahead of the models with smooth decision boundaries (SVM 0.794, neural network 0.786, KNN 0.734). A single tree only 0.017 behind a 300-tree forest suggested that the signal consists of a few threshold rules rather than a complex surface.</p>
+
+<h3 id="s42">4.2 Diagnosing Where the Limit Was</h3>
+<p>Before building more models, I checked what was holding the benchmark back. Every reasonable model ranked applicants almost equally well (ROC-AUC near 0.86), so the limit was in the inputs, not the algorithm, as the brief's hint about features suggests. Default risk changed in steps, for example from 26.1% of the 394 applicants at 34–35% DTI to 47.8% of the 335 at 35–36% (Section 2.3), which pointed to features that encode thresholds: ratios, risk bands and, later, a scorecard. And the gaps carried information: a missing balance meant 47.7% default against 38.0%, and missing incomes could be estimated from expenses (a fitted multiplier of 4.27 halved the error of a median fill, 19.9% against 38.4%). This led to missing-value flags and to "missing" as a band of its own.</p>
+<h3 id="s43">4.3 The Decisions Behind Submissions 6 to 14</h3>
+<p>Table 7 records, for every later submission, the question it was meant to answer, the evidence that motivated it and the rule that decided it. Three decisions shaped the whole sequence. First, I ruled out ensembles that vote, stack or blend different models, and averaging copies of one model, because they hide which method actually works and make the result harder to defend; the planned soft-voting model 8 became XGBoost alone. The only exception, which I approved for Stages 5 and 6, is a scorecard feeding a forest, because the scorecard keeps every decision explainable. Second, models were chosen on cross-validation, never on the public leaderboard, whose noise (about ±0.006) is larger than the gaps between the best models. Third, Kaggle submissions were limited per day, so each slot had to answer a question worth asking.</p>
+<div class="tab long"><p class="tn">Table 7</p><p class="tt">Intention, Evidence and Outcome of Submissions 6 to 14</p><table class="long">
+<thead><tr><th style="width:4%">#</th><th style="width:14%">Model</th><th style="width:44%">Intention and evidence</th><th style="width:30%">Rule fixed in advance and outcome</th><th class="n">Kaggle</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">Stage 2: improve the best benchmark</td></tr>
+<tr><td>6</td><td>Random forest v2</td><td>Give the best benchmark threshold-friendly inputs: ratios, missing flags, and a search over max_features so that the strong attributes are seen at more splits</td><td>Gain of at least 0.005 CV accuracy over the benchmark forest: 0.8235 → 0.8457, passed</td><td class="n">0.85590</td></tr>
+<tr><td>7</td><td>HistGradientBoosting</td><td>Test whether boosting, which adds trees that correct earlier errors and handles missing values natively, beats a forest on the same features</td><td>Same rule: 0.8535, the best model so far and the reference for Stages 3–5</td><td class="n">0.86200</td></tr>
+<tr><td>8</td><td>XGBoost</td><td>Check whether a second boosting implementation agrees; replaced the soft-voting ensemble I ruled out</td><td>Same rule: 0.8492, passed but below HGB</td><td class="n">0.85561</td></tr>
+<tr class="grp"><td colspan="5">Stage 3: can a different structure or representation beat HGB?</td></tr>
+<tr><td>–</td><td>HGB v3, EBM</td><td>Recover missing income from expenses and add risk bands (HGB v3); model each attribute's effect separately (EBM)</td><td>At least 100 more correct rows than HGB: +29 and −99, failed, not submitted</td><td class="n">–</td></tr>
+<tr><td>9</td><td>CatBoost</td><td>A different way of building interactions (symmetric trees, native categories)</td><td>Same rule: −110 rows, failed; submitted only so that every model described has a Kaggle score</td><td class="n">0.85123</td></tr>
+<tr><td>10</td><td>Risk-band linear SVM</td><td>Test whether representation, not algorithm, held the SVM back, by giving it threshold indicators</td><td>Same rule: −197 rows, failed, submitted for the same reason; but the SVM rose from 0.794 to 0.844</td><td class="n">0.84857</td></tr>
+<tr class="grp"><td colspan="5">Stage 4: tune the weakest required families</td></tr>
+<tr><td>11</td><td>KNN v2</td><td rowspan="2">Four challengers in a row had lost to HGB, and further gains at the top would be smaller than the leaderboard noise. The slots went instead to the required families that only had untuned benchmarks, tuned with nested CV</td><td rowspan="2">Beat its own benchmark by at least 0.005, with a plausible predicted default rate (30–40%); the two largest gains are submitted: KNN +0.061 and DT +0.026 (neural network +0.009, reported only)</td><td class="n">0.77409</td></tr>
+<tr><td>12</td><td>Decision tree v2</td><td class="n">0.84057</td></tr>
+<tr class="grp"><td colspan="5">Stages 5–6: a model that is accurate and explainable</td></tr>
+<tr><td>13</td><td>Scorecard → random forest</td><td>Build the model a bank would trust: the breakpoints matched lending rules (580, 35%, two years) and appeared in all five folds; the forest adds the interactions a scorecard cannot</td><td>Best of three hybrid variants on nested CV: 17,140 correct, the first significant win over HGB (+77 rows, p = 0.0099)</td><td class="n">0.85990</td></tr>
+<tr><td><b>14</b></td><td><b>Scorecard v2 → random forest</b></td><td>Model 13 was slightly behind HGB on the public board (within noise, p ≈ 0.26) and its scorecard had rough edges: a non-monotone credit band, negative weights from redundant inputs, and the unpriced credit × DTI interaction. Version 2 fixes all three</td><td>Write a file only if more rows are right than model 13's 17,140: 17,194 (+54, p = 0.014; +131 vs HGB)</td><td class="n"><b>0.86123</b></td></tr>
+</tbody></table><p class="note"><i>Note.</i> Accuracies are five-fold CV (nested from Stage 4). "Rows" counts correct out-of-fold predictions among the 20,000 labelled applicants, compared with the reference model on identical rows.</p></div>
+<p>The sequence also tested my own expectations. Before Stage 2, I expected the best public score to land between 0.835 and 0.845; HGB on the engineered features reached 0.862, so the new inputs were worth more than I had assumed. Conversely, Stage 3 showed that once the inputs were right, swapping the algorithm (EBM, CatBoost) no longer helped, which is why the final effort went into the representation of risk (Section 6).</p>
+
+<h3 id="s44">4.4 Evaluation Rules</h3>
+<p>Stage 1 used a stratified 80/20 hold-out split: 16,000 rows to train and 4,000 to test, both keeping the 38.7% default rate. A single 4,000-row test set has a standard error of about 0.006, as large as the gains later being measured, so from Stage 2 onwards every model was evaluated by stratified five-fold cross-validation on all 20,000 rows. Each fold trains on 80% and tests on the other 20%, so every applicant is tested exactly once, and the <i>same</i> five folds (random seed 42) were reused so that models are compared on identical rows. In Stage 3 a 75/25 split inside each training fold chose between variants. From Stage 4 onwards the CV was <i>nested</i>: hyperparameters were tuned inside each training fold and only then scored on the untouched outer fold, which removes the optimism of tuning and scoring on the same rows. Two models were compared with an exact McNemar test on the rows where they disagree (Dietterich, 1998), which is more sensitive than comparing accuracies because both models see the same rows. Kaggle's public score was recorded for every model as an independent check but never used to choose between models.</p>
+</section>
+
+<!-- ============ 5 TECHNIQUES ============ -->
+<section>
+<h2 id="s5">5. Classification Techniques, Parameter Settings and Results</h2>
+<h3 id="s51">5.1 The Five Required Families</h3>
+<p>Each family was first fitted with sensible defaults (Stage 1) and then improved where the evidence suggested how. A <b>decision tree</b> is a single set of if-then splits; <b>k-nearest neighbours (KNN)</b> votes among the most similar past applicants; a <b>random forest</b> (Breiman, 2001) averages many decorrelated trees, each grown on a bootstrap sample with a random subset of attributes at each split; a <b>support vector machine (SVM)</b> finds the widest-margin boundary between the classes, a smooth curve with an RBF kernel; and a <b>multilayer perceptron (MLP)</b> is a neural network that learns a smooth non-linear function.</p>
+<div class="tab"><p class="tn">Table 8</p><p class="tt">The Five Required Classifier Families: Baseline and Improved Versions</p><table>
+<thead><tr><th>#</th><th>Model</th><th style="width:38%">Parameter settings</th><th class="n">Validation acc.</th><th class="n">F1</th><th class="n">ROC-AUC</th><th class="n">Kaggle public</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Decision tree</td><td>max_depth 8, min_samples_leaf 20</td><td class="n">0.811 h</td><td class="n">0.743</td><td class="n">0.846</td><td class="n">0.81409</td></tr>
+<tr><td>12</td><td>Decision tree v2</td><td>engineered features; entropy, max_depth 12, min_samples_leaf 5, ccp_alpha 0.001 (same in all 5 folds)</td><td class="n">0.8344</td><td class="n">0.775</td><td class="n">0.847</td><td class="n">0.84057</td></tr>
+<tr><td>2</td><td>KNN</td><td>k = 15, Euclidean, all one-hot columns</td><td class="n">0.734 h</td><td class="n">0.573</td><td class="n">0.785</td><td class="n">0.73761</td></tr>
+<tr><td>11</td><td>KNN v2</td><td>6 features by mutual information, k = 35, distance-weighted, Manhattan</td><td class="n">0.7853</td><td class="n">0.694</td><td class="n">0.830</td><td class="n">0.77409</td></tr>
+<tr><td>3</td><td>Random forest</td><td>300 trees, min_samples_leaf 5</td><td class="n">0.8235</td><td class="n">0.762</td><td class="n">0.861</td><td class="n">0.82761</td></tr>
+<tr><td>6</td><td>Random forest v2</td><td>engineered features; 300 trees, max_features 0.5, min_samples_leaf 5 (randomised search, 12 settings)</td><td class="n">0.8457</td><td class="n">0.791</td><td class="n">0.861</td><td class="n">0.85590</td></tr>
+<tr><td>4</td><td>SVM (RBF)</td><td>C = 1, gamma = "scale"</td><td class="n">0.794 h</td><td class="n">0.709</td><td class="n">0.836</td><td class="n">0.78314</td></tr>
+<tr><td>10</td><td>Risk-band linear SVM</td><td>LinearSVC (C = 0.25) on risk-band indicators learned per fold</td><td class="n">0.8437</td><td class="n">0.785</td><td class="n">0.858</td><td class="n">0.84857</td></tr>
+<tr><td>5</td><td>Neural network (MLP)</td><td>hidden layers (64, 32), early stopping</td><td class="n">0.786 h</td><td class="n">0.699</td><td class="n">0.835</td><td class="n">0.78171</td></tr>
+<tr><td>–</td><td>MLP v2 (not submitted)</td><td>hidden (64, 64, 32), alpha 0.0023, learning rate 0.0012, batch 128</td><td class="n">0.7836</td><td class="n">0.699</td><td class="n">0.815</td><td class="n">–</td></tr>
+</tbody></table><p class="note"><i>Note.</i> Validation accuracy is five-fold CV (nested for the v2 models of Stage 4) except where marked h (80/20 hold-out, Stage 1). Hold-out F1 and AUC for Stage 1 models; out-of-fold values otherwise.</p></div>
+<p><b>Why these settings.</b> The Stage 1 settings were deliberately moderate starting points, not tuned values. A depth limit of 8 and leaves of at least 20 applicants stop the single tree from memorising individual applicants. Fifteen neighbours let KNN average over noisy outcomes instead of copying the single closest applicant. Three hundred trees are enough for random-forest accuracy to stabilise. C = 1 and gamma = "scale" are the library defaults for the SVM, and early stopping halts the neural network when accuracy on a held-back part of the training data stops improving. The improved versions replaced these settings with values chosen by search inside the training folds, so the reported accuracy is never measured on rows used for tuning.</p>
+<p>The pattern is consistent. KNN gained 0.061 from feature selection, because with only 6 columns the distance is no longer dominated by irrelevant one-hot columns, but it still trails the trees by 0.05–0.07, and the MLP barely improved (+0.009). The linear SVM on risk-band indicators jumped from 0.794 to 0.844: the bands hand it the thresholds it cannot draw by itself.</p>
+
+<h3 id="s52">5.2 Additional Classifiers</h3>
+<p>Because the strongest signal lies in thresholds and interactions, gradient-boosted trees were added. They build trees one after another, each correcting the errors of the previous ones. An explainable boosting machine (EBM; Nori et al., 2019) was tested as an interpretable alternative.</p>
+<div class="tab"><p class="tn">Table 9</p><p class="tt">Additional Classifiers</p><table>
+<thead><tr><th>#</th><th>Model</th><th style="width:44%">Parameter settings</th><th class="n">5-fold CV acc.</th><th class="n">Kaggle public</th></tr></thead>
+<tbody>
+<tr class="hi"><td>7</td><td>HistGradientBoosting</td><td>learning rate 0.02, max_leaf_nodes 63, min_samples_leaf 20, L2 0.1, early stopping; native categories and missing values (randomised search, 25 settings)</td><td class="n">0.8535</td><td class="n">0.86200</td></tr>
+<tr><td>8</td><td>XGBoost (Chen &amp; Guestrin, 2016)</td><td>300 trees, max_depth 5, learning rate 0.02, min_child_weight 5 (randomised search, 20 settings)</td><td class="n">0.8492</td><td class="n">0.85561</td></tr>
+<tr><td>9</td><td>CatBoost (Prokhorenkova et al., 2018)</td><td>depth 6, 650 iterations; native categories (depth 4 × 500 also tried)</td><td class="n">0.8480</td><td class="n">0.85123</td></tr>
+<tr><td>–</td><td>EBM (not submitted)</td><td>additive shape functions, optionally three pairwise interactions</td><td class="n">0.8486</td><td class="n">–</td></tr>
+<tr><td>–</td><td>HGB v3 (not submitted)</td><td>HGB plus an income estimate for missing income and risk-band features</td><td class="n">0.8550</td><td class="n">–</td></tr>
+<tr><td>13</td><td>Scorecard → random forest</td><td>Section 6 (version 1 scorecard)</td><td class="n">0.8570</td><td class="n">0.85990</td></tr>
+<tr><td>–</td><td>Scorecard v2 → HGB (not submitted)</td><td>Section 6 scorecard feeding HGB; leaves {15, 63} × leaf size {20, 100}</td><td class="n">0.8587</td><td class="n">–</td></tr>
+<tr class="hi"><td>14</td><td>Scorecard v2 → random forest</td><td>Section 6</td><td class="n">0.8597</td><td class="n">0.86123</td></tr>
+</tbody></table><p class="note"><i>Note.</i> EBM, HGB v3 and CatBoost were scored on Colab (scikit-learn 1.6.1), where the HGB reference scored 0.8535; on the local machine (1.9.1) the same HGB scores 0.8532.</p></div>
+
+<h3 id="s53">5.3 Summary of All Results</h3>
+
+<p>Three conclusions follow from Tables 8, 9 and 14. First, <b>representation beats algorithm</b>: the random forest moved from 0.8235 (raw features) to 0.8457 (ratios and flags) to 0.8597 (scorecard inputs) without changing the learner. Second, <b>smooth-boundary models stall</b>: KNN, RBF-SVM and MLP stay at 0.73–0.79 because the signal consists of steps (Section 2.3). Third, <b>validation predicts Kaggle</b>: Kaggle ranks the models almost exactly as CV does (it is higher for 11 of the 14 models, by up to 0.010, and lower only for the smooth-boundary models 4, 5 and 11), which supports choosing models on CV.</p>
+</section>
+
+<!-- ============ 6 FLAGSHIP ============ -->
+<section>
+<h2 id="s6">6. The Most Engineered Model: A Scorecard Feeding a Random Forest</h2>
+<p>The final model (submission 14) puts the analogy of §2.8 into practice. A <b>credit scorecard</b>, the tool banks have used for decades (Siddiqi, 2006), converts each applicant into points. A <b>random forest</b> then makes the decision from those points together with the raw file (Figure 4). This is a form of stacking (Wolpert, 1992), in which the output of one model becomes an input of another.</p>
+<h3 id="s61">6.1 Building the Scorecard</h3>
+<ol>
+<li><b>Bands.</b> For each numeric attribute, a one-variable decision tree proposes up to 8 bands, each holding at least 5% of the rows. Missing values form their own band.</li>
+<li><b>Monotone risk.</b> Adjacent bands whose default rates run against the overall direction are merged. A variable keeps non-monotone bands only if forcing a direction would lose more than 20% of its information value. Version 1 of the scorecard (Stage 5) gave the credit band 531–580 fewer points than the band below it, although both default about 70–73% of the time; v2 removes such noise splits.</li>
+<li><b>Round breakpoints.</b> Each cut is moved to the roundest number that leaves every training row in its band. The split is unchanged, but the breakpoints now read 580 / 616 / 649 / 662 for credit and 1 / 2 / 5 / 6 / 8 for previous loans. DTI keeps its cuts at 34.94% and 44.98%, because applicants lie between those values and 35% or 45%; in practice they act as the 35% and 45% rules.</li>
+<li><b>Interaction cells.</b> Every combination of a credit band and a DTI band becomes one cell of a new variable (Figure 2), so the scorecard can price the interaction directly.</li>
+<li><b>Weight of evidence and selection.</b> Each band is coded by its WoE. Attributes with IV ≥ 0.02 enter a logistic regression.</li>
+<li><b>Positive weights only.</b> If any logistic weight is negative, the most negative variable is dropped and the regression refitted. Income, payment/income and loan amount were dropped this way: their negative weights were artefacts of the income–expenses redundancy found in §2.1. Ten variables remain, all pulling in the expected direction.</li>
+<li><b>Points.</b> The log-odds are scaled so that 600 points correspond to repayment odds of 50:1, and every 20 points double the odds: score = 487.1 + 28.85 × ln(odds of repayment). Higher scores mean safer applicants (Table 10).</li>
+</ol>
+<div class="fig"><p class="tn">Figure 4</p><p class="tt">Structure of the Final Model</p><div class="flow">
+<div class="box"><b>Applicant file</b>the application attributes (gender excluded), plus ratios and missing flags</div>
+<div class="ar">→</div>
+<div class="box"><b>Scorecard v2</b>monotone risk bands at round breakpoints · credit × DTI cells · WoE per band · logistic regression with positive weights</div>
+<div class="ar">→</div>
+<div class="box"><b>Points</b>600 points = odds 50:1; every 20 points doubles the odds of repayment</div>
+<div class="ar">→</div>
+<div class="box acc"><b>Random forest</b>400 trees see the points, the WoE codes and the raw attributes</div>
+<div class="ar">→</div>
+<div class="box"><b>Decision</b>P(default) ≥ 0.5 → predict default</div>
+</div><p class="note"><i>Note.</i> For the forest's own training rows, the points are produced out-of-fold, so the forest never learns from a score that has already seen those rows' labels.</p></div>
+<div class="tab nb"><p class="tn">Table 10</p><p class="tt">Extract of the Scorecard v2 Points</p><table>
+<thead><tr><th>Credit band</th><th class="n">DTI ≤ 12%</th><th class="n">12–35%</th><th class="n">35–45%</th><th class="n">&gt; 45%</th><th style="width:4%"></th><th>Other variables (examples)</th><th class="n">Points</th></tr></thead>
+<tbody>
+<tr><td>≤ 580</td><td class="n">17</td><td class="n">14</td><td class="n">−24</td><td class="n">−29</td><td></td><td>years employed ≤ 1.9</td><td class="n">27</td></tr>
+<tr><td>581–616</td><td class="n">69</td><td class="n">61</td><td class="n">27</td><td class="n">−23</td><td></td><td>years employed &gt; 7.1</td><td class="n">66</td></tr>
+<tr><td>617–649</td><td class="n">69</td><td class="n">69</td><td class="n">29</td><td class="n">−9</td><td></td><td>loan / income &gt; 1.2</td><td class="n">1</td></tr>
+<tr><td>650–662</td><td class="n">76</td><td class="n">88</td><td class="n">63</td><td class="n">37</td><td></td><td>loan / income ≤ 0.055</td><td class="n">66</td></tr>
+<tr><td>&gt; 662</td><td class="n">92</td><td class="n">93</td><td class="n">70</td><td class="n">34</td><td></td><td>previous loans 6 or more</td><td class="n">37–40</td></tr>
+</tbody></table><p class="note"><i>Note.</i> The credit × DTI cells carry the largest weight: a low credit score costs few points at low DTI but many at high DTI. That is exactly the interaction of Figure 2.</p></div>
+
+<h3 id="s62">6.2 Feeding the Forest Without Leakage</h3>
+<p>If the scorecard were fitted on all training rows and its points fed to the forest, the points would already "know" those rows' labels. The forest would then trust them too much. To prevent this, the points for each training row are produced by a scorecard fitted on the other four-fifths of the training data (inner five-fold, out-of-fold). New applicants are scored by the scorecard fitted on all training rows.</p>
+<p>The forest receives the points, the WoE code of every band and the engineered features. Its settings were chosen by out-of-bag accuracy over max_features {0.3, 0.5, 0.7} × min_samples_leaf {3, 5, 10}. Out-of-bag accuracy is measured on the rows each tree did not see, so this choice needs no separate validation set. The final forest has <b>400 trees, max_features 0.7 and min_samples_leaf 5</b> (out-of-bag accuracy 0.8599). The whole pipeline, from bands to forest, was refitted inside every outer fold of the nested CV.</p>
+
+<h3 id="s63">6.3 How the Model Solves the Problem</h3>
+<p><b>What the forest relies on.</b> Permutation importance shuffles one input at a time on held-out folds and measures the loss of accuracy. Shuffling the scorecard points costs 0.320, so the forest is built around the scorecard. Next is the credit × DTI cell code (0.0063), followed by the WoE codes of credit score, years employed and balance/loan and the raw credit score, previous loans and DTI (about 0.001 each).</p>
+<p>The forest therefore uses the scorecard as its main summary and the raw attributes to correct it near the thresholds. A good example is an applicant who sits just above 580 with a borderline DTI (Table 11).</p>
+<div class="tab nb"><p class="tn">Table 11</p><p class="tt">Three Applicants From the Unknown Set Scored by the Final Model</p><table>
+<thead><tr><th>Applicant (unknown set)</th><th class="n">Credit</th><th class="n">DTI</th><th class="n">Years employed</th><th class="n">Credit × DTI points</th><th class="n">Total points</th><th class="n">Scorecard P(default)</th><th class="n">Forest P(default)</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>Row6119 (safest)</td><td class="n">741</td><td class="n">13.8%</td><td class="n">6.8</td><td class="n">93</td><td class="n">563</td><td class="n">0.064</td><td class="n">0.023</td><td>repay</td></tr>
+<tr><td>Row10354 (borderline)</td><td class="n">624</td><td class="n">23.2%</td><td class="n">1.6</td><td class="n">69</td><td class="n">495</td><td class="n">0.421</td><td class="n">0.500</td><td>repay</td></tr>
+<tr><td>Row12154 (riskiest)</td><td class="n">612</td><td class="n">48.3%</td><td class="n">8.1</td><td class="n">−23</td><td class="n">410</td><td class="n">0.939</td><td class="n">0.986</td><td>default</td></tr>
+</tbody></table><p class="note"><i>Note.</i> The three are the safest applicant, the one closest to the 0.5 line, and the riskiest. The riskiest has a fair credit score and long employment, but its DTI above 45% earns −23 points in the credit × DTI cell, against 69 points for the same credit band at a DTI of 12% or less. The borderline applicant earns only 27 points for less than two years of employment, against 52–66 points for longer employment.</p></div>
+
+<h3 id="s64">6.4 What the Engineering Bought</h3>
+<p>The scorecard alone is a respectable, fully transparent model: 16,916 of 20,000 correct (0.8458), the same as the tuned random forest v2. The v2 refinements did <i>not</i> make the scorecard more accurate on its own (v1: 16,931), but they made it a better <i>input</i>: smoother, monotone points are a less noisy summary for the forest to correct (+54 rows over v1, p = 0.014). HGB also gains from the v2 scorecard (+110 rows), but less than the forest, because boosting already builds interactions step by step.</p>
+</section>
+
+<!-- ============ 7 BEST MODEL ============ -->
+<section>
+<h2 id="s7">7. Selecting the Best Classifier</h2>
+<p>The best classifier was chosen by comparing the strongest candidates on the same 20,000 out-of-fold predictions with several evaluation tools (Table 12): <b>accuracy</b> (the competition measure); <b>precision</b> (of the applicants flagged as defaulters, how many default); <b>recall</b> (of the actual defaulters, how many are flagged); <b>F1</b>, their harmonic mean; <b>ROC-AUC</b>, ranking quality across all thresholds; and <b>confusion matrices</b> (Table 13), the stability of accuracy <b>across folds</b> (Figure 5), and paired <b>McNemar tests</b>.</p>
+<div class="tab nb"><p class="tn">Table 12</p><p class="tt">The Strongest Models on Five Evaluation Measures</p><table>
+<thead><tr><th>Model</th><th class="n">Correct / 20,000</th><th class="n">Accuracy</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">ROC-AUC</th><th class="n">vs 14 (rows)</th></tr></thead>
+<tbody>
+<tr class="hi"><td>14 Scorecard v2 → random forest</td><td class="n">17,194</td><td class="n">0.8597</td><td class="n">0.848</td><td class="n">0.777</td><td class="n">0.811</td><td class="n">0.865</td><td class="n">–</td></tr>
+<tr><td>Scorecard v2 → HGB (not submitted)</td><td class="n">17,173</td><td class="n">0.8587</td><td class="n">0.847</td><td class="n">0.774</td><td class="n">0.809</td><td class="n">0.862</td><td class="n">−21</td></tr>
+<tr><td>13 Scorecard v1 → random forest</td><td class="n">17,140</td><td class="n">0.8570</td><td class="n">0.845</td><td class="n">0.772</td><td class="n">0.807</td><td class="n">0.864</td><td class="n">−54</td></tr>
+<tr><td>7 HistGradientBoosting</td><td class="n">17,063</td><td class="n">0.8532</td><td class="n">0.842</td><td class="n">0.764</td><td class="n">0.801</td><td class="n">0.862</td><td class="n">−131</td></tr>
+<tr><td>Scorecard v2 alone</td><td class="n">16,916</td><td class="n">0.8458</td><td class="n">0.839</td><td class="n">0.743</td><td class="n">0.788</td><td class="n">0.859</td><td class="n">−278</td></tr>
+<tr><td>6 Random forest v2</td><td class="n">16,916</td><td class="n">0.8458</td><td class="n">0.830</td><td class="n">0.756</td><td class="n">0.791</td><td class="n">0.861</td><td class="n">−278</td></tr>
+<tr><td>12 Decision tree v2</td><td class="n">16,688</td><td class="n">0.8344</td><td class="n">0.817</td><td class="n">0.736</td><td class="n">0.775</td><td class="n">0.847</td><td class="n">−506</td></tr>
+</tbody></table><p class="note"><i>Note.</i> Nested five-fold CV, threshold 0.5, identical rows; HGB re-run locally. Submission 14 is best on every measure.</p></div>
+<div class="fig"><p class="tn">Figure 5</p><p class="tt">ROC Curves and Accuracy per Fold of the Strongest Models</p><figure class="w65"><img src="figures/fig5_roc_folds.png" alt="ROC curves and fold accuracy"></figure><p class="note"><i>Note.</i> Left: out-of-fold ROC curves. The top models rank applicants almost equally well (AUC 0.862–0.865); KNN v2 trails. Right: accuracy in each outer fold. Submission 14 beats HGB in all five folds and its predecessor 13 in three.</p></div>
+<div class="tab nb"><p class="tn">Table 13</p><p class="tt">Out-of-Fold Confusion Matrices of Models 14 and 7</p><div class="two">
+<div class="tab"><table>
+<thead><tr><th>14 Scorecard v2 → RF</th><th class="n">Pred. repay</th><th class="n">Pred. default</th></tr></thead>
+<tbody><tr><td>Repaid</td><td class="n">11,187</td><td class="n">1,080</td></tr><tr><td>Defaulted</td><td class="n">1,726</td><td class="n">6,007</td></tr></tbody></table></div>
+<div class="tab"><table>
+<thead><tr><th>7 HistGradientBoosting</th><th class="n">Pred. repay</th><th class="n">Pred. default</th></tr></thead>
+<tbody><tr><td>Repaid</td><td class="n">11,157</td><td class="n">1,110</td></tr><tr><td>Defaulted</td><td class="n">1,827</td><td class="n">5,906</td></tr></tbody></table></div>
+</div><p class="note"><i>Note.</i> Model 14 catches 101 more defaulters and raises 30 fewer false alarms than HGB.</p></div>
+<p><b>Statistical significance.</b> Models 14 and 7 disagree on 781 applicants; model 14 is right on 456 of them and HGB on 325. If the two models were equally good, a split this uneven would occur with probability below 0.001 (exact McNemar test). Against its predecessor 13, model 14 is ahead by 54 rows (p = 0.014).</p>
+<p><b>Threshold.</b> Kaggle scores accuracy, so 0.5 is the right threshold, and lowering it reduces accuracy (0.8588 at 0.45, 0.8548 at 0.35). A lender who fears a missed default more than a refused customer could lower it, however. At a threshold of 0.35, recall rises from 0.777 to 0.799 while precision falls from 0.848 to 0.821.</p>
+<p><b>Selection.</b> Submission 14 is selected as the best classifier because it has the highest accuracy, precision, recall, F1 and ROC-AUC of all models; its advantage over the best boosting model is consistent across folds and statistically significant; every decision decomposes into scorecard points a credit officer can read; it encodes known lending logic (thresholds and the credit × debt interaction) instead of learning it from scratch; and it excludes the protected attribute gender at no cost in accuracy.</p>
+</section>
+
+<!-- ============ 8 KAGGLE ============ -->
+<section>
+<h2 id="s8">8. Kaggle Submission Scores</h2>
+<div class="tab"><p class="tn">Table 14</p><p class="tt">Kaggle Public Scores of All 14 Submissions</p><table>
+<thead><tr><th>#</th><th>Submission file</th><th>Model</th><th class="n">Validation</th><th class="n">Kaggle public</th><th class="n">Public − validation</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>submission_1_decision_tree.csv</td><td>Decision tree</td><td class="n">0.811 h</td><td class="n">0.81409</td><td class="n">+0.003</td></tr>
+<tr><td>2</td><td>submission_2_knn.csv</td><td>KNN</td><td class="n">0.734 h</td><td class="n">0.73761</td><td class="n">+0.004</td></tr>
+<tr><td>3</td><td>submission_3_random_forest.csv</td><td>Random forest</td><td class="n">0.8235</td><td class="n">0.82761</td><td class="n">+0.004</td></tr>
+<tr><td>4</td><td>submission_4_svm.csv</td><td>SVM (RBF)</td><td class="n">0.794 h</td><td class="n">0.78314</td><td class="n">−0.011</td></tr>
+<tr><td>5</td><td>submission_5_neural_net.csv</td><td>Neural network (MLP)</td><td class="n">0.786 h</td><td class="n">0.78171</td><td class="n">−0.004</td></tr>
+<tr><td>6</td><td>submission_6_rf_v2.csv</td><td>Random forest v2</td><td class="n">0.8457</td><td class="n">0.85590</td><td class="n">+0.010</td></tr>
+<tr class="hi"><td>7</td><td>submission_7_hgb.csv</td><td>HistGradientBoosting</td><td class="n">0.8535</td><td class="n">0.86200</td><td class="n">+0.009</td></tr>
+<tr><td>8</td><td>submission_8_xgb.csv</td><td>XGBoost</td><td class="n">0.8492</td><td class="n">0.85561</td><td class="n">+0.006</td></tr>
+<tr><td>9</td><td>submission_9_catboost.csv</td><td>CatBoost</td><td class="n">0.8480</td><td class="n">0.85123</td><td class="n">+0.003</td></tr>
+<tr><td>10</td><td>submission_10_band_svm.csv</td><td>Risk-band linear SVM</td><td class="n">0.8437</td><td class="n">0.84857</td><td class="n">+0.005</td></tr>
+<tr><td>11</td><td>submission_11_knn_v2.csv</td><td>KNN v2</td><td class="n">0.7853</td><td class="n">0.77409</td><td class="n">−0.011</td></tr>
+<tr><td>12</td><td>submission_12_dt_v2.csv</td><td>Decision tree v2</td><td class="n">0.8344</td><td class="n">0.84057</td><td class="n">+0.006</td></tr>
+<tr><td>13</td><td>submission_13_scorecard_rf.csv</td><td>Scorecard → random forest</td><td class="n">0.8570</td><td class="n">0.85990</td><td class="n">+0.003</td></tr>
+<tr class="hi"><td>14</td><td>submission_14_scorecard2_rf.csv</td><td>Scorecard v2 → random forest</td><td class="n">0.8597</td><td class="n">0.86123</td><td class="n">+0.002</td></tr>
+</tbody></table><p class="note"><i>Note.</i> h = 80/20 hold-out accuracy (Stage 1); otherwise five-fold CV accuracy. Highlighted rows are the two submissions selected for the final ranking.</p></div>
+<h3 id="s81">8.1 Best Local Model Versus Best Kaggle Model</h3>
+<p>Local validation and the public board name different winners (Table 15). The public gap of 0.00077 (about eight applicants) is inside the board's noise, while CV on identical rows gives submission 14 a significant 131-row lead (p &lt; 0.001). Submission 14 is therefore recommended to the client; as the brief asks for the best Kaggle model's predictions, <i>ida_a3_26226403.csv</i> holds submission 7.</p>
+<div class="tab nb"><p class="tn">Table 15</p><p class="tt">Best Local Model and Best Kaggle Model</p><table>
+<thead><tr><th></th><th>Best local model</th><th>Best Kaggle model</th></tr></thead>
+<tbody>
+<tr><td>Submission</td><td>14: scorecard v2 → random forest</td><td>7: HistGradientBoosting</td></tr>
+<tr><td>Judged on</td><td>Nested 5-fold CV</td><td>Kaggle public board</td></tr>
+<tr><td>CV accuracy</td><td><b>0.8597</b> (17,194 correct)</td><td>0.8532 (17,063 correct)</td></tr>
+<tr><td style="white-space:nowrap">Kaggle public</td><td>0.86123</td><td><b>0.86200</b></td></tr>
+<tr><td>Kaggle file</td><td>submission_14_scorecard2_rf.csv</td><td>submission_7_hgb.csv (= ida_a3_26226403.csv)</td></tr>
+</tbody></table><p class="note"><i>Note.</i> ida_a3_26226403.csv is an exact copy of submission 7; the two models disagree on 535 of 15,000 applicants.</p></div>
+</section>
+
+<!-- ============ 9 DISCUSSION ============ -->
+<section>
+<h2 id="s9">9. Discussion and Limitations</h2>
+<ul>
+
+<li><b>Fairness.</b> No demographic attribute carries signal, and gender is excluded from the final model. The absence of signal in this data does not prove the absence of bias in a real portfolio, so a deployed model should be monitored for disparate outcomes.</li>
+<li><b>Ceiling and small differences.</b> About 12% of outcomes appear unpredictable (§2.7); the top four models lie within 0.007 in CV, and only paired tests separate them.</li>
+</ul>
+</section>
+
+<!-- ============ 10 CONCLUSION ============ -->
+<section>
+<h2 id="s10">10. Conclusion</h2>
+<p>The loan default problem was solved best by understanding the data before choosing the algorithm. The exploration showed that default risk changes in steps at a few round-number thresholds, that credit score and debt interact, and that about one outcome in eight cannot be predicted from the application.</p>
+<p>These findings led, through the analogy of a credit officer using a rulebook, to a credit scorecard whose points are reviewed by a random forest. That model, submission 14, is the best of all fourteen submissions on every measure (CV accuracy 0.8597), beats the strongest boosting model significantly, and explains its decisions in points. On the Kaggle public board it scored 0.86123, statistically level with the board's leader (HistGradientBoosting, 0.86200). The project's main lesson is that good features, here risk bands, interaction cells and an interpretable score, mattered more than the choice of classifier.</p>
+<p>For the client, the result is a screening model that is accurate enough to support approval decisions and transparent enough to explain them, provided the recommendations in the Executive Summary are followed.</p>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section class="refs">
+<h2 id="s11">References</h2>
+<p>Australian Bureau of Statistics. (2025). <i>Employee earnings, August 2025</i>. https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/employee-earnings/aug-2025</p>
+<p>Breiman, L. (2001). Random forests. <i>Machine Learning, 45</i>(1), 5–32. https://doi.org/10.1023/A:1010933404324</p>
+<p>Chen, T., &amp; Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In <i>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</i> (pp. 785–794). https://doi.org/10.1145/2939672.2939785</p>
+<p>Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. <i>Neural Computation, 10</i>(7), 1895–1923. https://doi.org/10.1162/089976698300017197</p>
+<p>Han, J., Kamber, M., &amp; Pei, J. (2012). <i>Data mining: Concepts and techniques</i> (3rd ed.). Morgan Kaufmann. https://doi.org/10.1016/C2009-0-61819-5</p>
+<p>Little, R. J. A., &amp; Rubin, D. B. (2019). <i>Statistical analysis with missing data</i> (3rd ed.). Wiley. https://doi.org/10.1002/9781119482260</p>
+<p>myFICO. (2024). <i>What is a credit score?</i> https://www.myfico.com/credit-education/what-is-a-credit-score</p>
+<p>Nori, H., Jenkins, S., Koch, P., &amp; Caruana, R. (2019). <i>InterpretML: A unified framework for machine learning interpretability</i> (arXiv:1909.09223). arXiv. https://doi.org/10.48550/arXiv.1909.09223</p>
+<p>Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <i>Journal of Machine Learning Research, 12</i>, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html</p>
+<p>Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., &amp; Gulin, A. (2018). CatBoost: Unbiased boosting with categorical features. In <i>Advances in Neural Information Processing Systems 31</i> (pp. 6638–6648). Curran Associates.</p>
+<p>Siddiqi, N. (2006). <i>Credit risk scorecards: Developing and implementing intelligent credit scoring</i>. Wiley.</p>
+<p>Wolpert, D. H. (1992). Stacked generalization. <i>Neural Networks, 5</i>(2), 241–259. https://doi.org/10.1016/S0893-6080(05)80023-1</p>
+</section>
+
+<!-- ============ APPENDIX A CODE ============ -->
+<section class="pb code">
+<h2 id="sa">Appendix A. Python Code</h2>
+<p class="small mute">Selected cells of <i>ida_a3_26226403.ipynb</i>: the setup cells (data loading, preprocessing and shared definitions), the five required baseline models (Stage 1), the final model (Stage 6) and the cell that writes the two final submission files. In the notebook, each training cell starts with <i>%%retrain</i> so that it runs only when RETRAIN is set to True; that line is omitted here. The complete code of all six stages, with its recorded output, is in the submitted notebook.</p>
+<h3>Setup. Environment and the RETRAIN switch</h3><pre># Environment and run switch. RETRAIN = True retrains every stage (~1 hour); False skips the training cells.
+import sys, os, subprocess
+from IPython.core.magic import register_cell_magic
+
+RETRAIN = False
+
+@register_cell_magic
+def retrain(line, cell):
+    if RETRAIN:
+        get_ipython().run_cell(cell)
+    else:
+        print(&quot;Not re-run (RETRAIN = False). The stage summary above holds the recorded results.&quot;)
+
+print(&#x27;Python :&#x27;, sys.version.split()[0])
+print(&#x27;CWD    :&#x27;, os.getcwd())</pre>
+<h3>Setup. Imports</h3><pre># Imports. One fixed seed (42) everywhere, so every split and model can be reproduced.
+import numpy as np
+import pandas as pd
+import sklearn
+from sklearn.base import clone
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import (accuracy_score, precision_score, recall_score,
+                             f1_score, roc_auc_score, confusion_matrix)
+
+RANDOM_STATE = 42
+print(&#x27;pandas&#x27;, pd.__version__, &#x27;| sklearn&#x27;, sklearn.__version__)</pre>
+<h3>Setup. Load data</h3><pre># Load data. Looks in the project folder first, then Google Drive or an upload dialog (Colab).
+TRAIN_NAME   = &#x27;Assignment3-Loan-Dataset-1.csv&#x27;
+UNKNOWN_NAME = &#x27;Assignment3-Unknown-Dataset-1.csv&#x27;
+SAMPLE_NAME  = &#x27;Assignment3-Kaggle-Submission-Sample.csv&#x27;
+SEARCH_DIRS  = [&#x27;.&#x27;, &#x27;/content&#x27;, &#x27;/content/drive/MyDrive&#x27;, &#x27;/content/drive/MyDrive/Assignment3&#x27;]
+
+def find(name):
+    for d in SEARCH_DIRS:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return None
+
+def have_data():
+    return find(TRAIN_NAME) and find(UNKNOWN_NAME)
+
+if not have_data():
+    try:
+        from google.colab import drive
+        drive.mount(&#x27;/content/drive&#x27;)
+    except Exception as e:
+        print(&#x27;Drive mount skipped/failed:&#x27;, e)
+
+if not have_data():
+    try:
+        from google.colab import files
+        print(&#x27;Select the Loan and Unknown CSV files to upload...&#x27;)
+        files.upload()
+    except Exception as e:
+        print(&#x27;Upload dialog failed:&#x27;, e)
+
+assert have_data(), f&#x27;CSVs not found. Put {TRAIN_NAME} and {UNKNOWN_NAME} in one of {SEARCH_DIRS}&#x27;
+
+train   = pd.read_csv(find(TRAIN_NAME))
+unknown = pd.read_csv(find(UNKNOWN_NAME))
+print(&#x27;train  :&#x27;, train.shape, find(TRAIN_NAME))
+print(&#x27;unknown:&#x27;, unknown.shape, find(UNKNOWN_NAME))</pre>
+<h3>Setup. Class balance and missing values</h3><pre># Class balance and missing values: 38.7% default, so the majority-class baseline is 61.3% accuracy.
+TARGET = &#x27;loan_default&#x27;
+print(&#x27;Class balance (share):&#x27;)
+print(train[TARGET].value_counts(normalize=True).round(3), &#x27;\n&#x27;)
+
+missing = pd.DataFrame({&#x27;train_%&#x27;: train.isna().mean().mul(100).round(1),
+                        &#x27;unknown_%&#x27;: unknown.isna().mean().mul(100).round(1)})
+print(&#x27;Missing values (%):&#x27;)
+print(missing[missing.sum(axis=1) &gt; 0])</pre>
+<h3>Setup. Baseline preprocessing and the 80/20 split</h3><pre># Features, preprocessing and the Stage 1 split: stratified 80/20 (16,000 train / 4,000 test).
+DROP_COLS = [&#x27;application_date&#x27;]
+
+y = train[TARGET].astype(int)
+X = train.drop(columns=[TARGET] + DROP_COLS)
+X_unknown = unknown.drop(columns=DROP_COLS)
+assert list(X.columns) == list(X_unknown.columns), &#x27;train/unknown columns differ&#x27;
+
+cat_cols = X.select_dtypes(include=&#x27;object&#x27;).columns.tolist()
+num_cols = [c for c in X.columns if c not in cat_cols]
+print(&#x27;numeric    :&#x27;, num_cols)
+print(&#x27;categorical:&#x27;, cat_cols)
+
+preprocess = ColumnTransformer([
+    (&#x27;num&#x27;, Pipeline([(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;median&#x27;)),
+                      (&#x27;scale&#x27;,  StandardScaler())]), num_cols),
+    (&#x27;cat&#x27;, Pipeline([(&#x27;impute&#x27;, SimpleImputer(strategy=&#x27;constant&#x27;, fill_value=&#x27;Missing&#x27;)),
+                      (&#x27;onehot&#x27;, OneHotEncoder(handle_unknown=&#x27;ignore&#x27;, sparse_output=False))]), cat_cols),
+])
+
+# Stratified 80/20 hold-out: same default rate in both parts
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=RANDOM_STATE)
+print(&#x27;train/hold-out:&#x27;, X_tr.shape, X_te.shape)</pre>
+<h3>Setup. Shared helpers and submission checks</h3><pre># Shared helpers: submission folder, row ids and the Kaggle format check used by every stage.
+import time, shutil
+
+OUT_DIR = &#x27;reproduce&#x27;   # every retrained file goes here; submission/ keeps the files sent to Kaggle
+os.makedirs(OUT_DIR, exist_ok=True)
+row_ids = [f&#x27;Row{i}&#x27; for i in range(len(unknown))]   # unknown file is never shuffled or filtered
+sample = pd.read_csv(find(SAMPLE_NAME)) if find(SAMPLE_NAME) else None
+
+# Stage 1&#x27;s best model (Kaggle public 0.82761) - the reference every later stage must beat
+BASELINE_RF = RandomForestClassifier(n_estimators=300, min_samples_leaf=5, n_jobs=-1,
+                                     random_state=RANDOM_STATE)
+
+def check_submission(sub):
+    &quot;&quot;&quot;Kaggle format checks (verified on Stage 1: all 5 files accepted).&quot;&quot;&quot;
+    assert list(sub.columns) == [&#x27;row ID&#x27;, &#x27;Predicted-Loan-Default&#x27;]
+    assert len(sub) == len(unknown) == 15000
+    assert set(sub[&#x27;Predicted-Loan-Default&#x27;].unique()) &lt;= {0, 1}
+    if sample is not None:
+        assert list(sub.columns) == list(sample.columns)
+        assert sub[&#x27;row ID&#x27;].equals(sample[&#x27;row ID&#x27;])
+
+print(&#x27;shared setup ready | sample file found:&#x27;, sample is not None)</pre>
+<h3>Setup. Financial features and evaluation metrics</h3><pre># Financial features (ratios such as loan / income), evaluation metrics and the HGB reference used from Stage 3.
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score, roc_auc_score
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.preprocessing import OrdinalEncoder
+from sklearn.pipeline import make_pipeline
+from threadpoolctl import threadpool_limits
+
+def stage3_features(frame, multiplier=None):
+    out = frame.copy()
+    for col in [&quot;income&quot;, &quot;monthly_expenses&quot;, &quot;years_employed&quot;, &quot;account_balance&quot;, &quot;num_dependents&quot;]:
+        out[col + &quot;_missing&quot;] = out[col].isna().astype(int)
+    if multiplier is not None:
+        out[&quot;income&quot;] = out[&quot;income&quot;].fillna(out[&quot;monthly_expenses&quot;] * multiplier)
+    income = out[&quot;income&quot;].replace(0, np.nan)
+    loan = out[&quot;loan_amount&quot;].replace(0, np.nan)
+    duration = out[&quot;loan_duration_months&quot;].replace(0, np.nan)
+    out[&quot;loan_to_income&quot;] = out[&quot;loan_amount&quot;] / income
+    out[&quot;expense_to_income&quot;] = out[&quot;monthly_expenses&quot;] / income
+    out[&quot;monthly_payment&quot;] = out[&quot;loan_amount&quot;] / duration
+    out[&quot;payment_to_income&quot;] = out[&quot;monthly_payment&quot;] * 12 / income
+    out[&quot;balance_to_loan&quot;] = out[&quot;account_balance&quot;] / loan
+    dates = pd.to_datetime(out[&quot;application_date&quot;], errors=&quot;coerce&quot;)
+    out[&quot;app_month&quot;] = dates.dt.month
+    out[&quot;app_weekday&quot;] = dates.dt.weekday
+    return out.drop(columns=[&quot;application_date&quot;])
+
+
+def stage3_metrics(labels, probability):
+    pred = probability &gt;= 0.5
+    return {&quot;accuracy&quot;: float(accuracy_score(labels, pred)), &quot;precision&quot;: float(precision_score(labels, pred, zero_division=0)),
+            &quot;recall&quot;: float(recall_score(labels, pred, zero_division=0)), &quot;f1&quot;: float(f1_score(labels, pred, zero_division=0)),
+            &quot;roc_auc&quot;: float(roc_auc_score(labels, probability)), &quot;confusion&quot;: confusion_matrix(labels, pred, labels=[0, 1]).tolist()}
+
+def s3b_reference(raw_fit, labels, raw_eval):
+    fit = stage3_features(raw_fit)
+    evaluate = stage3_features(raw_eval)
+    categorical = [c for c in fit if not pd.api.types.is_numeric_dtype(fit[c])]
+    numeric = [c for c in fit if c not in categorical]
+    prep = ColumnTransformer([
+        (&quot;cat&quot;, OrdinalEncoder(handle_unknown=&quot;use_encoded_value&quot;, unknown_value=-1), categorical),
+        (&quot;num&quot;, &quot;passthrough&quot;, numeric),
+    ])
+    model = make_pipeline(prep, HistGradientBoostingClassifier(
+        categorical_features=list(range(len(categorical))), max_iter=600, early_stopping=True,
+        validation_fraction=0.1, n_iter_no_change=30, learning_rate=0.02, max_leaf_nodes=63,
+        min_samples_leaf=20, l2_regularization=0.1, random_state=42))
+    with threadpool_limits(limits=2):
+        model.fit(fit, labels)
+        return model.predict_proba(evaluate)[:, 1]</pre>
+<h3>Setup. Shared folds and feature engineering</h3><pre># Shared from Stage 4 on: the five outer folds, engineered features and the two preprocessors (scaled vs tree).
+import json, os, time, warnings
+from functools import partial
+from pathlib import Path
+from sklearn.compose import make_column_selector
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.model_selection import StratifiedKFold
+from sklearn.preprocessing import OrdinalEncoder
+
+warnings.filterwarnings(&quot;ignore&quot;, category=ConvergenceWarning)
+warnings.filterwarnings(&quot;ignore&quot;, message=&quot;.*weekday is deprecated.*&quot;)   # pandas 3 notice from cell 5c
+
+CV_OUTER = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)   # the folds used since Stage 2
+
+SKEWED = [&quot;income&quot;, &quot;loan_amount&quot;, &quot;account_balance&quot;, &quot;monthly_expenses&quot;, &quot;monthly_payment&quot;,
+          &quot;loan_to_income&quot;, &quot;expense_to_income&quot;, &quot;payment_to_income&quot;, &quot;balance_to_loan&quot;]
+
+def s4_features(frame, log_money=False):
+    &quot;&quot;&quot;Stage 2/3 engineered features (same definitions as stage3_features, pandas-3 safe).
+    log_money=True applies log1p to right-skewed money columns and ratios (for KNN and MLP).&quot;&quot;&quot;
+    out = frame.copy()
+    for col in [&quot;income&quot;, &quot;monthly_expenses&quot;, &quot;years_employed&quot;, &quot;account_balance&quot;, &quot;num_dependents&quot;]:
+        out[col + &quot;_missing&quot;] = out[col].isna().astype(int)
+    income = out[&quot;income&quot;].replace(0, np.nan)
+    loan = out[&quot;loan_amount&quot;].replace(0, np.nan)
+    duration = out[&quot;loan_duration_months&quot;].replace(0, np.nan)
+    out[&quot;loan_to_income&quot;] = out[&quot;loan_amount&quot;] / income
+    out[&quot;expense_to_income&quot;] = out[&quot;monthly_expenses&quot;] / income
+    out[&quot;monthly_payment&quot;] = out[&quot;loan_amount&quot;] / duration
+    out[&quot;payment_to_income&quot;] = out[&quot;monthly_payment&quot;] * 12 / income
+    out[&quot;balance_to_loan&quot;] = out[&quot;account_balance&quot;] / loan
+    dates = pd.to_datetime(out[&quot;application_date&quot;], errors=&quot;coerce&quot;)
+    out[&quot;app_month&quot;] = dates.dt.month
+    out[&quot;app_weekday&quot;] = dates.dt.day_of_week
+    out = out.drop(columns=[&quot;application_date&quot;])
+    if log_money:
+        for col in SKEWED:
+            out[col] = np.log1p(out[col].clip(lower=0))
+    return out
+
+NUMERIC = make_column_selector(dtype_include=np.number)
+CATEGORICAL = make_column_selector(dtype_exclude=np.number)
+
+def s4_scaled_prep():
+    &quot;&quot;&quot;Median imputation + scaling for numbers, &#x27;Missing&#x27; category + one-hot for categories (KNN, MLP).&quot;&quot;&quot;
+    return ColumnTransformer([
+        (&quot;num&quot;, Pipeline([(&quot;impute&quot;, SimpleImputer(strategy=&quot;median&quot;)), (&quot;scale&quot;, StandardScaler())]), NUMERIC),
+        (&quot;cat&quot;, Pipeline([(&quot;impute&quot;, SimpleImputer(strategy=&quot;constant&quot;, fill_value=&quot;Missing&quot;)),
+                          (&quot;onehot&quot;, OneHotEncoder(handle_unknown=&quot;ignore&quot;, sparse_output=False))]), CATEGORICAL),
+    ])
+
+def s4_tree_prep():
+    &quot;&quot;&quot;Trees need no scaling: median imputation for numbers, ordinal codes for categories.&quot;&quot;&quot;
+    return ColumnTransformer([
+        (&quot;num&quot;, SimpleImputer(strategy=&quot;median&quot;), NUMERIC),
+        (&quot;cat&quot;, Pipeline([(&quot;impute&quot;, SimpleImputer(strategy=&quot;constant&quot;, fill_value=&quot;Missing&quot;)),
+                          (&quot;ordinal&quot;, OrdinalEncoder(handle_unknown=&quot;use_encoded_value&quot;, unknown_value=-1))]), CATEGORICAL),
+    ])
+
+def s4_params(params):
+    out = {}
+    for key, value in params.items():
+        value = value.item() if hasattr(value, &quot;item&quot;) else value
+        out[key.replace(&quot;model__&quot;, &quot;&quot;)] = value if isinstance(value, (int, float, str, type(None))) else str(value)
+    return out
+
+print(&quot;shared Stage 4+ definitions ready&quot;)</pre>
+<h3>Setup. Scorecard classes (WoE binning, scorecard, out-of-fold points, forest tuning)</h3><pre># Scorecard classes from Stage 5: WoE binning, the points scorecard, out-of-fold points and forest tuning.
+import math, shutil
+import matplotlib.pyplot as plt
+from scipy.stats import ks_2samp
+from sklearn.base import BaseEstimator, ClassifierMixin, TransformerMixin
+from sklearn.feature_selection import SelectKBest, mutual_info_classif
+from sklearn.inspection import permutation_importance
+from sklearn.linear_model import LogisticRegression
+
+# Data: engineered features are stateless (no labels used), so they are computed once.
+s5_y = train[TARGET].astype(int).to_numpy()
+s5_X = s4_features(train.drop(columns=[TARGET]))
+s5_U = s4_features(unknown)
+
+# Fairness: gender is a protected attribute in credit decisions, so the scorecard and the hybrid never see it.
+FAIR_DROP = [&quot;gender&quot;]
+SC_NUMERIC = [c for c in s5_X.columns if pd.api.types.is_numeric_dtype(s5_X[c]) and not c.endswith(&quot;_missing&quot;)]
+SC_CATEGORICAL = [c for c in s5_X.columns if not pd.api.types.is_numeric_dtype(s5_X[c]) and c not in FAIR_DROP]
+
+
+class WoEBinner(BaseEstimator, TransformerMixin):
+    &quot;&quot;&quot;Supervised binning with weight of evidence (WoE).
+
+    Numeric column: a small decision tree fitted on that column alone chooses the cut points (the
+    &#x27;breakpoints&#x27;): at most max_bins bins, each with at least min_bin_frac of the rows. Missing values
+    form their own bin, because missingness carries risk information here (e.g. missing account balance).
+    Categorical column: each category (plus &#x27;Missing&#x27;) is a bin.
+    WoE of a bin = ln(share of all defaulters in the bin / share of all non-defaulters in the bin);
+    positive WoE = riskier than average. Information value IV = sum((bad share - good share) * WoE).
+    &quot;&quot;&quot;
+
+    def __init__(self, numeric, categorical, max_bins=6, min_bin_frac=0.05, smoothing=0.5, min_bin_rows=20):
+        self.numeric = numeric
+        self.categorical = categorical
+        self.max_bins = max_bins
+        self.min_bin_frac = min_bin_frac
+        self.smoothing = smoothing
+        self.min_bin_rows = min_bin_rows
+
+    def _codes(self, col, series):
+        if col in self.numeric:
+            values = series.to_numpy(dtype=float)
+            cuts = self.cuts_[col]
+            codes = np.searchsorted(cuts, values, side=&quot;left&quot;)      # tree rule: x &lt;= cut goes left
+            codes[~np.isfinite(values)] = len(cuts) + 1               # missing bin
+            return codes
+        values = series.astype(&quot;object&quot;).where(series.notna(), &quot;Missing&quot;)
+        mapping = {cat: i for i, cat in enumerate(self.cuts_[col])}
+        return values.map(mapping).fillna(-1).astype(int).to_numpy()  # unseen category -&gt; -1 -&gt; WoE 0
+
+    @staticmethod
+    def _num_labels(cuts):
+        fmt = lambda v: f&quot;{v:.4g}&quot;
+        if len(cuts) == 0:
+            return [&quot;all&quot;, &quot;Missing&quot;]
+        labels = [f&quot;&lt;= {fmt(cuts[0])}&quot;]
+        labels += [f&quot;({fmt(a)}, {fmt(b)}]&quot; for a, b in zip(cuts[:-1], cuts[1:])]
+        labels += [f&quot;&gt; {fmt(cuts[-1])}&quot;, &quot;Missing&quot;]
+        return labels
+
+    def _table(self, codes, y, labels):
+        k = len(labels)
+        n = np.bincount(codes[codes &gt;= 0], minlength=k)[:k]
+        bad = np.bincount(codes[codes &gt;= 0], weights=y[codes &gt;= 0], minlength=k)[:k]
+        good = n - bad
+        B, G, s = y.sum(), (1 - y).sum(), self.smoothing
+        bad_share = (bad + s) / (B + s * k)
+        good_share = (good + s) / (G + s * k)
+        woe = np.log(bad_share / good_share)
+        woe[n &lt; self.min_bin_rows] = 0.0                              # too few rows to estimate
+        iv = (bad_share - good_share) * woe
+        return pd.DataFrame({&quot;bin&quot;: labels, &quot;rows&quot;: n.astype(int), &quot;defaults&quot;: bad.astype(int),
+                             &quot;default_rate&quot;: np.divide(bad, n, out=np.full(k, np.nan), where=n &gt; 0),
+                             &quot;woe&quot;: woe, &quot;iv&quot;: iv})
+
+    def fit(self, X, y):
+        y = np.asarray(y).astype(float)
+        self.cuts_, self.tables_ = {}, {}
+        for col in self.numeric:
+            values = X[col].to_numpy(dtype=float)
+            present = np.isfinite(values)
+            tree = DecisionTreeClassifier(max_leaf_nodes=self.max_bins, random_state=0,
+                                          min_samples_leaf=max(1, int(self.min_bin_frac * present.sum())))
+            tree.fit(values[present, None], y[present])
+            self.cuts_[col] = np.sort(tree.tree_.threshold[tree.tree_.feature &gt;= 0])
+            self.tables_[col] = self._table(self._codes(col, X[col]), y, self._num_labels(self.cuts_[col]))
+        for col in self.categorical:
+            values = X[col].astype(&quot;object&quot;).where(X[col].notna(), &quot;Missing&quot;)
+            self.cuts_[col] = sorted(values.unique())
+            self.tables_[col] = self._table(self._codes(col, X[col]), y, list(self.cuts_[col]))
+        self.iv_ = pd.Series({col: table[&quot;iv&quot;].sum() for col, table in self.tables_.items()}).sort_values(ascending=False)
+        return self
+
+    def transform(self, X, columns=None):
+        out = {}
+        for col in (columns or list(self.tables_)):
+            woe = np.append(self.tables_[col][&quot;woe&quot;].to_numpy(), 0.0)  # index -1 (unseen) -&gt; 0
+            out[col + &quot;_woe&quot;] = woe[self._codes(col, X[col])]
+        return pd.DataFrame(out, index=X.index)
+
+
+class Scorecard(BaseEstimator, ClassifierMixin):
+    &quot;&quot;&quot;Classic credit scorecard: WoE bins -&gt; logistic regression on variables with IV &gt;= min_iv -&gt; points.
+    Points scale: 600 points at good:bad odds of 50:1, and every 20 points double the odds (PDO = 20).
+    Higher points = safer applicant.&quot;&quot;&quot;
+
+    def __init__(self, numeric, categorical, max_bins=6, min_bin_frac=0.05, min_iv=0.02, C=1.0,
+                 base_points=600, base_odds=50, pdo=20):
+        self.numeric = numeric
+        self.categorical = categorical
+        self.max_bins = max_bins
+        self.min_bin_frac = min_bin_frac
+        self.min_iv = min_iv
+        self.C = C
+        self.base_points = base_points
+        self.base_odds = base_odds
+        self.pdo = pdo
+
+    def fit(self, X, y):
+        y = np.asarray(y).astype(int)
+        self.binner_ = WoEBinner(self.numeric, self.categorical, self.max_bins, self.min_bin_frac).fit(X, y)
+        self.selected_ = [c for c in self.binner_.iv_.index if self.binner_.iv_[c] &gt;= self.min_iv]
+        self.lr_ = LogisticRegression(C=self.C, max_iter=5000).fit(self.binner_.transform(X, self.selected_), y)
+        self.classes_ = np.array([0, 1])
+        self.factor_ = self.pdo / math.log(2)
+        self.offset_ = self.base_points - self.factor_ * math.log(self.base_odds)
+        return self
+
+    def decision_function(self, X):          # log-odds of default
+        return self.lr_.decision_function(self.binner_.transform(X, self.selected_))
+
+    def predict_proba(self, X):
+        p = 1.0 / (1.0 + np.exp(-self.decision_function(X)))
+        return np.column_stack([1 - p, p])
+
+    def predict(self, X):
+        return (self.predict_proba(X)[:, 1] &gt;= 0.5).astype(int)
+
+    def points(self, X):
+        return self.offset_ - self.factor_ * self.decision_function(X)
+
+    def points_table(self):
+        n = len(self.selected_)
+        share = (self.offset_ - self.factor_ * self.lr_.intercept_[0]) / n
+        rows = []
+        for coef, col in zip(self.lr_.coef_[0], self.selected_):
+            table = self.binner_.tables_[col]
+            for _, r in table.iterrows():
+                if r[&quot;rows&quot;] == 0:
+                    continue
+                rows.append({&quot;variable&quot;: col, &quot;bin&quot;: r[&quot;bin&quot;], &quot;rows&quot;: r[&quot;rows&quot;], &quot;default_rate&quot;: r[&quot;default_rate&quot;],
+                             &quot;woe&quot;: r[&quot;woe&quot;], &quot;coefficient&quot;: coef,
+                             &quot;points&quot;: round(share - self.factor_ * coef * r[&quot;woe&quot;])})
+        return pd.DataFrame(rows)
+
+    def explain(self, X):
+        &quot;&quot;&quot;Points each variable contributes for each row (they add up to the total score).&quot;&quot;&quot;
+        n = len(self.selected_)
+        share = (self.offset_ - self.factor_ * self.lr_.intercept_[0]) / n
+        W = self.binner_.transform(X, self.selected_)
+        return pd.DataFrame({c: share - self.factor_ * coef * W[c + &quot;_woe&quot;].to_numpy()
+                             for coef, c in zip(self.lr_.coef_[0], self.selected_)}, index=X.index)
+
+
+def make_scorecard():
+    return Scorecard(SC_NUMERIC, SC_CATEGORICAL)
+
+
+def s5_oof_scorecard(X_fit, y_fit):
+    &quot;&quot;&quot;Scorecard points and WoE columns for the fitting rows, each row scored by a scorecard that never saw
+    it (inner 5-fold). This is what the Random Forest trains on, so it never learns from leaked scores.&quot;&quot;&quot;
+    points = np.zeros(len(y_fit))
+    woe = pd.DataFrame(index=X_fit.index, columns=[c + &quot;_woe&quot; for c in SC_NUMERIC + SC_CATEGORICAL], dtype=float)
+    inner = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+    for tr, va in inner.split(X_fit, y_fit):
+        card = make_scorecard().fit(X_fit.iloc[tr], y_fit[tr])
+        points[va] = card.points(X_fit.iloc[va])
+        woe.iloc[va] = card.binner_.transform(X_fit.iloc[va]).to_numpy()
+    return points, woe
+
+
+def s5_rf_prep():
+    &quot;&quot;&quot;Same preprocessing as RF v2 (Stage 2): median imputation for numbers, &#x27;Missing&#x27; + one-hot for categories.&quot;&quot;&quot;
+    return ColumnTransformer([
+        (&quot;num&quot;, SimpleImputer(strategy=&quot;median&quot;), NUMERIC),
+        (&quot;cat&quot;, Pipeline([(&quot;impute&quot;, SimpleImputer(strategy=&quot;constant&quot;, fill_value=&quot;Missing&quot;)),
+                          (&quot;onehot&quot;, OneHotEncoder(handle_unknown=&quot;ignore&quot;, sparse_output=False))]), CATEGORICAL),
+    ])
+
+RF_TREES = 400
+RF_GRID = [{&quot;max_features&quot;: mf, &quot;min_samples_leaf&quot;: leaf} for mf in (0.3, 0.5, 0.7) for leaf in (3, 5, 10)]
+
+def s5_fit_rf(Z, y, grid=None, trees=None):
+    &quot;&quot;&quot;Choose max_features and min_samples_leaf by out-of-bag accuracy: each tree is scored on the rows left
+    out of its bootstrap sample, so no extra validation split is needed.&quot;&quot;&quot;
+    best = None
+    for params in (grid or RF_GRID):
+        rf = RandomForestClassifier(n_estimators=trees or RF_TREES, oob_score=True, n_jobs=-1,
+                                    random_state=RANDOM_STATE, **params).fit(Z, y)
+        if best is None or rf.oob_score_ &gt; best[0]:
+            best = (rf.oob_score_, params, rf)
+    return best
+
+print(&quot;shared scorecard definitions ready | scorecard inputs:&quot;, len(SC_NUMERIC), &quot;numeric,&quot;, len(SC_CATEGORICAL), &quot;categorical&quot;)</pre>
+<h3>Stage 1. The five required classifiers on an 80/20 hold-out</h3><pre># Train the five families on 80%, score on the 20% hold-out. Untuned on purpose: this is the benchmark.
+models = {
+    &#x27;decision_tree&#x27;: DecisionTreeClassifier(max_depth=8, min_samples_leaf=20, random_state=RANDOM_STATE),
+    &#x27;knn&#x27;:           KNeighborsClassifier(n_neighbors=15),
+    &#x27;random_forest&#x27;: RandomForestClassifier(n_estimators=300, min_samples_leaf=5, n_jobs=-1, random_state=RANDOM_STATE),
+    &#x27;svm&#x27;:           SVC(kernel=&#x27;rbf&#x27;, C=1.0, gamma=&#x27;scale&#x27;, random_state=RANDOM_STATE),
+    &#x27;neural_net&#x27;:    MLPClassifier(hidden_layer_sizes=(64, 32), early_stopping=True, max_iter=300, random_state=RANDOM_STATE),
+}
+
+def scores_for(pipe, X_eval):
+    if hasattr(pipe, &#x27;predict_proba&#x27;):
+        return pipe.predict_proba(X_eval)[:, 1]
+    return pipe.decision_function(X_eval)   # SVC without probability=True
+
+rows = []
+for name, model in models.items():
+    t0 = time.time()
+    pipe = Pipeline([(&#x27;prep&#x27;, clone(preprocess)), (&#x27;model&#x27;, clone(model))])
+    pipe.fit(X_tr, y_tr)
+    pred = pipe.predict(X_te)
+    tn, fp, fn, tp = confusion_matrix(y_te, pred).ravel()
+    rows.append({
+        &#x27;model&#x27;: name,
+        &#x27;accuracy&#x27;:  accuracy_score(y_te, pred),
+        &#x27;precision&#x27;: precision_score(y_te, pred, zero_division=0),
+        &#x27;recall&#x27;:    recall_score(y_te, pred),
+        &#x27;f1&#x27;:        f1_score(y_te, pred),
+        &#x27;roc_auc&#x27;:   roc_auc_score(y_te, scores_for(pipe, X_te)),
+        &#x27;TN&#x27;: tn, &#x27;FP&#x27;: fp, &#x27;FN&#x27;: fn, &#x27;TP&#x27;: tp,
+        &#x27;fit_s&#x27;: round(time.time() - t0, 1),
+    })
+    print(f&#x27;{name:14s} done in {rows[-1][&quot;fit_s&quot;]}s&#x27;)
+
+results = pd.DataFrame(rows).set_index(&#x27;model&#x27;)
+print(f&#x27;\nMajority-class baseline accuracy: {1 - y_te.mean():.3f}&#x27;)
+results.round(3)</pre>
+<h3>Stage 1. Refit and write submissions 1–5</h3><pre># Refit each model on all 20,000 rows and write submissions 1-5.
+sub_paths = {}
+for i, (name, model) in enumerate(models.items(), start=1):
+    pipe = Pipeline([(&#x27;prep&#x27;, clone(preprocess)), (&#x27;model&#x27;, clone(model))])
+    pipe.fit(X, y)
+    pred = pipe.predict(X_unknown).astype(int)
+    sub = pd.DataFrame({&#x27;row ID&#x27;: row_ids, &#x27;Predicted-Loan-Default&#x27;: pred})
+
+    check_submission(sub)
+
+    path = os.path.join(OUT_DIR, f&#x27;submission_{i}_{name}.csv&#x27;)
+    sub.to_csv(path, index=False)
+    sub_paths[name] = path
+    print(f&#x27;{path:45s} predicted default rate = {pred.mean():.3f}&#x27;)</pre>
+<h3>Stage 6. Scorecard v2 and the two hybrid candidates</h3><pre># Scorecard v2: monotone bands, round breakpoints, credit x DTI cells, positive weights only.
+from scipy.stats import binomtest
+
+S6_QUICK = os.environ.get(&quot;S6_QUICK&quot;) == &quot;1&quot;          # smoke-test switch only; the recorded run uses full settings
+S6_DIR = Path(os.environ.get(&quot;S6_DIR&quot;, str(Path(OUT_DIR) / &quot;stage6&quot;)))
+S6_FIG = S6_DIR / &quot;figures&quot;
+S6_FIG.mkdir(parents=True, exist_ok=True)
+s6_start = time.time()
+
+def s6_log(message):
+    line = time.strftime(&quot;%H:%M:%S &quot;) + message
+    print(line, flush=True)
+    with open(S6_DIR / &quot;progress.log&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as handle:
+        handle.write(line + &quot;\n&quot;)
+
+def s6_savefig(fig, name):
+    fig.savefig(S6_FIG / f&quot;{name}.png&quot;, dpi=150, bbox_inches=&quot;tight&quot;)
+    plt.show()
+
+s6_X, s6_y, s6_U = s5_X, s5_y, s5_U                     # same engineered features and labels as Stage 5
+X_fair, X_fair_u = s6_X.drop(columns=FAIR_DROP), s6_U.drop(columns=FAIR_DROP)
+CROSS = ((&quot;credit_score&quot;, &quot;debt_to_income_pct&quot;),)        # the interaction Stage 5 found the scorecard missing
+
+
+def simplest_cut(lo, hi):
+    &quot;&quot;&quot;The &#x27;roundest&#x27; number c with lo &lt;= c &lt; hi. Every training value &lt;= lo stays left and every value &gt;= hi
+    stays right, so the split is unchanged; only the printed breakpoint becomes readable.&quot;&quot;&quot;
+    for exp in range(6, -7, -1):
+        step = 10.0 ** exp
+        c = round(math.ceil(lo / step - 1e-12) * step, 10)
+        if lo &lt;= c &lt; hi:
+            return c
+    return lo
+
+
+class MonotoneWoEBinner(WoEBinner):
+    &quot;&quot;&quot;Stage 6 binning. Starts from the Stage 5 tree cuts (up to max_bins bins of at least min_bin_frac rows), then:
+    1. Monotone risk: adjacent bins whose default rates run the &#x27;wrong way&#x27; are pooled (pool-adjacent-violators),
+       trying &#x27;risk rises with the value&#x27; and &#x27;risk falls with the value&#x27; and keeping the direction with more IV.
+       If forcing a direction loses more than (1 - min_iv_kept) of the IV, the variable is genuinely
+       non-monotone and its original bins are kept.
+    2. Readable breakpoints: each cut is moved to the roundest number that leaves every training row in its bin.
+    3. Cell variables: for each pair in `cross`, every combination of the two variables&#x27; bins is one cell with
+       its own WoE, so the scorecard can price risk that is not additive (e.g. mid credit score AND high DTI).
+    Missing values keep their own bin, unconstrained.&quot;&quot;&quot;
+
+    def __init__(self, numeric, categorical, max_bins=8, min_bin_frac=0.05, smoothing=0.5, min_bin_rows=20,
+                 min_iv_kept=0.8, cross=CROSS):
+        super().__init__(numeric, categorical, max_bins, min_bin_frac, smoothing, min_bin_rows)
+        self.min_iv_kept = min_iv_kept
+        self.cross = cross
+
+    @staticmethod
+    def _pool(values, y, cuts, direction):
+        &quot;&quot;&quot;Pool adjacent bins until default rates are monotone in `direction` (+1 rises, -1 falls).&quot;&quot;&quot;
+        codes = np.searchsorted(cuts, values, side=&quot;left&quot;)
+        k = len(cuts) + 1
+        blocks = [[i] for i in range(k)]
+        n = list(np.bincount(codes, minlength=k).astype(float))
+        b = list(np.bincount(codes, weights=y, minlength=k))
+        i = 0
+        while i &lt; len(blocks) - 1:
+            if n[i] == 0 or n[i + 1] == 0 or direction * (b[i + 1] / n[i + 1] - b[i] / n[i]) &lt; 0:
+                blocks[i] += blocks.pop(i + 1)
+                n[i] += n.pop(i + 1)
+                b[i] += b.pop(i + 1)
+                i = max(i - 1, 0)
+            else:
+                i += 1
+        return np.array([cuts[block[-1]] for block in blocks[:-1]])
+
+    def _iv_of(self, col, X, y, cuts):
+        self.cuts_[col] = cuts
+        return self._table(self._codes(col, X[col]), y, self._num_labels(cuts))[&quot;iv&quot;].sum()
+
+    def _col_codes(self, col, X):
+        if col in self.cross_parts_:
+            a, b = self.cross_parts_[col]
+            return self._codes(a, X[a]) * (len(self.cuts_[b]) + 2) + self._codes(b, X[b])
+        return self._codes(col, X[col])
+
+    def fit(self, X, y):
+        y = np.asarray(y).astype(float)
+        super().fit(X, y)                                   # Stage 5 tree cuts, categorical bins
+        self.raw_cuts_, self.shape_, self.cross_parts_ = dict(self.cuts_), {}, {}
+        for col in self.numeric:
+            values = X[col].to_numpy(dtype=float)
+            present = np.isfinite(values)
+            raw = self.raw_cuts_[col]
+            raw_iv = self._iv_of(col, X, y, raw)
+            options = []
+            for direction, label in [(1, &quot;risk rises&quot;), (-1, &quot;risk falls&quot;)]:
+                pooled = self._pool(values[present], y[present], raw, direction)
+                options.append((self._iv_of(col, X, y, pooled), pooled, label))
+            best_iv, best_cuts, best_label = max(options, key=lambda o: o[0])
+            if best_iv &gt;= self.min_iv_kept * raw_iv:
+                cuts, shape = best_cuts, best_label
+            else:
+                cuts, shape = raw, &quot;not monotone (bins kept)&quot;
+            unique = np.unique(values[present])
+            cuts = np.array([simplest_cut(unique[unique &lt;= c].max(), unique[unique &gt; c].min()) for c in cuts])
+            self.cuts_[col], self.shape_[col] = cuts, shape
+            self.tables_[col] = self._table(self._codes(col, X[col]), y, self._num_labels(cuts))
+        for a, b in (self.cross or ()):
+            name = f&quot;{a}_x_{b}&quot;
+            self.cross_parts_[name] = (a, b)
+            la, lb = self._num_labels(self.cuts_[a]), self._num_labels(self.cuts_[b])
+            labels = [f&quot;{a}: {x} &amp; {b}: {z}&quot; for x in la for z in lb]
+            self.tables_[name] = self._table(self._col_codes(name, X), y, labels)
+        self.iv_ = pd.Series({col: table[&quot;iv&quot;].sum() for col, table in self.tables_.items()}).sort_values(ascending=False)
+        return self
+
+    def transform(self, X, columns=None):
+        out = {}
+        for col in (columns or list(self.tables_)):
+            woe = np.append(self.tables_[col][&quot;woe&quot;].to_numpy(), 0.0)  # index -1 (unseen) -&gt; 0
+            out[col + &quot;_woe&quot;] = woe[self._col_codes(col, X)]
+        return pd.DataFrame(out, index=X.index)
+
+
+class ScorecardV2(Scorecard):
+    &quot;&quot;&quot;Scorecard v2 = monotone, readable bins + credit x DTI cells + logistic regression in which every weight
+    must be positive (a positive weight means &#x27;riskier band -&gt; fewer points&#x27;, the only direction a WoE scorecard
+    can defend). Variables that get a negative weight overlap with stronger ones; the most negative one is dropped
+    and the regression refitted until all weights are positive. Same points scale as Stage 5.&quot;&quot;&quot;
+
+    def __init__(self, numeric, categorical, cross=CROSS, max_bins=8, min_bin_frac=0.05, min_iv=0.02, C=1.0,
+                 base_points=600, base_odds=50, pdo=20):
+        super().__init__(numeric, categorical, max_bins, min_bin_frac, min_iv, C, base_points, base_odds, pdo)
+        self.cross = cross
+
+    def fit(self, X, y):
+        y = np.asarray(y).astype(int)
+        self.binner_ = MonotoneWoEBinner(self.numeric, self.categorical, self.max_bins, self.min_bin_frac,
+                                         cross=self.cross).fit(X, y)
+        selected = [c for c in self.binner_.iv_.index if self.binner_.iv_[c] &gt;= self.min_iv]
+        self.dropped_ = []
+        while True:
+            lr = LogisticRegression(C=self.C, max_iter=5000).fit(self.binner_.transform(X, selected), y)
+            if (lr.coef_[0] &gt;= 0).all():
+                break
+            worst = selected[int(np.argmin(lr.coef_[0]))]
+            selected.remove(worst)
+            self.dropped_.append(worst)
+        self.selected_, self.lr_ = selected, lr
+        self.classes_ = np.array([0, 1])
+        self.factor_ = self.pdo / math.log(2)
+        self.offset_ = self.base_points - self.factor_ * math.log(self.base_odds)
+        return self
+
+
+def make_scorecard_v2():
+    return ScorecardV2(SC_NUMERIC, SC_CATEGORICAL)
+
+
+def s6_oof_card(X_fit, y_fit):
+    &quot;&quot;&quot;Scorecard v2 points and WoE columns for the fitting rows, each row scored by a scorecard that never saw
+    it (inner 5-fold), exactly as in Stage 5. The hybrids train on these.&quot;&quot;&quot;
+    points = np.zeros(len(y_fit))
+    parts = [None] * len(y_fit)
+    woe = None
+    inner = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+    for tr, va in inner.split(X_fit, y_fit):
+        card = make_scorecard_v2().fit(X_fit.iloc[tr], y_fit[tr])
+        points[va] = card.points(X_fit.iloc[va])
+        w = card.binner_.transform(X_fit.iloc[va])
+        woe = pd.DataFrame(index=X_fit.index, columns=w.columns, dtype=float) if woe is None else woe
+        woe.iloc[va] = w.to_numpy()
+    return points, woe
+
+
+# Candidate (a): Random Forest, tuned by out-of-bag accuracy on the Stage 5 grid
+S6_RF_TREES = 60 if S6_QUICK else RF_TREES
+S6_RF_GRID = [{&quot;max_features&quot;: 0.5, &quot;min_samples_leaf&quot;: 5}] if S6_QUICK else RF_GRID
+
+def s6_rf_matrices(fit_rows, eval_rows, pts_fit, woe_fit, pts_eval, woe_eval, X_base, X_base_eval):
+    prep = s5_rf_prep().fit(X_base.iloc[fit_rows] if fit_rows is not None else X_base)
+    base_fit = prep.transform(X_base.iloc[fit_rows] if fit_rows is not None else X_base)
+    base_eval = prep.transform(X_base_eval.iloc[eval_rows] if eval_rows is not None else X_base_eval)
+    names = [n.split(&quot;__&quot;, 1)[1] for n in prep.get_feature_names_out()] + [&quot;scorecard_points&quot;, *woe_fit.columns]
+    return (np.hstack([base_fit, pts_fit[:, None], woe_fit.to_numpy()]),
+            np.hstack([base_eval, pts_eval[:, None], woe_eval.to_numpy()]), names)
+
+# Candidate (b): HistGradientBoosting with native categories (Stage 2 recipe) + scorecard v2 points and WoE.
+# Settings chosen by inner 3-fold CV from a small grid that contains the Stage 2 tuned HGB (63 leaves, 20 rows).
+S6_HGB_GRID = ([{&quot;max_leaf_nodes&quot;: 63, &quot;min_samples_leaf&quot;: 20}] if S6_QUICK else
+               [{&quot;max_leaf_nodes&quot;: m, &quot;min_samples_leaf&quot;: s} for m in (15, 63) for s in (20, 100)])
+
+def s6_hgb_frame(X_base, pts, woe):
+    out = X_base.reset_index(drop=True).copy()
+    out[&quot;scorecard_points&quot;] = pts
+    return pd.concat([out, woe.reset_index(drop=True)], axis=1)
+
+def make_hgb(frame, max_leaf_nodes, min_samples_leaf):
+    categorical = [c for c in frame.columns if not pd.api.types.is_numeric_dtype(frame[c])]
+    numeric = [c for c in frame.columns if c not in categorical]
+    prep = ColumnTransformer([
+        (&quot;cat&quot;, OrdinalEncoder(handle_unknown=&quot;use_encoded_value&quot;, unknown_value=-1), categorical),
+        (&quot;num&quot;, &quot;passthrough&quot;, numeric),
+    ])
+    return make_pipeline(prep, HistGradientBoostingClassifier(
+        categorical_features=list(range(len(categorical))), max_iter=600, early_stopping=True,
+        validation_fraction=0.1, n_iter_no_change=30, learning_rate=0.02, max_leaf_nodes=max_leaf_nodes,
+        min_samples_leaf=min_samples_leaf, l2_regularization=0.1, random_state=RANDOM_STATE))
+
+def s6_fit_hgb(frame, y):
+    &quot;&quot;&quot;Pick the HGB settings by inner 3-fold CV accuracy, then refit them on all of `frame`.&quot;&quot;&quot;
+    inner = StratifiedKFold(n_splits=3, shuffle=True, random_state=RANDOM_STATE)
+    best = None
+    for params in S6_HGB_GRID:
+        hits = 0
+        for tr, va in inner.split(frame, y):
+            model = make_hgb(frame, **params).fit(frame.iloc[tr], y[tr])
+            hits += int((model.predict(frame.iloc[va]) == y[va]).sum())
+        if best is None or hits &gt; best[0]:
+            best = (hits, params)
+    return best[0] / len(y), best[1], make_hgb(frame, **best[1]).fit(frame, y)
+
+print(&quot;Stage 6 setup ready | output:&quot;, S6_DIR, &quot;| quick mode:&quot;, S6_QUICK)</pre>
+<h3>Stage 6. Nested five-fold comparison</h3><pre># Nested comparison of the two hybrids with the Stage 5 model and HGB on identical rows.
+s6_cmp_start = time.time()
+CANDIDATES = {
+    &quot;rf_card2&quot;:  &quot;Scorecard v2 -&gt; Random Forest (points + WoE + raw columns)&quot;,
+    &quot;hgb_card2&quot;: &quot;Scorecard v2 -&gt; HistGradientBoosting (points + WoE + raw columns)&quot;,
+}
+s5_npz = np.load(S5_DIR / &quot;stage5_oof_probabilities.npz&quot;)
+assert (s5_npz[&quot;y&quot;] == s6_y).all()
+s6_oof = {k: np.full(len(s6_y), np.nan) for k in [&quot;scorecard_v2&quot;, *CANDIDATES]}
+s6_oof.update({&quot;flagship_13&quot;: s5_npz[&quot;rf_score_woe&quot;], &quot;hgb_control&quot;: s5_npz[&quot;hgb_control&quot;],
+               &quot;scorecard_v1&quot;: s5_npz[&quot;scorecard&quot;]})
+s6_choice = {k: [] for k in CANDIDATES}
+s6_perm = {k: [] for k in CANDIDATES}
+s6_cards = []
+
+for k, (tr, te) in enumerate(CV_OUTER.split(s6_X, s6_y), start=1):
+    if S6_QUICK and k &gt; 1:
+        break
+    t0 = time.time()
+    y_tr, y_te = s6_y[tr], s6_y[te]
+
+    # Scorecard v2 on the whole outer training fold -&gt; scores for the held-out fold
+    card = make_scorecard_v2().fit(s6_X.iloc[tr], y_tr)
+    s6_cards.append(card)
+    s6_oof[&quot;scorecard_v2&quot;][te] = card.predict_proba(s6_X.iloc[te])[:, 1]
+    pts_te, woe_te = card.points(s6_X.iloc[te]), card.binner_.transform(s6_X.iloc[te])
+    # Inner out-of-fold scorecard values for the training rows (what the hybrids learn from)
+    pts_tr, woe_tr = s6_oof_card(s6_X.iloc[tr], y_tr)
+
+    # (a) Random Forest
+    Z_tr, Z_te, names = s6_rf_matrices(tr, te, pts_tr, woe_tr, pts_te, woe_te, X_fair, X_fair)
+    oob, params, rf = s5_fit_rf(Z_tr, y_tr, grid=S6_RF_GRID, trees=S6_RF_TREES)
+    s6_oof[&quot;rf_card2&quot;][te] = rf.predict_proba(Z_te)[:, 1]
+    s6_choice[&quot;rf_card2&quot;].append({&quot;fold&quot;: k, &quot;selection_score&quot;: round(float(oob), 5), **params,
+                                  &quot;outer_accuracy&quot;: round(float(accuracy_score(y_te, s6_oof[&quot;rf_card2&quot;][te] &gt;= 0.5)), 5)})
+    if not S6_QUICK:
+        perm = permutation_importance(rf, Z_te, y_te, n_repeats=3, random_state=RANDOM_STATE, n_jobs=-1, scoring=&quot;accuracy&quot;)
+        s6_perm[&quot;rf_card2&quot;].append(pd.Series(perm.importances_mean, index=names))
+
+    # (b) HistGradientBoosting
+    F_tr = s6_hgb_frame(X_fair.iloc[tr], pts_tr, woe_tr)
+    F_te = s6_hgb_frame(X_fair.iloc[te], pts_te, woe_te)
+    cv_acc, params, hgb = s6_fit_hgb(F_tr, y_tr)
+    s6_oof[&quot;hgb_card2&quot;][te] = hgb.predict_proba(F_te)[:, 1]
+    s6_choice[&quot;hgb_card2&quot;].append({&quot;fold&quot;: k, &quot;selection_score&quot;: round(float(cv_acc), 5), **params,
+                                   &quot;n_iter&quot;: int(hgb[-1].n_iter_),
+                                   &quot;outer_accuracy&quot;: round(float(accuracy_score(y_te, s6_oof[&quot;hgb_card2&quot;][te] &gt;= 0.5)), 5)})
+    if not S6_QUICK:
+        perm = permutation_importance(hgb, F_te, y_te, n_repeats=3, random_state=RANDOM_STATE, n_jobs=-1, scoring=&quot;accuracy&quot;)
+        s6_perm[&quot;hgb_card2&quot;].append(pd.Series(perm.importances_mean, index=F_te.columns))
+
+    acc = {key: accuracy_score(y_te, s6_oof[key][te] &gt;= 0.5) for key in [&quot;scorecard_v2&quot;, *CANDIDATES, &quot;flagship_13&quot;, &quot;hgb_control&quot;]}
+    s6_log(f&quot;fold {k}/5 done in {time.time() - t0:.0f}s | &quot; + &quot; | &quot;.join(f&quot;{key} {v:.5f}&quot; for key, v in acc.items())
+           + f&quot; | RF {s6_choice[&#x27;rf_card2&#x27;][-1][&#x27;max_features&#x27;]}/{s6_choice[&#x27;rf_card2&#x27;][-1][&#x27;min_samples_leaf&#x27;]}&quot;
+           + f&quot; | HGB {s6_choice[&#x27;hgb_card2&#x27;][-1][&#x27;max_leaf_nodes&#x27;]}/{s6_choice[&#x27;hgb_card2&#x27;][-1][&#x27;min_samples_leaf&#x27;]}&quot;
+           + f&quot; | card v2 dropped {card.dropped_}&quot;)
+
+# Summary on identical rows, with paired fixes/regressions against the flagship (13) and HGB (7)
+mask = ~np.isnan(s6_oof[&quot;rf_card2&quot;])
+hit = {k: ((v[mask] &gt;= 0.5).astype(int) == s6_y[mask]) for k, v in s6_oof.items()}
+rows = []
+for key, proba in s6_oof.items():
+    m = stage3_metrics(s6_y[mask], proba[mask])
+    row = {&quot;model&quot;: key, &quot;correct&quot;: int(hit[key].sum()), &quot;accuracy&quot;: m[&quot;accuracy&quot;], &quot;precision&quot;: m[&quot;precision&quot;],
+           &quot;recall&quot;: m[&quot;recall&quot;], &quot;f1&quot;: m[&quot;f1&quot;], &quot;roc_auc&quot;: m[&quot;roc_auc&quot;]}
+    for ref, tag in [(&quot;flagship_13&quot;, &quot;flagship&quot;), (&quot;hgb_control&quot;, &quot;hgb&quot;)]:
+        b = int((hit[key] &amp; ~hit[ref]).sum()); c = int((~hit[key] &amp; hit[ref]).sum())
+        row[f&quot;net_vs_{tag}&quot;] = b - c
+        row[f&quot;mcnemar_p_vs_{tag}&quot;] = round(binomtest(b, b + c, 0.5).pvalue, 4) if b + c &gt; 0 else 1.0
+    row.update({&quot;TN&quot;: m[&quot;confusion&quot;][0][0], &quot;FP&quot;: m[&quot;confusion&quot;][0][1], &quot;FN&quot;: m[&quot;confusion&quot;][1][0], &quot;TP&quot;: m[&quot;confusion&quot;][1][1]})
+    rows.append(row)
+s6_summary = pd.DataFrame(rows).set_index(&quot;model&quot;)
+s6_folds = pd.DataFrame({key: [accuracy_score(s6_y[te], s6_oof[key][te] &gt;= 0.5)
+                               for k, (tr, te) in enumerate(CV_OUTER.split(s6_X, s6_y), start=1) if not (S6_QUICK and k &gt; 1)]
+                         for key in [&quot;scorecard_v1&quot;, &quot;scorecard_v2&quot;, &quot;flagship_13&quot;, &quot;hgb_control&quot;, *CANDIDATES]})
+s6_folds.index = [f&quot;fold {i}&quot; for i in range(1, len(s6_folds) + 1)]
+
+# Rule fixed before the run: the better candidate by nested-CV accuracy becomes submission 14, but only if it
+# gets more rows right than the flagship (submission 13, 17,140 correct = 0.85700).
+S6_WINNER = s6_summary.loc[list(CANDIDATES), &quot;accuracy&quot;].idxmax()
+S6_PASS = bool(s6_summary.loc[S6_WINNER, &quot;correct&quot;] &gt; s6_summary.loc[&quot;flagship_13&quot;, &quot;correct&quot;])
+s6_summary.to_csv(S6_DIR / &quot;stage6_cv_summary.csv&quot;)
+s6_folds.to_csv(S6_DIR / &quot;stage6_fold_accuracy.csv&quot;)
+np.savez_compressed(S6_DIR / &quot;stage6_oof_probabilities.npz&quot;, y=s6_y, **s6_oof)
+with open(S6_DIR / &quot;stage6_choices.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as handle:
+    json.dump({&quot;choices&quot;: s6_choice, &quot;dropped_per_fold&quot;: [c.dropped_ for c in s6_cards],
+               &quot;shapes_per_fold&quot;: [c.binner_.shape_ for c in s6_cards]}, handle, indent=2, default=str)
+s6_log(f&quot;nested comparison done in {(time.time() - s6_cmp_start) / 60:.1f} min | winner: {S6_WINNER} &quot;
+       f&quot;({s6_summary.loc[S6_WINNER, &#x27;accuracy&#x27;]:.5f}) | beats flagship 13: {S6_PASS}&quot;)
+display(s6_summary.round(5))
+display(s6_folds.round(5))</pre>
+<h3>Stage 6. Final model, submission 14 and explanation outputs</h3><pre># Refit the winner on all rows and write submission 14 with its points table and explanations.
+t0 = time.time()
+final_card2 = make_scorecard_v2().fit(s6_X, s6_y)
+pts_all, woe_all = s6_oof_card(s6_X, s6_y)          # out-of-fold scores for the hybrid&#x27;s training rows
+pts_u, woe_u = final_card2.points(s6_U), final_card2.binner_.transform(s6_U)
+if S6_WINNER == &quot;rf_card2&quot;:
+    Z_all, Z_u, final_names = s6_rf_matrices(None, None, pts_all, woe_all, pts_u, woe_u, X_fair, X_fair_u)
+    final_score, final_params, final_model = s5_fit_rf(Z_all, s6_y, grid=S6_RF_GRID, trees=S6_RF_TREES)
+    p_u6 = final_model.predict_proba(Z_u)[:, 1]
+else:
+    F_all, F_u = s6_hgb_frame(X_fair, pts_all, woe_all), s6_hgb_frame(X_fair_u, pts_u, woe_u)
+    final_score, final_params, final_model = s6_fit_hgb(F_all, s6_y)
+    final_params = {**final_params, &quot;n_iter&quot;: int(final_model[-1].n_iter_)}
+    p_u6 = final_model.predict_proba(F_u)[:, 1]
+pred_u6 = (p_u6 &gt;= 0.5).astype(int)
+submission = pd.DataFrame({&quot;row ID&quot;: row_ids, &quot;Predicted-Loan-Default&quot;: pred_u6})
+check_submission(submission)
+cand_path = S6_DIR / f&quot;candidate_{S6_WINNER}.csv&quot;
+submission.to_csv(cand_path, index=False, lineterminator=&quot;\n&quot;)
+final_path = Path(OUT_DIR) / f&quot;submission_14_scorecard2_{S6_WINNER.split(&#x27;_&#x27;)[0]}.csv&quot;
+if S6_PASS and not S6_QUICK:
+    shutil.copy(cand_path, final_path)
+card2_sub = pd.DataFrame({&quot;row ID&quot;: row_ids, &quot;Predicted-Loan-Default&quot;: final_card2.predict(s6_U)})
+check_submission(card2_sub)
+card2_sub.to_csv(S6_DIR / &quot;candidate_scorecard_v2_only.csv&quot;, index=False, lineterminator=&quot;\n&quot;)
+
+previous = {name: pd.read_csv(Path(&quot;submission&quot;) / f&quot;submission_{name}.csv&quot;)[&quot;Predicted-Loan-Default&quot;].to_numpy()
+            for name in [&quot;7_hgb&quot;, &quot;13_scorecard_rf&quot;]}
+s6_final = {&quot;winner&quot;: S6_WINNER, &quot;description&quot;: CANDIDATES[S6_WINNER], &quot;beats_flagship_13&quot;: S6_PASS,
+            &quot;written_to&quot;: str(final_path) if (S6_PASS and not S6_QUICK) else None,
+            &quot;final_params&quot;: final_params, &quot;final_selection_score&quot;: round(float(final_score), 5),
+            &quot;nested_cv_accuracy&quot;: round(float(s6_summary.loc[S6_WINNER, &quot;accuracy&quot;]), 5),
+            &quot;nested_cv_correct&quot;: int(s6_summary.loc[S6_WINNER, &quot;correct&quot;]),
+            &quot;unknown_default_rate&quot;: round(float(pred_u6.mean()), 4),
+            **{f&quot;rows_differing_from_submission_{name}&quot;: int((pred_u6 != pred).sum()) for name, pred in previous.items()},
+            &quot;scorecard_v2_variables&quot;: final_card2.selected_, &quot;scorecard_v2_dropped_for_negative_weight&quot;: final_card2.dropped_,
+            &quot;scorecard_v2_shapes&quot;: final_card2.binner_.shape_,
+            &quot;scorecard_v2_only_unknown_default_rate&quot;: round(float(card2_sub.iloc[:, 1].mean()), 4)}
+with open(S6_DIR / &quot;stage6_final.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as handle:
+    json.dump(s6_final, handle, indent=2, default=str)
+s6_log(f&quot;final {S6_WINNER}: {final_params} | unknown default rate {pred_u6.mean():.3f} | {time.time() - t0:.0f}s | &quot;
+       f&quot;{&#x27;written to &#x27; + str(final_path) if (S6_PASS and not S6_QUICK) else &#x27;NOT written to submission/ (rule not met or quick mode)&#x27;}&quot;)
+print(json.dumps(s6_final, indent=2, default=str))
+
+# ---- Explanation outputs for the report ----
+# (a) Scorecard v2 points table, and what changed from v1
+points2 = final_card2.points_table()
+points2.to_csv(S6_DIR / &quot;scorecard_v2_points_table.csv&quot;, index=False)
+print(f&quot;\nScorecard v2 points table (600 points at odds 50:1, PDO 20; higher = safer). Logistic weights (all positive): &quot;
+      f&quot;{dict(zip(final_card2.selected_, np.round(final_card2.lr_.coef_[0], 3)))}&quot;)
+display(points2.round(3))
+b2 = final_card2.binner_
+changes = pd.DataFrame({
+    &quot;stage5_cuts&quot;: {c: &quot;, &quot;.join(f&quot;{v:.4g}&quot; for v in b2.raw_cuts_[c]) for c in SC_NUMERIC},
+    &quot;stage6_cuts&quot;: {c: &quot;, &quot;.join(f&quot;{v:.4g}&quot; for v in b2.cuts_[c]) for c in SC_NUMERIC},
+    &quot;shape&quot;: b2.shape_,
+    &quot;iv_v2&quot;: b2.iv_.reindex(SC_NUMERIC).round(4),
+    &quot;in_scorecard_v2&quot;: {c: c in final_card2.selected_ for c in SC_NUMERIC},
+}).sort_values(&quot;iv_v2&quot;, ascending=False)
+changes.to_csv(S6_DIR / &quot;breakpoints_v1_vs_v2.csv&quot;)
+display(changes)
+
+# (b) Monotone risk bands of the six strongest variables
+top6 = [c for c in b2.iv_.index if c in SC_NUMERIC][:6]
+fig, axes = plt.subplots(2, 3, figsize=(15, 8))
+for ax, col in zip(axes.ravel(), top6):
+    t = b2.tables_[col][b2.tables_[col][&quot;rows&quot;] &gt; 0]
+    ax.bar(range(len(t)), t[&quot;default_rate&quot;], color=[&quot;tab:grey&quot; if lab == &quot;Missing&quot; else &quot;tab:blue&quot; for lab in t[&quot;bin&quot;]])
+    ax.set_xticks(range(len(t)), t[&quot;bin&quot;], rotation=30, ha=&quot;right&quot;, fontsize=8)
+    ax.axhline(s6_y.mean(), color=&quot;black&quot;, linestyle=&quot;:&quot;, linewidth=1)
+    ax.set_title(f&quot;{col} ({b2.shape_[col]}, IV {b2.iv_[col]:.2f})&quot;, fontsize=10)
+    ax.set_ylim(0, 0.85)
+axes[0, 0].set_ylabel(&quot;default rate&quot;); axes[1, 0].set_ylabel(&quot;default rate&quot;)
+fig.suptitle(&quot;Scorecard v2 risk bands: monotone, round breakpoints (dotted line = average default rate)&quot;)
+fig.tight_layout()
+s6_savefig(fig, &quot;07_v2_risk_bands&quot;)
+
+# (c) The credit x DTI cell variable: default rate and points in each cell
+cross_name = next(iter(b2.cross_parts_))
+ct = b2.tables_[cross_name].copy()
+ct = ct[ct[&quot;rows&quot;] &gt; 0]
+ct[&quot;credit&quot;] = ct[&quot;bin&quot;].str.extract(r&quot;credit_score: (.*) &amp; &quot;)[0]
+ct[&quot;dti&quot;] = ct[&quot;bin&quot;].str.extract(r&quot;&amp; debt_to_income_pct: (.*)$&quot;)[0]
+grid_rate = ct.pivot(index=&quot;credit&quot;, columns=&quot;dti&quot;, values=&quot;default_rate&quot;)
+grid_rows = ct.pivot(index=&quot;credit&quot;, columns=&quot;dti&quot;, values=&quot;rows&quot;)
+order_c = [l for l in b2._num_labels(b2.cuts_[&quot;credit_score&quot;]) if l in grid_rate.index]
+order_d = [l for l in b2._num_labels(b2.cuts_[&quot;debt_to_income_pct&quot;]) if l in grid_rate.columns]
+grid_rate, grid_rows = grid_rate.loc[order_c, order_d], grid_rows.loc[order_c, order_d].fillna(0)
+fig, ax = plt.subplots(figsize=(7, 4.5))
+im = ax.imshow(grid_rate.to_numpy(dtype=float), cmap=&quot;RdYlGn_r&quot;, vmin=0, vmax=1)
+for i in range(grid_rate.shape[0]):
+    for j in range(grid_rate.shape[1]):
+        ax.text(j, i, f&quot;{grid_rate.iat[i, j]:.0%}\n{int(grid_rows.iat[i, j]):,} rows&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, fontsize=9)
+ax.set_xticks(range(len(order_d)), [f&quot;DTI {l}&quot; for l in order_d]); ax.set_yticks(range(len(order_c)), [f&quot;credit {l}&quot; for l in order_c])
+fig.colorbar(im, label=&quot;default rate&quot;)
+ax.set_title(&quot;Credit score x DTI cells: each cell gets its own weight of evidence&quot;)
+s6_savefig(fig, &quot;08_credit_x_dti_cells&quot;)
+grid_rate.to_csv(S6_DIR / &quot;credit_x_dti_default_rate.csv&quot;)
+
+# (d) What the winning hybrid relies on (permutation importance on held-out outer folds)
+if s6_perm[S6_WINNER]:
+    imp = pd.concat(s6_perm[S6_WINNER], axis=1).mean(axis=1).sort_values(ascending=False)
+    imp.to_csv(S6_DIR / &quot;permutation_importance.csv&quot;, header=[&quot;accuracy_drop&quot;])
+    fig, ax = plt.subplots(figsize=(9, 6))
+    top = imp.head(15)[::-1]
+    ax.barh(top.index, top.values)
+    ax.set_xlabel(&quot;drop in held-out accuracy when the column is shuffled&quot;)
+    ax.set_title(f&quot;{CANDIDATES[S6_WINNER]}: top 15 inputs (mean over 5 outer folds)&quot;, fontsize=10)
+    s6_savefig(fig, &quot;09_permutation_importance&quot;)
+    display(imp.head(20).round(5).to_frame(&quot;accuracy_drop&quot;))
+
+# (e) Worked examples from the unknown set: safest, borderline and riskiest applicant
+examples = {&quot;low risk&quot;: int(np.argmin(p_u6)), &quot;borderline&quot;: int(np.argmin(np.abs(p_u6 - 0.5))), &quot;high risk&quot;: int(np.argmax(p_u6))}
+contrib = final_card2.explain(s6_U.iloc[list(examples.values())]).round(0)
+contrib.index = [f&quot;Row{i} ({name})&quot; for name, i in examples.items()]
+contrib[&quot;TOTAL points&quot;] = contrib.sum(axis=1)
+contrib[&quot;scorecard v2 P(default)&quot;] = final_card2.predict_proba(s6_U.iloc[list(examples.values())])[:, 1].round(3)
+contrib[&quot;hybrid P(default)&quot;] = p_u6[list(examples.values())].round(3)
+contrib[&quot;decision&quot;] = np.where(pred_u6[list(examples.values())] == 1, &quot;predict default&quot;, &quot;predict repay&quot;)
+contrib.T.to_csv(S6_DIR / &quot;worked_examples.csv&quot;)
+display(contrib.T)
+s6_log(f&quot;STAGE 6 FINISHED in {(time.time() - s6_start) / 60:.1f} min&quot;)</pre>
+<h3>Final. The best local and best Kaggle submission files</h3><pre># Copy the two submitted files unchanged and check the Kaggle format.
+import filecmp, shutil
+FINAL_DIR = &#x27;submission/final&#x27;
+os.makedirs(FINAL_DIR, exist_ok=True)
+FINAL = {&#x27;best Kaggle (7, HGB)&#x27;:               (&#x27;submission/submission_7_hgb.csv&#x27;,           &#x27;ida_a3_26226403.csv&#x27;),
+         &#x27;best local (14, scorecard v2 -&gt; RF)&#x27;: (&#x27;submission/submission_14_scorecard2_rf.csv&#x27;, &#x27;ida_a3_26226403_best_local.csv&#x27;)}
+preds = {}
+for label, (src, name) in FINAL.items():
+    dst = os.path.join(FINAL_DIR, name)
+    shutil.copyfile(src, dst)
+    sub = pd.read_csv(dst)
+    check_submission(sub)
+    assert filecmp.cmp(src, dst, shallow=False)
+    preds[label] = sub[&#x27;Predicted-Loan-Default&#x27;]
+    print(f&#x27;{label:36s} -&gt; {dst}  predicted default rate {sub[&quot;Predicted-Loan-Default&quot;].mean():.3f}&#x27;)
+a, b = preds.values()
+print(&#x27;rows where the two models disagree:&#x27;, int((a != b).sum()), &#x27;of&#x27;, len(a))</pre>
+</section>
+
+<!-- ============ APPENDIX B GENAI ============ -->
+<section class="pb">
+<h2 id="sb">Appendix B. GenAI Statement</h2>
+<h3>B1. Comparing This Report With My Assignment 2 Feedback</h3>
+<div class="tab nb"><table>
+<tbody>
+<tr><td style="width:22%"><b>Tool</b></td><td>Claude Code (Anthropic), working inside the Cursor editor with read access to the project folder, the stage logs and my Assignment 2 report</td></tr>
+<tr><td><b>Prompt</b></td><td>"Then compared to the marking criteria of assessment 3, section 1-&gt;3 which is like the assigment 2, what are the things that i have not met the marking criteria and why, what are space that assigment 2 leave out that repeat at assigment 3" (Figure B1, typed as shown)</td></tr>
+<tr><td><b>How it was used</b></td><td>The tool read the Assignment 3 marking criteria, my draft of Sections 1 to 4, my Assignment 2 report and its feedback, and the stage logs. It returned, for each section, what already meets the criteria and what does not and why (Figures B2 to B5), and a table of the Assignment 2 gaps that are repeating in Assignment 3 (Figure B6). It made no changes to the report.</td></tr>
+<tr><td><b>Justification</b></td><td>I wanted to compare this draft with my Assignment 2 report, which was graded by Tobias Cibis, to find the problems I keep repeating without noticing, the ways to solve them, and what the current report still overlooks or leaves out compared with the old one. An outside check against both the criteria and my own earlier feedback is hard to do on my own work, and the review gave me a checklist for revising Sections 1 to 4.</td></tr>
+</tbody></table></div>
+<div class="fig"><p class="tn">Figure B1</p><p class="tt">The prompt, and the agent checking the stage logs before answering</p><figure><img src="figures/genai/b1.png" alt="The prompt, and the agent checking the stage logs before answering"></figure></div>
+<div class="fig"><p class="tn">Figure B2</p><p class="tt">Review of Section 1: the data mining problem, inputs and outputs</p><figure><img src="figures/genai/b2.png" alt="Review of Section 1: the data mining problem, inputs and outputs"></figure></div>
+<div class="fig"><p class="tn">Figure B3</p><p class="tt">Review of Sections 2–3: what already meets the criteria and the first gaps</p><figure><img src="figures/genai/b3.png" alt="Review of Sections 2–3: what already meets the criteria and the first gaps"></figure></div>
+<div class="fig"><p class="tn">Figure B4</p><p class="tt">Review of Sections 2–3 (continued) and of Section 4</p><figure><img src="figures/genai/b4.png" alt="Review of Sections 2–3 (continued) and of Section 4"></figure></div>
+<div class="fig"><p class="tn">Figure B5</p><p class="tt">Review of Section 4 (continued): gaps in the reasoning between stages</p><figure><img src="figures/genai/b5.png" alt="Review of Section 4 (continued): gaps in the reasoning between stages"></figure></div>
+<div class="fig"><p class="tn">Figure B6</p><p class="tt">Assignment 2 gaps that are repeating in Assignment 3</p><figure><img src="figures/genai/b6.png" alt="Assignment 2 gaps that are repeating in Assignment 3"></figure></div>
+<h3>B2. Mapping the Whole Dataset Into an Interactive Explorer</h3>
+<div class="tab nb"><table>
+<tbody>
+<tr><td style="width:22%"><b>Tool</b></td><td>Claude Code (Anthropic), working inside the Cursor editor with read access to the project folder and the two datasets</td></tr>
+<tr><td><b>Prompt</b></td><td>"Can you mapped each user data in graph and chars into a html artifact so i can observe and concluded the insight from that ?" (Figure B7, typed as shown)</td></tr>
+<tr><td><b>How it was used</b></td><td>Before modelling, the tool built an offline HTML data explorer from all 20,000 training rows and the 15,000 unknown rows (Figure B7). It shows summary numbers; a ranking of all 26 attributes by information value; a table of missing values with the default rate when a value is blank or filled in; one panel per attribute with the default rate in each band, 95% confidence intervals, and the training and unknown distributions side by side; a heatmap of the default rate for any two attributes; a correlation matrix; and a notes box under every chart. I used it to observe the data myself and to write down the insights that later shaped the features and models.</td></tr>
+<tr><td><b>Justification</b></td><td>I wanted to map all of the data first, so that I could see everything I needed to work on, how each attribute behaves in a chart, and where the correlations and insights were, including the ones that could help the machine learning models. Seeing every attribute and pair of attributes in one place is faster and more complete than plotting them one by one, and the conclusions drawn from the charts were mine.</td></tr>
+</tbody></table></div>
+<div class="fig"><p class="tn">Figure B7</p><p class="tt">The prompt and the description of the data explorer that was built</p><figure><img src="figures/genai/b7.png" alt="Prompt and data explorer description"></figure></div>
+<h3>B3. Writing a General Prompt for Building a Data Explorer</h3>
+<div class="tab nb"><table>
+<tbody>
+<tr><td style="width:22%"><b>Tool</b></td><td>Claude Code (Anthropic), working inside the Cursor editor</td></tr>
+<tr><td><b>Prompt</b></td><td>"you give me the only prompt, like the prompt that tell you map those things in the chart in the HTML file. Give me only the prompt, and also make it like kind of general, and this and the insight I will get it will be from it, like from the general, and I notice it from the chart and the graph." (Figure B8, typed as shown)</td></tr>
+<tr><td><b>How it was used</b></td><td>The tool returned a reusable, dataset-independent prompt in five steps (Figures B8 and B9): understand the data first (attribute types, summary statistics and simple derived features); choose each chart by the question it answers (target rate per band, distributions, signal strength, informative missingness, interactions, redundancy, outliers and class balance); lay out the page with tooltips, neutral guiding questions and a notes box under every chart; follow a minimal style with charts titled by what they show; and check the rendered page before delivery. The prompt instructs the tool to describe each section without stating the insights, so that the interpretation remains mine.</td></tr>
+<tr><td><b>Justification</b></td><td>I asked for this prompt to learn how a professional data analyst would map a dataset and construct its graphs and charts, so that insights are easier to obtain. A general, structured prompt lets the same method be applied to any dataset, and it is designed to surface business rules and niche problems that exist in the data but are buried within clusters of records. Because the prompt explicitly withholds conclusions, the insights are drawn from my own observation of the charts rather than supplied by the tool.</td></tr>
+</tbody></table></div>
+<div class="fig"><p class="tn">Figure B8</p><p class="tt">The prompt and the first part of the general data-explorer prompt (Steps 1 and 2)</p><figure><img src="figures/genai/b8.png" alt="Prompt and general explorer prompt, steps 1 and 2"></figure></div>
+<div class="fig"><p class="tn">Figure B9</p><p class="tt">The second part of the general data-explorer prompt (Steps 2 to 5)</p><figure><img src="figures/genai/b9.png" alt="General explorer prompt, steps 2 to 5"></figure></div>
+<h3>B4. Checking That the Notebook Is Reproducible</h3>
+<div class="tab nb"><table>
+<tbody>
+<tr><td style="width:22%"><b>Tool</b></td><td>Claude Code (Anthropic), working inside the Cursor editor</td></tr>
+<tr><td><b>Prompt</b></td><td>"Make sure the note book reproducable and can be recreated with the same result and benchmark for me." (Figure B10, typed as shown)</td></tr>
+<tr><td><b>How it was used</b></td><td>The tool installed the missing libraries at the versions the original runs used and listed them in <i>requirements.txt</i>. It redirected every retrained file to a separate <i>reproduce/</i> folder so that the submitted files could not be overwritten, removed code that only worked on Colab, fixed a helper function that stopped Stage 6 from running, and retrained all six stages from scratch in one run. A final cell compares each reproduced prediction file with the file submitted to Kaggle (Figures B11 and B12). Stages 1, 4, 5 and 6 reproduced exactly, including submissions 13 and 14; the three Stage 2 files, first made on Colab with older library versions, differed on 6, 89 and 247 of 15,000 rows without changing any ranking or decision. I reviewed the comparison and kept the submitted files, not the refits, as the record.</td></tr>
+<tr><td><b>Justification</b></td><td>The early stages were trained on Google Colab and the later stages on a local machine, after switching part-way through the project. Because the two environments used different library versions, I could not be certain that the early stages would still run, or give the same results, in the environment of the final notebook. I used the tool to verify that every library is available, that the whole notebook runs from start to finish, and that it recreates the recorded results and benchmarks, so that the submitted notebook is a faithful and reproducible record of the work.</td></tr>
+</tbody></table></div>
+<div class="fig"><p class="tn">Figure B10</p><p class="tt">The prompt</p><figure><img src="figures/genai/b10.png" alt="Prompt and table of reproduced results"></figure></div>
+<div class="fig"><p class="tn">Figure B11</p><p class="tt">The reproduced results for each stage</p><figure><img src="figures/genai/b11.png" alt="Changes made for reproducibility"></figure></div>
+<div class="fig"><p class="tn">Figure B12</p><p class="tt">The changes made for reproducibility, how the notebook runs, and the files produced</p><figure><img src="figures/genai/b12.png" alt="How the notebook runs and the files produced"></figure></div>
+</section>
+
+
+
+</body>
+</html>

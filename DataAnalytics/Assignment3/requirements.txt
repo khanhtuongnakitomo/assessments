@@ -1,0 +1,14 @@
+# Environment used to reproduce ida_a3_26226403.ipynb (Python 3.11.9)
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.1
+threadpoolctl==3.7.0
+matplotlib==3.11.2
+xgboost==3.2.0
+catboost==1.2.10
+interpret-core==0.7.8
+ipykernel
+nbclient
+nbformat
+pypdf

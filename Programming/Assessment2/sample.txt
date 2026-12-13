@@ -1,0 +1,3 @@
+score1Tf.textProperty().addListener((obs, oldText, newText) -> updateAverage());
+score2Tf.textProperty().addListener((obs, oldText, newText) -> updateAverage());
+score3Tf.textProperty().addListener((obs, oldText, newText) -> updateAverage());

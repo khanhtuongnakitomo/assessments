@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="questionbank.controller.AddTfController" spacing="10" prefWidth="420">
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="answerGroup"/>
+    </fx:define>
+
+    <Label text="Add TF">
+        <font>
+            <Font name="System Bold" size="16"/>
+        </font>
+    </Label>
+
+    <GridPane hgap="10" vgap="6">
+        <Label text="qcode" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="qcodeField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="280"/>
+        <Label text="CLO" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="cloField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Topic" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="topicField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Difficulty" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="difficultyField" promptText="easy | medium | hard"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Marks" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="marksField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Stem" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="stemField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label text="Answer" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <HBox spacing="14" GridPane.rowIndex="6" GridPane.columnIndex="1">
+            <RadioButton fx:id="trueRadio" text="true" selected="true" toggleGroup="$answerGroup"/>
+            <RadioButton fx:id="falseRadio" text="false" toggleGroup="$answerGroup"/>
+        </HBox>
+    </GridPane>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button fx:id="addButton" text="Add" defaultButton="true" onAction="#handleAdd"/>
+        <Label fx:id="statusLabel"/>
+    </HBox>
+</VBox>

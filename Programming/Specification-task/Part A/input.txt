@@ -1,0 +1,33 @@
+add-topic lists |Too soon|
+course 48024 en
+course 48024 english |Programming 2|
+course 48024 en |Programming 2|
+course 48024 vi |Lap trinh 2|
+add-topic lists |Linked lists|
+add-topic lists |Duplicate topic|
+add-topic design |Object design|
+add-clo L.O.3 |Use a list to store many items.|
+add-clo L.O.3 |Duplicate CLO|
+add-clo L.O.2 |Explain has-a and is-a.|
+add-mcq Q1 missing L.O.3 easy 2 |Which structure is fastest for index k?| ArrayList|LinkedList |A
+add-mcq Q1 lists L.O.9 easy 2 |Which structure is fastest for index k?| ArrayList|LinkedList |A
+add-mcq Q1 lists L.O.3 easy 0 |Bad marks| A|B |A
+add-mcq Q1 lists L.O.3 tricky 2 |Bad level| A|B |A
+add-mcq Q1 lists L.O.3 easy 2 |Key past the last option| Yes|No |C
+add-mcq Q1 lists L.O.3 easy 2 |Which structure is fastest for index k?| ArrayList|LinkedList|HashMap |A
+add-mcq Q1 lists L.O.3 medium 1 |Duplicate id| A|B |A
+add-mcq Q2 design L.O.2 easy 1 |A QuestionBank should extend McqQuestion.| true|false |B
+list-topic
+list-clo
+list
+find Q1
+find Q9
+remove-topic lists
+remove-clo L.O.3
+remove Q1
+remove-topic lists
+remove-clo L.O.3
+find Q1
+remove Q9
+remove-clo L.O.9
+exit
