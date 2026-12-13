@@ -1,5 +1,7 @@
 # 31271 Database Fundamentals: SQL test practice guide
 
+[Weekly lecture PDFs, PowerPoints and class activities](README.md#weekly-lectures) · [SQL review by week](README.md#sql-test-practice)
+
 ## 1. What the test is
 
 - **Format:** 75 minutes in the lab, answered in **Ed**, on **PostgreSQL**.

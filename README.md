@@ -7,6 +7,7 @@ Private coursework, submissions and test preparation. Keep the assessment briefs
 | Data Analytics · Assignment 3 | [Notebook](DataAnalytics/Assignment3/ida_a3_26226403.ipynb) · [Report](DataAnalytics/Assignment3/report/ida_a3_26226403.pdf) | [Final predictions](DataAnalytics/Assignment3/submission/final/) · [Reproduction instructions](DataAnalytics/Assignment3/INSTRUCTIONS.md#3-running-the-final-notebook) |
 | Programming · In-class test | [Candidates project](Programming/Assessment2/scaffold/) · [Test paper](Programming/Assessment2/inclass-test.pdf) | [Submission](Programming/Assessment2/submission.zip) · [Interview questions](Programming/Practice/Assessment2-interview-questions.md) |
 | Programming · QuestionBank | [Part A](Programming/Specification-task/Part%20A/) · [Part B](Programming/Specification-task/Part%20B/) | [Interview guide](Programming/Practice/interview-study-guide.md) · [Java exercises](Programming/Practice/START-HERE.md) |
+| Database Fundamentals · Weeks 1–10 | [Weekly lectures and activities](DBFundamental/README.md) | [10 PDFs](DBFundamental/Lecture/) · [9 PowerPoints](DBFundamental/Lecture/PowerPoint%20originals/) · [7 class activities](DBFundamental/Lecture/Extra%20class%20activities/) |
 | Database Fundamentals · SQL test | [Practice guide](DBFundamental/SQL-Test-Practice-Guide.md) | [60 answer files](DBFundamental/practice/answers/) · [Practice databases](DBFundamental/practice/db/) |
 
 ## Running the exercises on Windows
