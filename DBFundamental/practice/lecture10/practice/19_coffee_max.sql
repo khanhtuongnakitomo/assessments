@@ -1,0 +1,14 @@
+-- LECTURE 10  /  19  /  Restrict the competing rows
+-- For every ingredient used by coffee, return ingredient, drink_name, amount of
+-- the largest coffee usage including ties. Ignore tea. Include single-coffee
+-- ingredients.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- Each (drink_name, ingredient) pair occurs at most once.
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 10 - Syntax hint  |  Lecture 10 - Show answer
+-- In lecture10: npm run grade -- 19   or   npm run hint -- 19
+--
+-- Write one SELECT or WITH query below.

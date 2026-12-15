@@ -1,0 +1,17 @@
+03.1   Read in both directions
+
+Customer ---- places ---- Order
+A customer may place any number of orders. Every order belongs to one customer.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Orders per customer? 0..1 / 1..1 / 0..* / 1..*
+orders_per_customer =1..*
+
+Customers per order? Use the same notation.
+customers_per_order = 
+
+Unary, binary or ternary?
+degree =

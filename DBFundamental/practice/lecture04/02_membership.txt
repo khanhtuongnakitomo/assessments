@@ -1,0 +1,19 @@
+04.2   Two independent decisions
+
+Every payment is cash or card, never both. A person may be a student, an employee, both or neither.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Payment completeness? total / partial
+payment_scope =
+
+Payment membership? disjoint / overlapping
+payment_overlap =
+
+Person completeness?
+person_scope =
+
+Person membership?
+person_overlap =

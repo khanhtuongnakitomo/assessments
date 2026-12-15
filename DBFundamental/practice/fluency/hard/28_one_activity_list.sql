@@ -1,0 +1,15 @@
+-- 28 / HARD / Cafe / One activity list
+--
+-- For every drink with an offer or rating return drink_name, discount, stars.
+-- Retain missing fields as NULL. Sort by name.
+--
+-- drinks(drink_name, price, country, category)  Categories are coffee and tea.
+-- formula(drink_name, ingredient, amount)  One row per drink and ingredient.
+-- ingredients(ingredient, type)
+-- offers(drink_name, discount)    ratings(drink_name, stars)
+--
+-- Use exact column headings in the given order. Text is case sensitive.
+-- Save, then Ctrl+Shift+B to run. Grade with npm run grade -- 28
+-- Help: npm run hint -- 28    Solution: npm run answer -- 28
+--
+-- One SQL query below.

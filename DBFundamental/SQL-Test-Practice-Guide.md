@@ -13,6 +13,43 @@
 - **Marking:** each question has two test cases (two green ticks). You need both ticks to get the marks. One tick scores zero, and there are no partial marks. So one wrong column name or a missing ORDER BY loses the whole question.
 - **Notes:** up to 20 A4 sheets, both sides. Your full name and student ID go on every page, and each item references its source (for example "Lecture 9, slide 14"). You hand them in at the end.
 
+## Exam practice questions
+
+For timed practice, try [three seven-question mock rounds](practice/fluency/README.md#two-schemas) or pick from [40 graded mixed exercises](practice/fluency/README.md#question-index).
+
+These seven prompts come from the supplied drinks screenshots. Treat them as possible exam practice. The labels in parentheses identify the screenshots. This is a paper exercise separate from the 60 exercises in `check.py`.
+
+| Table | Columns | What one row represents |
+| --- | --- | --- |
+| `drinks` | **drink_name**, price, country, category | One drink |
+| `ingredients` | **ingredient**, type | One ingredient |
+| `formula` | **drink_name**, **ingredient**, amount | How much of one ingredient goes into one drink |
+
+Bold columns form each table's primary key. In `formula`, the two columns together identify a row. Each also references the matching key in `drinks` or `ingredients`.
+
+1. **(L1-0)** List all drinks whose names contain the substring 'a' anywhere in the drink name.
+2. **(L2-3)** Give the average price of drinks from each country of origin.
+3. **(L3-6)** Give the average price of drinks from each country of origin. Do not list countries with only one drink.
+4. **(L4-9)** List all ingredients and their types for the 'mocha' drink. Do not use a subquery.
+5. **(L5-12)** List the names and prices of drinks that are more expensive than all drinks originating from Italy.
+6. **(L6-18)** List all drinks that originate from the same country as the 'flat white' drink.
+7. **(L7-21)** For each ingredient, list the ingredient name and the drink name that contains the largest amount of that ingredient. If multiple drinks contain the same largest amount, list all of them.
+
+<details>
+<summary>Revision key and lecture PDF pages</summary>
+
+| Question | Review | What to look for |
+| --- | --- | --- |
+| 1 | Week 7, p. 21 | Use `LIKE` with a wildcard on both sides of the letter. |
+| 2 | Week 7, pp. 33–41 | Group by country and calculate the average price within each group. |
+| 3 | Week 7, pp. 42–44 | Use `HAVING` to filter groups by their row count. |
+| 4 | Week 8, pp. 4–7 | Filter `formula` by drink name and join to `ingredients` for the type. |
+| 5 | Week 9, pp. 10–12 | Compare each price with every Italian price using `> ALL`. |
+| 6 | Week 9, pp. 5–9 | Look up one country in an independent subquery, then match drinks against it. |
+| 7 | Week 10, pp. 5–13 | Compare each amount with the maximum for that ingredient. Equality keeps every tie. |
+
+</details>
+
 ## 2. What is installed
 
 | Item | Where |

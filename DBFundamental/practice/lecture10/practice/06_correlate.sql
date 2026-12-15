@@ -1,0 +1,13 @@
+-- LECTURE 10  /  06  /  Beat the local average
+-- Return drink_name, country for drinks above the average price of their own
+-- country.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- Each (drink_name, ingredient) pair occurs at most once.
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 10 - Syntax hint  |  Lecture 10 - Show answer
+-- In lecture10: npm run grade -- 6   or   npm run hint -- 6
+--
+-- Write one SELECT or WITH query below.

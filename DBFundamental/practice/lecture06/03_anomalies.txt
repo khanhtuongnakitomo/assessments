@@ -1,0 +1,16 @@
+06.3   Explain a bad design
+
+Staff(id, dept, office) with only id -> dept and dept -> office. Atomic values.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Highest normal form? 1NF / 2NF / 3NF
+form =
+
+Removing the last staff member loses the office. Which anomaly? insertion / deletion / update
+lost =
+
+Changing the office in only some rows causes which anomaly?
+edit =

@@ -1,0 +1,16 @@
+-- 26 / HARD / Cafe / Paired names
+--
+-- Show every pair of drinks from different countries at exactly the same price.
+-- Return a_name, b_name with the alphabetically smaller name first. No duplicate
+-- pairs.
+--
+-- drinks(drink_name, price, country, category)  Categories are coffee and tea.
+-- formula(drink_name, ingredient, amount)  One row per drink and ingredient.
+-- ingredients(ingredient, type)
+-- offers(drink_name, discount)    ratings(drink_name, stars)
+--
+-- Use exact column headings in the given order. Text is case sensitive.
+-- Save, then Ctrl+Shift+B to run. Grade with npm run grade -- 26
+-- Help: npm run hint -- 26    Solution: npm run answer -- 26
+--
+-- One SQL query below.

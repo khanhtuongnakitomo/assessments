@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 246" width="800" height="246" role="img"><title>03   |   A recipe links one drink to one ingredient per row</title><rect width="800" height="246" fill="#f3f6fa" rx="15"/>
+<text x="25" y="33" font-family="Segoe UI, sans-serif" font-weight="600" font-size="19" fill="#142d47">03   |   A recipe links one drink to one ingredient per row</text>
+<rect x="25" y="53" width="165" height="36" rx="5" fill="#dce6f3"/>
+<text x="35" y="77" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">drinks</text>
+<rect x="25" y="94" width="165" height="36" rx="5" fill="white"/>
+<text x="35" y="118" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">Mocha</text>
+<rect x="25" y="134" width="165" height="36" rx="5" fill="white"/>
+<text x="35" y="158" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">Latte</text>
+<rect x="232" y="53" width="336" height="36" rx="5" fill="#dce6f3"/>
+<text x="242" y="77" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">formula</text>
+<rect x="232" y="94" width="336" height="36" rx="5" fill="#a9ebd6"/>
+<text x="242" y="118" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">Mocha     |     milk       |   80</text>
+<rect x="232" y="134" width="336" height="36" rx="5" fill="white"/>
+<text x="242" y="158" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">Mocha     |     coffee   |   30</text>
+<rect x="232" y="174" width="336" height="36" rx="5" fill="#a9ebd6"/>
+<text x="242" y="198" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">Latte        |     milk       |   150</text>
+<rect x="610" y="53" width="165" height="36" rx="5" fill="#dce6f3"/>
+<text x="620" y="77" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">ingredients</text>
+<rect x="610" y="94" width="165" height="36" rx="5" fill="#a9ebd6"/>
+<text x="620" y="118" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">milk</text>
+<rect x="610" y="134" width="165" height="36" rx="5" fill="white"/>
+<text x="620" y="158" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">coffee</text>
+<text x="195" y="78" font-family="Segoe UI, sans-serif" font-weight="600" font-size="22" fill="#142d47">→</text>
+<text x="577" y="78" font-family="Segoe UI, sans-serif" font-weight="600" font-size="22" fill="#142d47">←</text>
+<text x="25" y="232" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#006957">Milk occurs twice. Each drink and ingredient pair occurs only once.</text>
+</svg>

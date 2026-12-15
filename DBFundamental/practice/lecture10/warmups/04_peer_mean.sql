@@ -1,0 +1,13 @@
+-- LECTURE 10  /  04  /  Attach a group average
+-- Return drink_name, local_mean for every drink. Average all drinks in its own
+-- country, including itself. Do not round.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- Each (drink_name, ingredient) pair occurs at most once.
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 10 - Syntax hint  |  Lecture 10 - Show answer
+-- In lecture10: npm run grade -- 4   or   npm run hint -- 4
+--
+-- Write one SELECT or WITH query below.

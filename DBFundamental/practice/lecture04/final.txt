@@ -1,0 +1,30 @@
+04 FINAL   Campus identities
+
+Start with Member(member_id, email). Every member is a Tutor, a Learner or both.
+Only tutors have hourly_rate. Only learners have major. Only tutors teach sessions.
+Some tutors are Senior Tutors. Others have no further subtype.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Creating roles from Member is generalization or specialization?
+direction =
+
+Member completeness? total / partial
+scope =
+
+Member subtypes? disjoint / overlapping
+membership =
+
+single_code for one role / independent_flags for each role
+discriminator =
+
+Inherited primary key of Tutor?
+identity =
+
+Which type should own the teaches relationship? member / tutor / learner
+teaches =
+
+Tutor to Senior Tutor completeness? total / partial
+senior =

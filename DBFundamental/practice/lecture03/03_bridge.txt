@@ -1,0 +1,17 @@
+03.3   Attributes of relationships
+
+Student ---- takes ---- Course
+Students can take many courses. A course can have many students. One grade per pair.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+1:1 / 1:M / M:N
+shape =
+
+Where does grade belong? student / course / enrolment
+owner =
+
+Use student_id, course_id and grade to choose the minimal enrolment key.
+key =

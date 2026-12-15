@@ -4,6 +4,8 @@ Private coursework, submissions and test preparation. Keep the assessment briefs
 
 | Subject | Start here | Files |
 | --- | --- | --- |
+| Database Fundamentals · Mixed SQL | [40 questions across four levels](DBFundamental/practice/fluency/README.md) | [VS Code workspace](DBFundamental/practice/fluency/SQL-Fluency.code-workspace) · [Guided labs](DBFundamental/practice/MASTERY.md) |
+| Programming · Interview Coach | [Java practice app](Programming/InterviewCoach/) | [Windows launcher](Programming/InterviewCoach/Start%20Java%20Coach.cmd) |
 | Data Analytics · Assignment 3 | [Notebook](DataAnalytics/Assignment3/ida_a3_26226403.ipynb) · [Report](DataAnalytics/Assignment3/report/ida_a3_26226403.pdf) | [Final predictions](DataAnalytics/Assignment3/submission/final/) · [Reproduction instructions](DataAnalytics/Assignment3/INSTRUCTIONS.md#3-running-the-final-notebook) |
 | Programming · In-class test | [Candidates project](Programming/Assessment2/scaffold/) · [Test paper](Programming/Assessment2/inclass-test.pdf) | [Submission](Programming/Assessment2/submission.zip) · [Interview questions](Programming/Practice/Assessment2-interview-questions.md) |
 | Programming · QuestionBank | [Part A](Programming/Specification-task/Part%20A/) · [Part B](Programming/Specification-task/Part%20B/) | [Interview guide](Programming/Practice/interview-study-guide.md) · [Java exercises](Programming/Practice/START-HERE.md) |

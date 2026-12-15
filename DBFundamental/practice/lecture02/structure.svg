@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" role="img"><title>01   |   A column changes the structure. A price changes one value.</title><rect width="800" height="220" fill="#f3f6fa" rx="15"/>
+<text x="25" y="33" font-family="Segoe UI, sans-serif" font-weight="600" font-size="19" fill="#142d47">01   |   A column changes the structure. A price changes one value.</text>
+<text x="25" y="69" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#006957">DDL   /   Add a column</text>
+<rect x="25" y="82" width="115" height="36" rx="5" fill="#dce6f3"/>
+<text x="35" y="106" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">drink</text>
+<rect x="144" y="82" width="115" height="36" rx="5" fill="#dce6f3"/>
+<text x="154" y="106" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">price</text>
+<rect x="263" y="82" width="115" height="36" rx="5" fill="#a9ebd6"/>
+<text x="273" y="106" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">available</text>
+<rect x="25" y="122" width="115" height="36" rx="5" fill="white"/>
+<text x="35" y="146" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">Mocha</text>
+<rect x="144" y="122" width="115" height="36" rx="5" fill="white"/>
+<text x="154" y="146" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">5.00</text>
+<rect x="263" y="122" width="115" height="36" rx="5" fill="#a9ebd6"/>
+<text x="273" y="146" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">true</text>
+<rect x="25" y="162" width="115" height="36" rx="5" fill="white"/>
+<text x="35" y="186" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">Latte</text>
+<rect x="144" y="162" width="115" height="36" rx="5" fill="white"/>
+<text x="154" y="186" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">6.00</text>
+<rect x="263" y="162" width="115" height="36" rx="5" fill="#a9ebd6"/>
+<text x="273" y="186" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">true</text>
+<text x="416" y="69" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#006957">DML   /   Update Mocha</text>
+<rect x="416" y="82" width="115" height="36" rx="5" fill="#dce6f3"/>
+<text x="426" y="106" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">drink</text>
+<rect x="535" y="82" width="115" height="36" rx="5" fill="#dce6f3"/>
+<text x="545" y="106" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">price</text>
+<rect x="654" y="82" width="115" height="36" rx="5" fill="#dce6f3"/>
+<text x="664" y="106" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">available</text>
+<rect x="416" y="122" width="115" height="36" rx="5" fill="white"/>
+<text x="426" y="146" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">Mocha</text>
+<rect x="535" y="122" width="115" height="36" rx="5" fill="#ffe0a2"/>
+<text x="545" y="146" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">7.00</text>
+<rect x="654" y="122" width="115" height="36" rx="5" fill="white"/>
+<text x="664" y="146" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">true</text>
+<rect x="416" y="162" width="115" height="36" rx="5" fill="white"/>
+<text x="426" y="186" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">Latte</text>
+<rect x="535" y="162" width="115" height="36" rx="5" fill="white"/>
+<text x="545" y="186" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">6.00</text>
+<rect x="654" y="162" width="115" height="36" rx="5" fill="white"/>
+<text x="664" y="186" font-family="Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#142d47">true</text>
+</svg>

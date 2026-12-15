@@ -1,0 +1,17 @@
+{
+  "name": "sql-fluency",
+  "private": true,
+  "scripts": {
+    "run": "node lab.mjs run",
+    "grade": "node lab.mjs grade",
+    "hint": "node lab.mjs hint",
+    "answer": "node lab.mjs answer",
+    "list": "node lab.mjs list",
+    "test": "node lab.mjs test",
+    "pick": "node lab.mjs pick",
+    "round": "node lab.mjs round"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  }
+}

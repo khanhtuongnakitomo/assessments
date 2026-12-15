@@ -1,0 +1,298 @@
+{
+  "lecture03/01_cardinality.txt": {
+    "orders_per_customer": [
+      "0..*",
+      "May includes zero. There is no upper limit."
+    ],
+    "customers_per_order": [
+      "1..1",
+      "Every order requires exactly one customer."
+    ],
+    "degree": [
+      "binary",
+      "Count distinct participating entity types."
+    ]
+  },
+  "lecture03/02_roles.txt": {
+    "degree": [
+      "unary",
+      "The two roles belong to one entity type."
+    ],
+    "supervisors": [
+      "0..1",
+      "At most one still allows none."
+    ],
+    "dependent": [
+      "weak",
+      "A dependent needs its owner for identification."
+    ],
+    "key": [
+      "employee_id,dependent_name",
+      "Two employees can have dependents with the same name."
+    ]
+  },
+  "lecture03/03_bridge.txt": {
+    "shape": [
+      "M:N",
+      "Read both directions."
+    ],
+    "owner": [
+      "enrolment",
+      "A grade describes one student taking one course."
+    ],
+    "key": [
+      "student_id,course_id",
+      "Changing the grade must not create a new enrolment."
+    ]
+  },
+  "lecture03/final.txt": {
+    "shape": [
+      "M:N",
+      "Repeated meetings are possible on both sides."
+    ],
+    "visits": [
+      "0..*",
+      "A new doctor can have no visits yet."
+    ],
+    "patients": [
+      "1..1",
+      "Read the rule for one visit."
+    ],
+    "fee": [
+      "visit",
+      "The fee may vary each time."
+    ],
+    "visit_key": [
+      "doctor_id,patient_id,starts_at",
+      "A pair alone can meet twice."
+    ],
+    "note": [
+      "weak",
+      "Note numbers repeat across visits."
+    ],
+    "note_key": [
+      "doctor_id,patient_id,starts_at,note_no",
+      "Include the owner identifier plus the local number."
+    ]
+  },
+  "lecture04/01_inherit.txt": {
+    "parent": [
+      "person",
+      "The parent stores shared facts."
+    ],
+    "inherited": [
+      "person_id,name",
+      "The subtype inherits the parent identity and common properties."
+    ],
+    "local": [
+      "salary",
+      "Staff-specific data lives on Staff."
+    ]
+  },
+  "lecture04/02_membership.txt": {
+    "payment_scope": [
+      "total",
+      "Every payment must have a subtype."
+    ],
+    "payment_overlap": [
+      "disjoint",
+      "Never both excludes overlap."
+    ],
+    "person_scope": [
+      "partial",
+      "Neither is permitted."
+    ],
+    "person_overlap": [
+      "overlapping",
+      "One person can play both roles."
+    ]
+  },
+  "lecture04/03_design.txt": {
+    "vehicle": [
+      "generalization",
+      "Combining specific types creates a general type."
+    ],
+    "account": [
+      "specialization",
+      "Splitting one parent into subtypes is top-down."
+    ],
+    "discriminator": [
+      "single_code",
+      "Each account has exactly one type."
+    ]
+  },
+  "lecture04/final.txt": {
+    "direction": [
+      "specialization",
+      "The design starts at the common type."
+    ],
+    "scope": [
+      "total",
+      "Nobody may lack both roles."
+    ],
+    "membership": [
+      "overlapping",
+      "One member may hold both roles."
+    ],
+    "discriminator": [
+      "independent_flags",
+      "Represent simultaneous membership."
+    ],
+    "identity": [
+      "member_id",
+      "A subtype keeps the parent identity."
+    ],
+    "teaches": [
+      "tutor",
+      "Only one role can teach."
+    ],
+    "senior": [
+      "partial",
+      "Some tutors have no subtype."
+    ]
+  },
+  "lecture05/01_foreign_key.txt": {
+    "table": [
+      "employee",
+      "Store the reference on the many side."
+    ],
+    "column": [
+      "dept_id",
+      "Reference the parent key."
+    ],
+    "nullable": [
+      "no",
+      "Membership is mandatory."
+    ]
+  },
+  "lecture05/02_multivalue.txt": {
+    "key": [
+      "user_id,phone",
+      "Neither part alone is unique."
+    ],
+    "fk": [
+      "user_id",
+      "Each row belongs to an existing user."
+    ],
+    "unique": [
+      "no",
+      "The same number can be shared."
+    ]
+  },
+  "lecture05/03_subtype.txt": {
+    "fields": [
+      "product_id,isbn",
+      "Shared title stays on Product."
+    ],
+    "pk": [
+      "product_id",
+      "Identity comes from the parent."
+    ],
+    "fk": [
+      "product_id",
+      "The same column links to Product."
+    ]
+  },
+  "lecture05/final.txt": {
+    "orders": [
+      "order_id,placed_on,buyer_id",
+      "Map the buyer link onto Orders."
+    ],
+    "line": [
+      "order_id,sku,qty,sold_price",
+      "Include both references and the facts about their pairing."
+    ],
+    "pk": [
+      "order_id,sku",
+      "One line per pair."
+    ],
+    "fk": [
+      "order_id,sku",
+      "Each parent supplies one reference."
+    ],
+    "shipment": [
+      "order_id,tracking",
+      "An optional shipment is a separate row."
+    ],
+    "shared": [
+      "order_id",
+      "A shared key prevents a second shipment."
+    ],
+    "integrity": [
+      "referential",
+      "The referenced parent must exist."
+    ]
+  },
+  "lecture06/01_keys.txt": {
+    "closure": [
+      "a,b,c",
+      "Follow both arrows."
+    ],
+    "key": [
+      "a,d",
+      "Neither a nor d can be derived from other columns."
+    ],
+    "minimal": [
+      "no",
+      "Remove b and compute the closure again."
+    ]
+  },
+  "lecture06/02_dependencies.txt": {
+    "name": [
+      "partial",
+      "Only student determines the name."
+    ],
+    "grade": [
+      "full",
+      "A grade requires both attributes."
+    ],
+    "form": [
+      "1NF",
+      "A partial dependency prevents 2NF."
+    ]
+  },
+  "lecture06/03_anomalies.txt": {
+    "form": [
+      "2NF",
+      "The single-column key has no partial dependency, but office depends transitively on it."
+    ],
+    "lost": [
+      "deletion",
+      "Removing one fact also destroys another."
+    ],
+    "edit": [
+      "update",
+      "Repeated facts can disagree."
+    ]
+  },
+  "lecture06/final.txt": {
+    "key": [
+      "rental_id,item_id",
+      "Both identifiers are needed to determine days."
+    ],
+    "form": [
+      "1NF",
+      "Some non-key attributes depend on just part of the key."
+    ],
+    "transitive": [
+      "customer_name",
+      "Follow the two-step dependency."
+    ],
+    "customer": [
+      "customer_id,customer_name",
+      "Keep each name with its determinant."
+    ],
+    "item": [
+      "item_id,item_name",
+      "Store an item name once."
+    ],
+    "rental": [
+      "rental_id,customer_id",
+      "Keep the customer reference."
+    ],
+    "line": [
+      "rental_id,item_id,days",
+      "Keep the fact requiring both keys with that pair."
+    ]
+  }
+}

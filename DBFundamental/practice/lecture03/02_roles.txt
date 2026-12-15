@@ -1,0 +1,21 @@
+03.2   Roles and identity
+
+Employee ---- supervises ---- Employee
+A worker has at most one supervisor and may have none. A supervisor can manage many workers.
+A dependent is identified only by employee_id plus dependent_name.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Degree of supervises? unary / binary / ternary
+degree =
+
+Supervisors per worker? Use min..max.
+supervisors =
+
+Is Dependent strong or weak?
+dependent =
+
+List the identifying columns of Dependent.
+key =

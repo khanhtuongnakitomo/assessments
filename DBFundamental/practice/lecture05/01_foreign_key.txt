@@ -1,0 +1,17 @@
+05.1   Map a one-to-many relationship
+
+Department(dept_id)  1 ----< Employee(emp_id)
+Each employee must belong to one department.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Which table receives the foreign key? department / employee
+table =
+
+Which column is copied?
+column =
+
+Can this foreign key be NULL? yes / no
+nullable =

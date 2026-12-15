@@ -1,5 +1,20 @@
 # 31271 Database Fundamentals
 
+After Lectures 7–10, try the [40 mixed SQL questions](practice/fluency/README.md). Open the [fluency workspace](practice/fluency/SQL-Fluency.code-workspace) and run `npm run round` for one question per level.
+
+Each SQL lab includes five warm-ups, fourteen drills, one final and an ungraded playground.
+
+| Guided lesson | Quick reference | First graded exercise |
+| --- | --- | --- |
+| [7 · Simple queries](practice/lecture07/README.md) | [Syntax](practice/lecture07/SYNTAX.md) | [See the menu](practice/lecture07/warmups/01_all.sql) |
+| [8 · Joins and unions](practice/lecture08/README.md) | [Syntax](practice/lecture08/SYNTAX.md) | [Read a recipe](practice/lecture08/warmups/01_recipe.sql) |
+| [9 · Independent subqueries](practice/lecture09/README.md) | [Syntax](practice/lecture09/SYNTAX.md) | [Look up a country](practice/lecture09/warmups/01_lookup.sql) |
+| [10 · Correlated subqueries](practice/lecture10/README.md) | [Syntax](practice/lecture10/SYNTAX.md) | [Find a local average](practice/lecture10/warmups/01_fixed.sql) |
+
+For Lectures 2–10, open the [practice and finals guide](practice/MASTERY.md) and [VS Code workspace](practice/Database.code-workspace).
+
+For Lecture 2, open the [VS Code PostgreSQL lab](practice/lecture02/README.md) for a playground, ten graded SQL exercises and three diagrams.
+
 For the SQL test, start with [Weeks 7–10](#sql-test-practice) and the [practice guide](SQL-Test-Practice-Guide.md). For database design, start with Weeks 1–6.
 
 ## Weekly lectures
@@ -22,6 +37,8 @@ Open a topic to read its PDF. The 10 lectures cover 418 pages. The 7 additional 
 Week 5 has no separate PowerPoint in the course archive. Week 7 uses the 56-page Simple Queries deck.
 
 ## SQL test practice
+
+Try the [seven drinks exam practice questions](SQL-Test-Practice-Guide.md#exam-practice-questions) for Weeks 7–10. The questions include the table structure and a separate revision key.
 
 Read the question at the top of each linked SQL file. Write the query below the comments and use the checker in [practice](practice/). The [setup guide](SQL-Test-Practice-Guide.md) explains the two practice schemas and local login.
 

@@ -1,0 +1,16 @@
+06.1   Find a minimal key
+
+R(a,b,c,d) with only a -> b and b -> c. A closure includes the starting attributes.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Closure of a?
+closure =
+
+Candidate key?
+key =
+
+Is a,b,d minimal? yes / no
+minimal =

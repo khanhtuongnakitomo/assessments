@@ -1,0 +1,16 @@
+-- 38 / CHALLENGE / Cafe / Coffee podium
+--
+-- For each ingredient used by two or more coffees, return ingredient, drink_name,
+-- amount for every coffee at its second highest distinct coffee amount. Skip
+-- groups without a second level. Sort by ingredient then drink_name.
+--
+-- drinks(drink_name, price, country, category)  Categories are coffee and tea.
+-- formula(drink_name, ingredient, amount)  One row per drink and ingredient.
+-- ingredients(ingredient, type)
+-- offers(drink_name, discount)    ratings(drink_name, stars)
+--
+-- Use exact column headings in the given order. Text is case sensitive.
+-- Save, then Ctrl+Shift+B to run. Grade with npm run grade -- 38
+-- Help: npm run hint -- 38    Solution: npm run answer -- 38
+--
+-- One SQL query below.

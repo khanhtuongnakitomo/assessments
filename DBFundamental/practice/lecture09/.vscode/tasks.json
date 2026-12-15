@@ -1,0 +1,107 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run current file",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "run",
+        "${file}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Grade current file",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "grade",
+        "${file}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Lecture 9 - Syntax hint",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "hint",
+        "${file}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Lecture 9 - Show answer",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "answer",
+        "${file}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Lecture 9 - Grade all",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "grade"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Lecture 9 - List exercises",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "list"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    }
+  ]
+}

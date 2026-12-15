@@ -1,0 +1,16 @@
+04.3   Which direction?
+
+An analyst combines Car and Bike into Vehicle. A second analyst starts with Account and defines Savings and Current accounts. Each account is exactly one type.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+generalization / specialization
+vehicle =
+
+generalization / specialization
+account =
+
+Simplest discriminator for Account? single_code / independent_flags
+discriminator =

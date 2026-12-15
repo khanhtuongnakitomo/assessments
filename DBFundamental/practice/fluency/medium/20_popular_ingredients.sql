@@ -1,0 +1,15 @@
+-- 20 / MEDIUM / Cafe / Popular ingredients
+--
+-- For each ingredient used in at least two drinks, return ingredient, uses,
+-- total_amount. Sort uses descending then ingredient ascending.
+--
+-- drinks(drink_name, price, country, category)  Categories are coffee and tea.
+-- formula(drink_name, ingredient, amount)  One row per drink and ingredient.
+-- ingredients(ingredient, type)
+-- offers(drink_name, discount)    ratings(drink_name, stars)
+--
+-- Use exact column headings in the given order. Text is case sensitive.
+-- Save, then Ctrl+Shift+B to run. Grade with npm run grade -- 20
+-- Help: npm run hint -- 20    Solution: npm run answer -- 20
+--
+-- One SQL query below.

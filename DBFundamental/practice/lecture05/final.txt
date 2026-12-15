@@ -1,0 +1,32 @@
+05 FINAL   Store fulfilment
+
+Buyer(buyer_id, email) places many Orders(order_id, placed_on). Each order has one buyer.
+Each order includes many Products(sku, label). A product can appear in many orders.
+Store qty and sold_price for each order/product pair, with one line per pair.
+Each order may have at most one Shipment(tracking). Identify a shipment by its order.
+Use the given names. Avoid redundant columns.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+All columns in Orders?
+orders =
+
+All columns in OrderLine?
+line =
+
+OrderLine primary key?
+pk =
+
+All foreign key columns of OrderLine?
+fk =
+
+All Shipment columns?
+shipment =
+
+Which Shipment column is both PK and FK?
+shared =
+
+An order references a missing buyer. Which integrity rule fails? domain / entity / referential
+integrity =

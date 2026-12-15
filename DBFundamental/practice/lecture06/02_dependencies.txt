@@ -1,0 +1,17 @@
+06.2   Find the dependency
+
+Enrolment(student, course, name, grade). Key (student,course).
+student -> name. (student,course) -> grade. All values are atomic.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Dependency of name on the key? partial / full
+name =
+
+Dependency of grade on the key? partial / full
+grade =
+
+Highest normal form? 1NF / 2NF / 3NF
+form =

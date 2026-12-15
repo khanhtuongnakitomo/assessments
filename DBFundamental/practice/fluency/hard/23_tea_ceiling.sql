@@ -1,0 +1,15 @@
+-- 23 / HARD / Cafe / Tea ceiling
+--
+-- Show drink_name, price for coffees strictly more expensive than every tea and
+-- containing no milk.
+--
+-- drinks(drink_name, price, country, category)  Categories are coffee and tea.
+-- formula(drink_name, ingredient, amount)  One row per drink and ingredient.
+-- ingredients(ingredient, type)
+-- offers(drink_name, discount)    ratings(drink_name, stars)
+--
+-- Use exact column headings in the given order. Text is case sensitive.
+-- Save, then Ctrl+Shift+B to run. Grade with npm run grade -- 23
+-- Help: npm run hint -- 23    Solution: npm run answer -- 23
+--
+-- One SQL query below.

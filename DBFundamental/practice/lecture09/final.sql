@@ -1,0 +1,14 @@
+-- LECTURE 9  /  20  /  Final · premium dairy drinks
+-- Find drinks containing dairy that cost more than every tea. Exclude the country
+-- of flat white. Return drink_name, price once per drink. Sort by price
+-- descending then drink_name ascending. Use independent subqueries.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- blocklist(drink_name) can include NULL.
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 9 - Syntax hint  |  Lecture 9 - Show answer
+-- In lecture09: npm run grade -- 20   or   npm run hint -- 20
+--
+-- Write one SELECT or WITH query below.

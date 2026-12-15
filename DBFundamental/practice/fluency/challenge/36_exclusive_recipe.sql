@@ -1,0 +1,15 @@
+-- 36 / CHALLENGE / Cafe / Exclusive recipe
+--
+-- Return ingredient, drink_count for ingredients used by at least two coffees and
+-- no tea. Count only coffee drinks.
+--
+-- drinks(drink_name, price, country, category)  Categories are coffee and tea.
+-- formula(drink_name, ingredient, amount)  One row per drink and ingredient.
+-- ingredients(ingredient, type)
+-- offers(drink_name, discount)    ratings(drink_name, stars)
+--
+-- Use exact column headings in the given order. Text is case sensitive.
+-- Save, then Ctrl+Shift+B to run. Grade with npm run grade -- 36
+-- Help: npm run hint -- 36    Solution: npm run answer -- 36
+--
+-- One SQL query below.

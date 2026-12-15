@@ -1,0 +1,17 @@
+-- 31 / CHALLENGE / Shop / Shared winners
+--
+-- Return department, product_id, list_price for the top two distinct price levels
+-- of each department. Include all ties and singleton departments. Sort by
+-- department, price descending, product_id ascending.
+--
+-- customers(customer_id, customer_name, city)  City can be NULL.
+-- orders(order_id, customer_id, ordered_on DATE, status)  paid / pending / cancelled
+-- lines(order_id, product_id, qty, unit_price)  One row per product per order.
+-- products(product_id, product_name, department, list_price)
+-- Actual sales use qty * unit_price. Names can repeat.
+--
+-- Use exact column headings in the given order. Text is case sensitive.
+-- Save, then Ctrl+Shift+B to run. Grade with npm run grade -- 31
+-- Help: npm run hint -- 31    Solution: npm run answer -- 31
+--
+-- One SQL query below.

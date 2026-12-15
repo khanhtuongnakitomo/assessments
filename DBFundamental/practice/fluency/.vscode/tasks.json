@@ -1,0 +1,137 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run current file",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "run",
+        "${file}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Grade current file",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "grade",
+        "${file}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Fluency - Syntax hint",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "hint",
+        "${file}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Fluency - Show answer",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "answer",
+        "${file}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Fluency - Grade all",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "grade"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Fluency - List exercises",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "list"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Fluency - Pick a question",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "pick"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Fluency - Mixed round",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/lab.mjs",
+        "round"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    }
+  ]
+}

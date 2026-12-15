@@ -1,0 +1,13 @@
+-- LECTURE 10  /  12  /  Exam practice · tied amounts
+-- For each used ingredient return ingredient, drink_name for every drink using
+-- the largest amount of it. Include ties.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- Each (drink_name, ingredient) pair occurs at most once.
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 10 - Syntax hint  |  Lecture 10 - Show answer
+-- In lecture10: npm run grade -- 12   or   npm run hint -- 12
+--
+-- Write one SELECT or WITH query below.

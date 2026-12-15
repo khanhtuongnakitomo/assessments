@@ -1,0 +1,22 @@
+{
+  "lecture07/practice/08_like.sql": "select drink_name from drinks where drink_name like '%a%'",
+  "lecture07/practice/12_range.sql": "select drink_name,price from drinks where price between 4 and 6 order by price desc,drink_name",
+  "lecture07/practice/16_groups.sql": "select country,avg(price) avg_price from drinks group by country",
+  "lecture07/practice/17_having.sql": "select country,avg(price) avg_price from drinks group by country having count(*)>=2",
+  "lecture07/final.sql": "select country,count(*) drink_count,round(avg(price),2) avg_price from drinks where category='coffee' and price>=4 group by country having count(*)>=2 order by avg_price desc,country",
+  "lecture08/warmups/05_join.sql": "select ingredient,type from formula join ingredients using(ingredient) where drink_name='mocha'",
+  "lecture08/practice/10_outer.sql": "select drink_name,count(ingredient) ingredient_count from drinks left join formula using(drink_name) group by drink_name",
+  "lecture08/practice/14_self.sql": "select a.drink_name first_drink,b.drink_name second_drink from drinks a join drinks b on a.country=b.country and a.drink_name<b.drink_name",
+  "lecture08/practice/17_union.sql": "select ingredient as name from ingredients union select drink_name from drinks",
+  "lecture08/final.sql": "select i.ingredient,i.type,count(d.drink_name) coffee_count from ingredients i left join formula f using(ingredient) left join drinks d on d.drink_name=f.drink_name and d.category='coffee' group by i.ingredient,i.type order by coffee_count desc,i.ingredient",
+  "lecture09/warmups/04_scalar.sql": "select drink_name from drinks where country=(select country from drinks where drink_name='flat white')",
+  "lecture09/practice/10_all.sql": "select drink_name,price from drinks where price>all(select price from drinks where country='Italy')",
+  "lecture09/practice/07_in.sql": "select drink_name from drinks where drink_name in (select drink_name from formula join ingredients using(ingredient) where type='dairy')",
+  "lecture09/practice/11_any.sql": "select drink_name from drinks where price<any(select price from drinks where category='tea')",
+  "lecture09/final.sql": "select drink_name,price from drinks where drink_name in (select drink_name from formula join ingredients using(ingredient) where type='dairy') and price>all(select price from drinks where category='tea') and country<>(select country from drinks where drink_name='flat white') order by price desc,drink_name",
+  "lecture10/practice/06_correlate.sql": "select drink_name,country from drinks d where price>(select avg(price) from drinks x where x.country=d.country)",
+  "lecture10/practice/07_exists.sql": "select ingredient from ingredients i where not exists(select 1 from formula f where f.ingredient=i.ingredient)",
+  "lecture10/practice/12_max.sql": "select ingredient,drink_name from formula f where amount=(select max(amount) from formula x where x.ingredient=f.ingredient)",
+  "lecture10/practice/15_case.sql": "select drink_name,case when exists(select 1 from formula f where f.drink_name=d.drink_name) then 'listed' else 'missing' end status from drinks d",
+  "lecture10/final.sql": "with c as (select * from formula join drinks using(drink_name) where category='coffee') select ingredient,drink_name,amount from c where (select count(*) from c x where x.ingredient=c.ingredient)>=2 and amount=(select max(amount) from c x where x.ingredient=c.ingredient) order by ingredient,drink_name"
+}

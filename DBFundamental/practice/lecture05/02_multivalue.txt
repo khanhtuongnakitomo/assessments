@@ -1,0 +1,17 @@
+05.2   Map repeating values
+
+A user has zero or many phone numbers. A phone may be shared by users.
+User(user_id, name) ---- UserPhone(user_id, phone)
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Minimal UserPhone primary key?
+key =
+
+Foreign key in UserPhone referencing User?
+fk =
+
+Must phone alone be unique? yes / no
+unique =

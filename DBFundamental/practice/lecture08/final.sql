@@ -1,0 +1,15 @@
+-- LECTURE 8  /  20  /  Final · ingredient coverage
+-- Return ingredient, type, coffee_count for every ingredient. Count only coffee
+-- drinks using it, including zero for unused or tea-only ingredients. Sort by
+-- coffee_count descending then ingredient ascending.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- offers(drink_name, discount)    ratings(drink_name, stars)
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 8 - Syntax hint  |  Lecture 8 - Show answer
+-- In lecture08: npm run grade -- 20   or   npm run hint -- 20
+--
+-- Write one SELECT or WITH query below.
+

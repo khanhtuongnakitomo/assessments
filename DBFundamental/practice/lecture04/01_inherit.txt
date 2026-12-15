@@ -1,0 +1,18 @@
+04.1   Shared facts
+
+Person(person_id, name)
+  +-- Student(major)
+  +-- Staff(salary)
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Name the supertype.
+parent =
+
+Which columns does Student inherit?
+inherited =
+
+Which attribute belongs only to Staff?
+local =

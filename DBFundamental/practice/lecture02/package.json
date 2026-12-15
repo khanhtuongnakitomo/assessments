@@ -1,0 +1,12 @@
+{
+  "name": "lecture02",
+  "private": true,
+  "scripts": {
+    "run": "node lab.mjs run",
+    "grade": "node lab.mjs grade",
+    "test": "node lab.mjs test"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  }
+}

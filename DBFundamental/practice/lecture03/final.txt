@@ -1,0 +1,31 @@
+03 FINAL   Clinic bookings
+
+Each doctor can see zero or many patients. A patient can see zero or many doctors.
+A visit has exactly one doctor and patient. A pair may meet again at a different time.
+Only the full triple (doctor_id, patient_id, starts_at) must be unique. Record fee per visit.
+Each visit can have zero or more notes numbered locally from 1.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Doctor to Patient over time? 1:1 / 1:M / M:N
+shape =
+
+Visits per doctor? Use min..max.
+visits =
+
+Patients per visit? Use min..max.
+patients =
+
+Where does fee belong? doctor / patient / visit
+fee =
+
+Minimal columns identifying a visit?
+visit_key =
+
+Note entity type? strong / weak
+note =
+
+Full note key using note_no and any owner columns?
+note_key =

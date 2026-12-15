@@ -1,0 +1,16 @@
+-- LECTURE 9  /  03  /  Embed the benchmark
+-- Return drink_name, price for drinks above the menu average.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- blocklist(drink_name) can include NULL.
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 9 - Syntax hint  |  Lecture 9 - Show answer
+-- In lecture09: npm run grade -- 3   or   npm run hint -- 3
+--
+-- Write one SELECT or WITH query below.
+
+SELECT drink_name,price
+FROM drinks
+WHERE price > ( SELECT AVG(price) FROM drinks );

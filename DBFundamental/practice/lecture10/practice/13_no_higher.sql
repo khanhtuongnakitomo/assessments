@@ -1,0 +1,13 @@
+-- LECTURE 10  /  13  /  Argue by absence
+-- Return category, drink_name for all drinks with no strictly more expensive
+-- drink in their category. Use NOT EXISTS.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- Each (drink_name, ingredient) pair occurs at most once.
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 10 - Syntax hint  |  Lecture 10 - Show answer
+-- In lecture10: npm run grade -- 13   or   npm run hint -- 13
+--
+-- Write one SELECT or WITH query below.

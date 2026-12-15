@@ -1,0 +1,17 @@
+05.3   Map inheritance
+
+Use one relation per type. Product(product_id, title) has a subtype Book(isbn).
+Use the inherited identifier. A book cannot exist without a product.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+All columns of Book?
+fields =
+
+Primary key of Book?
+pk =
+
+Foreign key on Book?
+fk =

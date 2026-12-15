@@ -1,0 +1,13 @@
+-- LECTURE 10  /  09  /  Two existence checks
+-- Return drink_name for drinks with a recipe but no milk. Do not include drinks
+-- without recipes.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- Each (drink_name, ingredient) pair occurs at most once.
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 10 - Syntax hint  |  Lecture 10 - Show answer
+-- In lecture10: npm run grade -- 9   or   npm run hint -- 9
+--
+-- Write one SELECT or WITH query below.

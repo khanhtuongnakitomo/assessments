@@ -1,0 +1,33 @@
+06 FINAL   Repair the rental ledger
+
+Rental(rental_id, item_id, customer_id, customer_name, item_name, days)
+Atomic values. The only given dependencies are
+rental_id -> customer_id -> customer_name
+item_id -> item_name
+(rental_id, item_id) -> days
+Decompose into four 3NF relations. Use only the original columns.
+
+Fill in each blank after = and save. Use the choices or column names shown.
+For a set of columns, separate names with commas. Order does not matter.
+Use Grade current file. Then explain your reasoning aloud.
+
+Minimal candidate key?
+key =
+
+Original highest normal form? 1NF / 2NF / 3NF
+form =
+
+Which column depends on rental_id through customer_id?
+transitive =
+
+Customer columns?
+customer =
+
+Item columns?
+item =
+
+Rental header columns?
+rental =
+
+RentalLine columns?
+line =

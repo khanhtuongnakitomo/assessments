@@ -1,0 +1,22 @@
+# Include only the SQL lab task definitions, keeping editor settings private.
+!/.vscode/
+/.vscode/*
+!/.vscode/tasks.json
+!/lecture07/.vscode/
+/lecture07/.vscode/*
+!/lecture07/.vscode/tasks.json
+
+!/lecture08/.vscode/
+/lecture08/.vscode/*
+!/lecture08/.vscode/tasks.json
+
+!/lecture09/.vscode/
+/lecture09/.vscode/*
+!/lecture09/.vscode/tasks.json
+
+!/lecture10/.vscode/
+/lecture10/.vscode/*
+!/lecture10/.vscode/tasks.json
+!/fluency/.vscode/
+/fluency/.vscode/*
+!/fluency/.vscode/tasks.json

@@ -1,0 +1,13 @@
+-- LECTURE 9  /  08  /  Exclude matches
+-- Return drink_name for drinks without a formula. Use NOT IN with the non-null
+-- key.
+--
+-- drinks(drink_name, price, country, category)
+-- drinks 1 ----< formula(drink_name, ingredient, amount) >---- 1 ingredients(ingredient, type)
+-- blocklist(drink_name) can include NULL.
+-- Text is case sensitive. Use the requested column names and order.
+-- Save and press Ctrl+Shift+B to run. Use Tasks: Run Task > Grade current file.
+-- Lecture 9 - Syntax hint  |  Lecture 9 - Show answer
+-- In lecture09: npm run grade -- 8   or   npm run hint -- 8
+--
+-- Write one SELECT or WITH query below.
