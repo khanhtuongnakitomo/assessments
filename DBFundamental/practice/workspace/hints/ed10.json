@@ -1,0 +1,8 @@
+{
+  "01.sql": "Check a drug with no chart. Does it survive both ways of writing the join?",
+  "02.sql": "Make a checklist with three cases. An unused oral drug, an empty chart and a chart containing only a non-oral drug must all survive.",
+  "03.sql": "Write the set of drug numbers that appear in prescriptions. Can you run it by itself?",
+  "04.sql": "Pick one drug number. What would a single matching prescription tell you?",
+  "05.sql": "Choose one drug. Compare its largest single amount with the largest amount across the whole database.",
+  "06.sql": "Two prescriptions on one chart still count as a single chart. Look for that case in dataset B."
+}

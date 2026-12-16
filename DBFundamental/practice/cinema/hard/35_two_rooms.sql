@@ -1,0 +1,4 @@
+-- 35 · Red and Blue
+-- Find members with at least one paid booking in the Red room and at least one in the Blue room. Return member_id and member_name once per member. Sort by member_id ascending.
+-- 
+-- Write one read-only SQL query below.

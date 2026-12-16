@@ -13,3 +13,7 @@
 -- Help: npm run hint -- 9    Solution: npm run answer -- 9
 --
 -- One SQL query below.
+
+SELECT department, MIN(list_price) AS lowest,MAX(list_price) AS highest
+FROM products
+GROUP BY department;

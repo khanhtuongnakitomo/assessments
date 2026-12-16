@@ -1,0 +1,4 @@
+-- 32 · Room premiums
+-- Find screenings priced strictly above the average price of all screenings in their own room, including themselves. Return screening_id, room and price. Sort by screening_id ascending.
+-- 
+-- Write one read-only SQL query below.

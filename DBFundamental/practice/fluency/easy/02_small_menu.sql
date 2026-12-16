@@ -13,3 +13,8 @@
 -- Help: npm run hint -- 2    Solution: npm run answer -- 2
 --
 -- One SQL query below.
+
+SELECT drink_name, country
+FROM drinks
+WHERE price BETWEEN 4 AND 6 AND category = 'coffee'
+ORDER BY drink_name;

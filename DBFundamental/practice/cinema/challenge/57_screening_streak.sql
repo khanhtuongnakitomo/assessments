@@ -1,0 +1,4 @@
+-- 57 · Consecutive show days
+-- For each room find every run of at least two consecutive calendar dates with screenings. Multiple shows on a date count once. Return room, first_day, last_day and days. Sort by room then first_day.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,4 @@
+-- 58 · Sales and reviews
+-- For every movie return movie_id, revenue from paid seats, review_count and mean_stars rounded to 2 decimals. Show zero revenue and zero reviews when missing. Leave an unknown mean as NULL. Sort by movie_id.
+-- 
+-- Write one read-only SQL query below.

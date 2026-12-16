@@ -1,0 +1,4 @@
+-- 60 · When tickets run out
+-- For each sold-out screening return screening_id, booking_id and cumulative_seats for the first paid booking that brings total paid seats to capacity or above. Process bookings in booking_id order and sort results by screening_id.
+-- 
+-- Write one read-only SQL query below.

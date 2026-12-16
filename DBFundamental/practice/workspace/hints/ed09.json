@@ -1,0 +1,13 @@
+{
+  "01.sql": "Which table has symptoms? Which one has Jane’s name? The ID connects them.",
+  "02.sql": "Read the state for Mitchell first. Compare IDs to avoid returning Mitchell himself.",
+  "03.sql": "Find the two prices separately. The final comparison must include both named drugs.",
+  "04.sql": "Work out the maximum price alone. Can two rows share that value?",
+  "05.sql": "Is the average calculated once for the table or separately for each method?",
+  "06.sql": "List the prices for the required dosage. Would beating just the highest price be enough?",
+  "07.sql": "Trace a drug through PrescribedDrug and PatMChart to the owner of the chart.",
+  "08.sql": "Compare a single amount with a total across visits. Only the former matters here.",
+  "09.sql": "Count prescriptions per chart before comparing any two charts.",
+  "10.sql": "Find the chart IDs for Vitamin C. A patient may also have another unrelated admission.",
+  "11.sql": "Use the most recent admission date as your starting point. Follow its chart ID to the prescribed drugs."
+}

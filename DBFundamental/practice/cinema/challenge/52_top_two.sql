@@ -1,0 +1,4 @@
+-- 52 · Room bestsellers
+-- Within each room keep the top two distinct paid seat totals, including all tied screenings. Include zero sales when ranking. Return room, screening_id, sold. Sort by room, sold descending, then screening_id.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,4 @@
+-- 50 · Running box office
+-- For each screening date with paid bookings return show_day (date), revenue and running_revenue. Revenue is seats times ticket price. Accumulate in date order and sort by show_day.
+-- 
+-- Write one read-only SQL query below.

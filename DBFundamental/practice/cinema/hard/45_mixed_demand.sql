@@ -1,0 +1,4 @@
+-- 45 · Mixed demand
+-- Find movies with at least one sold-out screening and at least one other screening with spare seats. A show sells out when its paid seats equal capacity. Count shows with no paid seats as having spare seats. Return movie_id and title once per movie. Sort by movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

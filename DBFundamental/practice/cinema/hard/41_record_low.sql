@@ -1,0 +1,4 @@
+-- 41 · New low prices
+-- Find screenings priced strictly below all earlier screenings of the same movie. A screening must have at least one earlier show. Use start time alone to decide which shows are earlier. Return movie_id, screening_id, price and previous_low, the lowest earlier price. Sort by movie_id ascending, then screening_id ascending.
+-- 
+-- Write one read-only SQL query below.

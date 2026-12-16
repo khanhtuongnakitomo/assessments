@@ -1,0 +1,4 @@
+-- 33 · Missing reviews
+-- Find each member and movie pair with at least one paid booking for that movie and no review of it by that member. Return member_id and movie_id once per pair. Sort by member_id ascending, then movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

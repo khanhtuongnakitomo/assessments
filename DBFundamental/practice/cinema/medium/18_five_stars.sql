@@ -1,0 +1,4 @@
+-- 18 · Five-star reviews
+-- List each five-star review with its movie and reviewer. Return title, member_name, movie_id and member_id. Sort by title ascending, then movie_id ascending, then member_id ascending.
+-- 
+-- Write one read-only SQL query below.

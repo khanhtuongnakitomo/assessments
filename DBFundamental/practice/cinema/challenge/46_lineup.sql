@@ -1,0 +1,4 @@
+-- 46 · Room running order
+-- Number each room’s screenings from 1 in start-time order, breaking ties by screening_id. Return room, screening_id, slot_no. Sort by room then slot_no.
+-- 
+-- Write one read-only SQL query below.

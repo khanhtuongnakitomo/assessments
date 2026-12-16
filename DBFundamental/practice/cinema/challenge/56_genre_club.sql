@@ -1,0 +1,4 @@
+-- 56 · Genre club invitations
+-- Use set operations to find members who paid for both Drama and Comedy but never Sci-Fi. Return member_id once per qualifying member, sorted ascending.
+-- 
+-- Write one read-only SQL query below.

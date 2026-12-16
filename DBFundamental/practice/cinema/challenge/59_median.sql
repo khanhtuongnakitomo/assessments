@@ -1,0 +1,4 @@
+-- 59 · Room price midpoint
+-- For each room return room and median_price, the median of all scheduled ticket prices, rounded to 2 decimals. Average the two middle values for an even count. Sort by room.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,4 @@
+-- 16 · Gold room schedule
+-- For each screening in the Gold room, return screening_id, title, starts_at and minutes. Sort by starts_at ascending, then screening_id ascending.
+-- 
+-- Write one read-only SQL query below.

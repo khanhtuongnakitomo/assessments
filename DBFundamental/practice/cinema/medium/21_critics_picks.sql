@@ -1,0 +1,4 @@
+-- 21 · Audience picks
+-- Keep movies with at least two reviews and an unrounded mean rating of 4 or higher. Return movie_id, title, review_count and avg_stars. Round avg_stars to two decimal places for display. Sort by avg_stars descending, then movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

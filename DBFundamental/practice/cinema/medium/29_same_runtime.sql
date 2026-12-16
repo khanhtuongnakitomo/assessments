@@ -1,0 +1,4 @@
+-- 29 · Same running time
+-- Find every pair of different movies with the same running time. Return first_id, second_id and minutes, with the smaller movie ID first. Show each pair once. Sort by minutes ascending, then first_id ascending, then second_id ascending.
+-- 
+-- Write one read-only SQL query below.

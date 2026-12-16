@@ -8,7 +8,7 @@ export async function runLab(PGlite, url, lecture, options = {}) {
   const read = path => readFileSync(resolve(here, path), 'utf8')
   const tasks = JSON.parse(read('exercises.json')).map((q,i)=>({...q,id:i+1}))
   const demo = {id:0, file:'00_playground.sql', title:'Playground'}
-  console.log('Lecture '+lecture)
+  console.log(options.standalone ? lecture : 'Lecture '+lecture)
   const [mode='list', target] = process.argv.slice(2)
   const single = [demo,...tasks].find(q=> target && (
     (/^\d+$/.test(target) && Number(target)===q.id) ||
@@ -55,12 +55,12 @@ export async function runLab(PGlite, url, lecture, options = {}) {
     process.exit()
   }
 
-  const seed = read('../cafe.sql')+'\n'+(options.seed ? read(options.seed) : '')
-  const variant = read('../cafe-b.sql')+'\n'+(options.variant ? read(options.variant) : '')
+  const seed = (options.standalone ? '' : read('../cafe.sql')+'\n')+(options.seed ? read(options.seed) : '')
+  const variant = (options.standalone ? '' : read('../cafe-b.sql')+'\n')+(options.variant ? read(options.variant) : '')
   const dbs=[]
   async function query(i,sql) {
     if (!dbs[i]) {
-      const db=dbs[i]=new PGlite()
+      const db=dbs[i]=new PGlite({parsers: {1082: s => s, 1114: s => s}})
       await db.exec(seed+(i?variant:''))
     }
     return dbs[i].transaction(async tx=>{

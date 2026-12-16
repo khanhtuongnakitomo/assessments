@@ -1,0 +1,4 @@
+-- 17 · Group tickets
+-- For each paid booking of at least three seats, return booking_id, member_name, seats and total_cost. Multiply the seats by the screening price. Sort by total_cost descending, then booking_id ascending.
+-- 
+-- Write one read-only SQL query below.

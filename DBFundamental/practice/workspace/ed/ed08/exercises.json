@@ -1,0 +1,123 @@
+[
+  {
+    "file": "01.sql",
+    "title": "Q1 · Nursing positions",
+    "question": "Construct a SELECT statement that contains an Equi-Join to answer the following question. A sample: select C1, C2 from TA inner join TB on TA.Id = TB.Id; List all nursing staff members first name, last name and their position. Sort the results by first name, then last name.",
+    "topic": "join",
+    "sql": "SELECT StaFName, StaLName, NurPosition\nFROM Staff JOIN Nurse ON StaID = NurID\nORDER BY StaFName, StaLName;",
+    "why": "A nurse inherits a staff ID. The key has a different name in each table, so spell out the equality with ON.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815196",
+    "hint": "Match Staff.StaID to Nurse.NurID with ON, then select the two name columns and the position."
+  },
+  {
+    "file": "02.sql",
+    "title": "Q2 · Victoria wards",
+    "question": "Construct a SELECT statement that contains an Equi-Join to answer the following question. List all the ward numbers that have staff members from Victoria state. Eliminate duplicate values and sort ascending. Try to join staff directly to nurseward.",
+    "topic": "unique",
+    "sql": "SELECT DISTINCT WardNo\nFROM Staff JOIN NurseWard ON StaID = NurID\nWHERE StaState = 'VIC' ORDER BY WardNo;",
+    "why": "Each allocation stores the nurse ID. Multiple staff from Victoria may work in the same ward, so keep each ward number once.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815197",
+    "hint": "Each allocation stores the nurse ID."
+  },
+  {
+    "file": "03.sql",
+    "title": "Q3 · Christopher’s wards",
+    "question": "Construct a SELECT statement that contains an Equi-Join to answer the following question. List all the ward numbers and the ward name that “Christopher Hanton” has worked in. Sort the results by ward number then by ward name",
+    "topic": "chain",
+    "sql": "SELECT DISTINCT WardNo, WardName\nFROM Staff JOIN NurseWard ON StaID = NurID\nJOIN Ward USING (WardNo)\nWHERE StaFName = 'Christopher' AND StaLName = 'Hanton'\nORDER BY WardNo, WardName;",
+    "why": "Follow staff to allocations, then allocations to ward names. Repeated shifts in the same ward count once.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815198",
+    "hint": "Follow staff to allocations, then allocations to ward names."
+  },
+  {
+    "file": "04.sql",
+    "title": "Q4 · Night shifts",
+    "question": "Construct a SELECT statement that contains an Equi-Join to answer the following question. List all the distinct wards names where nurses have worked in “Night” shifts. Order by the ward name ascending",
+    "topic": "unique",
+    "sql": "SELECT DISTINCT WardName FROM Ward\nJOIN NurseWard USING (WardNo)\nWHERE Shift = 'Night' ORDER BY WardName;",
+    "why": "The shift belongs to the allocation. The ward name comes from Ward. Collapse repeated names after matching night shifts.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815199",
+    "hint": "The shift belongs to the allocation."
+  },
+  {
+    "file": "05.sql",
+    "title": "Q5 · Same state",
+    "question": "Construct a SELECT statement that contains an Equi-Join to answer the following question. List full name of all staff that live in the same state as staff employee S632. Order by FirstName",
+    "topic": "pair",
+    "sql": "SELECT s.StaFName, s.StaLName\nFROM Staff s JOIN Staff ref ON s.StaState = ref.StaState\nWHERE ref.StaID = 'S632' ORDER BY s.StaFName;",
+    "why": "One copy identifies the reference employee. The other supplies all residents of that state, including S632.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815200",
+    "hint": "One copy identifies the reference employee."
+  },
+  {
+    "file": "06.sql",
+    "title": "Q6 · Higher salary",
+    "question": "Construct a SELECT statement that contains an Equi-Join to answer the following question. List full name and salary of staff who get paid more than Christopher Hanton (S632). Sort the results by first name, then by last name.",
+    "topic": "pair",
+    "sql": "SELECT s.StaFName, s.StaLName, s.StaCSalary\nFROM Staff s JOIN Staff ref ON ref.StaID = 'S632'\nWHERE s.StaCSalary > ref.StaCSalary\nORDER BY s.StaFName, s.StaLName;",
+    "why": "Use the unique reference ID to obtain one salary. A strict comparison drops equal salaries.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815201",
+    "hint": "Use the unique reference ID to obtain one salary."
+  },
+  {
+    "file": "07.sql",
+    "title": "Q7 · Salary and ward history",
+    "question": "Construct a SELECT statement that contains an Equi-Join to answer the following question. For Christopher Hanton (S632), give his salary, and list the number and name of the wards he has worked in. Sort the results based on salary, then by Ward number.",
+    "topic": "chain",
+    "sql": "SELECT DISTINCT StaCSalary, WardNo, WardName\nFROM Staff JOIN NurseWard ON StaID = NurID\nJOIN Ward USING (WardNo)\nWHERE StaID = 'S632' ORDER BY StaCSalary, WardNo;",
+    "why": "Find S632 in Staff. The allocation links his salary to each ward he has worked in.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815202",
+    "hint": "Find S632 in Staff."
+  },
+  {
+    "file": "08.sql",
+    "title": "Q8 · Between two salaries",
+    "question": "Construct a SELECT statement that contains an Equi-Join to answer the following question. List full name and salary of the staff whose salary fall between the salary of Mikalya Vida (S837) and Natasha Laboureyas (S673), not inclusive. Sort the results by first name, then by last name.",
+    "topic": "pair",
+    "sql": "SELECT s.StaFName, s.StaLName, s.StaCSalary\nFROM Staff s JOIN Staff a ON a.StaID = 'S837'\nJOIN Staff b ON b.StaID = 'S673'\nWHERE s.StaCSalary > LEAST(a.StaCSalary,b.StaCSalary)\nAND s.StaCSalary < GREATEST(a.StaCSalary,b.StaCSalary)\nORDER BY s.StaFName, s.StaLName;",
+    "why": "Use two reference rows. LEAST and GREATEST find the endpoints regardless of order. Strict comparisons exclude both.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815203",
+    "hint": "Use two reference rows."
+  },
+  {
+    "file": "09.sql",
+    "title": "Q9 · Every ward",
+    "question": "Construct a SELECT statement that contains Full outer join, Left Outer Join or Right Outer Join. List all ward numbers and list the staff ID of those who have worked in them. (Think of two different ways of constructing this query). Sort the results by ward numbers, then by staff ID.",
+    "topic": "outer",
+    "sql": "SELECT WardNo, NurID FROM Ward\nLEFT JOIN NurseWard USING (WardNo)\nORDER BY WardNo, NurID;",
+    "why": "Keep Ward on the left of LEFT JOIN. Reversing the tables and using RIGHT JOIN preserves the same wards.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815204",
+    "alternate": "SELECT WardNo, NurID FROM NurseWard\nRIGHT JOIN Ward USING (WardNo)\nORDER BY WardNo, NurID;",
+    "hint": "Keep Ward on the left of LEFT JOIN."
+  },
+  {
+    "file": "10.sql",
+    "title": "Q10 · No ward assignments",
+    "question": "Construct a SELECT statement that contains Full outer join, Left Outer Join or Right Outer Join. List the staff IDs of staff members who have not worked in any wards, and sort the results in ascending order.",
+    "topic": "anti",
+    "sql": "SELECT StaID FROM Staff\nLEFT JOIN NurseWard ON StaID = NurID\nWHERE NurID IS NULL ORDER BY StaID;",
+    "why": "Preserve all staff and keep only those with no allocation key. Starting from Nurse would exclude other staff.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815205",
+    "hint": "Preserve all staff and keep only those with no allocation key."
+  },
+  {
+    "file": "11.sql",
+    "title": "Q11 · Historical capacity",
+    "question": "Construct a SELECT statement that contains Full outer join, Left Outer Join or Right Outer Join. List all the available wards in 2014 (from ward2014 table) and the capacity of those that are still available. (There are two tables, Ward2014 , and Ward ) Sort the results by ward name then by capacity.",
+    "topic": "outer",
+    "sql": "SELECT old.WardName, w.WardCap\nFROM Ward2014 old LEFT JOIN Ward w USING (WardNo)\nORDER BY old.WardName, w.WardCap;",
+    "why": "Keep the historical names. Read capacity from the current table so a closed ward has a missing capacity.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815206",
+    "hint": "Keep the historical names."
+  },
+  {
+    "file": "12.sql",
+    "title": "Q12 · Closed wards",
+    "question": "Construct a SELECT statement that contains Full outer join, Left Outer Join or Right Outer Join. Which wards were active in 2014 but are no longer in operation? List the ward names and sort the results in ascending order.",
+    "topic": "anti",
+    "sql": "SELECT old.WardName FROM Ward2014 old\nLEFT JOIN Ward w ON old.WardNo = w.WardNo\nWHERE w.WardNo IS NULL ORDER BY old.WardName;",
+    "why": "Test the current ward key. A missing capacity alone cannot establish that the ward has closed.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118698/slides/815207",
+    "hint": "Test the current ward key."
+  }
+]

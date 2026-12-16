@@ -14,3 +14,8 @@
 -- Help: npm run hint -- 8    Solution: npm run answer -- 8
 --
 -- One SQL query below.
+
+SELECT order_id,status
+FROM orders
+WHERE status = 'cancelled' OR status = 'pending'
+ORDER BY ordered_on DESC, order_id ASC;

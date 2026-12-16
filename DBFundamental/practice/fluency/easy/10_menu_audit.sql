@@ -13,3 +13,6 @@
 -- Help: npm run hint -- 10    Solution: npm run answer -- 10
 --
 -- One SQL query below.
+
+SELECT COUNT(drink_name) AS total_drinks, COUNT(DISTINCT country) AS country_count, ROUND(AVG(price),2) AS mean_price
+FROM drinks;

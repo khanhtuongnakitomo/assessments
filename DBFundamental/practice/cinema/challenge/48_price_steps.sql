@@ -1,0 +1,4 @@
+-- 48 · Price changes
+-- For every screening after a movie’s first, return movie_id, screening_id, price and price_change (current price minus its previous price). Use starts_at then screening_id for chronology. Sort by movie_id then screening_id.
+-- 
+-- Write one read-only SQL query below.

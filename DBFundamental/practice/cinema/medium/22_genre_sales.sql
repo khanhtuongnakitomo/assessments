@@ -1,0 +1,4 @@
+-- 22 · Ticket sales by genre
+-- For each genre with paid bookings, return genre, seats_sold and revenue. Total all paid seats and their sale value across screenings. Sort by revenue descending, then genre ascending.
+-- 
+-- Write one read-only SQL query below.

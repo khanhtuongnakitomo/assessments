@@ -12,3 +12,7 @@
 -- Help: npm run hint -- 14    Solution: npm run answer -- 14
 --
 -- One SQL query below.
+
+SELECT drink_name,price
+FROM drinks
+WHERE category ='tea' AND price > ANY ( SELECT price FROM drinks WHERE category = 'coffee');

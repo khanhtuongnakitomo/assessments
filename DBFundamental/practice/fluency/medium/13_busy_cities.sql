@@ -14,3 +14,9 @@
 -- Help: npm run hint -- 13    Solution: npm run answer -- 13
 --
 -- One SQL query below.
+
+SELECT city, COUNT(*) AS customer_count
+FROM customers
+WHERE city is NOT NULL
+GROUP BY city
+HAVING COUNT(*) >= 2;

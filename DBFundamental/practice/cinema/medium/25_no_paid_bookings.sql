@@ -1,0 +1,4 @@
+-- 25 · Members yet to pay
+-- Return member_id and member_name for members who have never made a paid booking. Include members with no bookings and those with only pending or cancelled bookings. Sort by member_id ascending.
+-- 
+-- Write one read-only SQL query below.

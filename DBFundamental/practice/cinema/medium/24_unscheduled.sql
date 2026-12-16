@@ -1,0 +1,4 @@
+-- 24 · Waiting for a slot
+-- Find movies with no screenings scheduled in any room. Return movie_id and title. Sort by movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

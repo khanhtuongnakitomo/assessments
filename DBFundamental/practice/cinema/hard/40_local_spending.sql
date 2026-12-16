@@ -1,0 +1,4 @@
+-- 40 · Above the city average
+-- For each known city, find members whose total paid spending is above the unrounded mean spending of all members in that city. Include members who spent zero in the mean. Return city, member_id and spent. Sort by city ascending, then member_id ascending.
+-- 
+-- Write one read-only SQL query below.

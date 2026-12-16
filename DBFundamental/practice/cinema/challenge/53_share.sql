@@ -1,0 +1,4 @@
+-- 53 · Member share of a show
+-- For each member with paid seats at a screening, return screening_id, member_id, sold and pct. Combine their bookings, then calculate their percentage of all paid seats at that screening, rounded to 2 decimals. Sort by screening_id then member_id.
+-- 
+-- Write one read-only SQL query below.

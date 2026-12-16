@@ -1,0 +1,4 @@
+-- 19 · Three ways to count
+-- For each screening with a paid booking, return screening_id, booking_count, buyer_count and seats_sold. Count paid bookings, distinct paying members and total paid seats, respectively. Sort by screening_id ascending.
+-- 
+-- Write one read-only SQL query below.

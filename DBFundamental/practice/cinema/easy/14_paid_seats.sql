@@ -1,0 +1,4 @@
+-- 14 · Paid bookings and seats
+-- From bookings, return one row with paid_bookings and paid_seats in that order. Count the paid bookings and total the seats in those bookings.
+-- 
+-- Write one read-only SQL query below.

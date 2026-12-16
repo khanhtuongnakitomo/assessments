@@ -1,5 +1,9 @@
 # 31271 Database Fundamentals
 
+Double-click [Start SQL Workspace.cmd](../Start%20SQL%20Workspace.cmd) in the assessments folder. The [SQL Workspace](practice/workspace/README.md) contains 237 graded questions from 11 sets, including Ed weeks 7–10 and the product activities.
+
+Choose [Mixed practice](http://localhost:4320/?mix=all) to practise without topic labels, or open **Lessons** for a specific set. Each question has an ERD image with the relevant tables outlined in red. Click the image to enlarge it. **Data** and **Expected** show the sample rows and target result beside the editor. **Thinking process** explains the approach and **Solution** shows a worked query.
+
 After Lectures 7–10, try the [40 mixed SQL questions](practice/fluency/README.md). Open the [fluency workspace](practice/fluency/SQL-Fluency.code-workspace) and run `npm run round` for one question per level.
 
 Each SQL lab includes five warm-ups, fourteen drills, one final and an ungraded playground.

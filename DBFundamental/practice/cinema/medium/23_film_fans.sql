@@ -1,0 +1,4 @@
+-- 23 · Film fans
+-- Find members who paid for at least two different movies. Return member_id, member_name and movie_count, counting each movie once per member. Sort by movie_count descending, then member_id ascending.
+-- 
+-- Write one read-only SQL query below.

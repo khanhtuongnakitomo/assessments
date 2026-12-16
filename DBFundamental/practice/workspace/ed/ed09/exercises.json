@@ -1,0 +1,115 @@
+[
+  {
+    "file": "01.sql",
+    "title": "Q1 · Jane’s admissions",
+    "question": "a) Construct a SELECT statement that contains a Join. b) Construct a SELECT statement that contains a Simple Subquery. Think about which columns are available in each SELECT. List all admission dates and symptoms for the patient “Jane Adams”. Sort by admission dates in descending order, then by symptoms in ascending order.",
+    "topic": "member",
+    "sql": "SELECT PatAdmDate, PatSymp\nFROM PatMChart JOIN Patient USING (PatID)\nWHERE PatFName = 'Jane' AND PatLName = 'Adams'\nORDER BY PatAdmDate DESC, PatSymp ASC;",
+    "why": "The chart contains the two output columns. The join adds patient names for filtering. The subquery instead supplies matching IDs, so only chart columns are available in the outer SELECT.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "alternate": "SELECT PatAdmDate, PatSymp FROM PatMChart\nWHERE PatID IN (\n  SELECT PatID FROM Patient\n  WHERE PatFName = 'Jane' AND PatLName = 'Adams'\n) ORDER BY PatAdmDate DESC, PatSymp;",
+    "hint": "Start with a JOIN on PatID. Then try selecting only chart columns, using the list of patient IDs returned by the name lookup."
+  },
+  {
+    "file": "02.sql",
+    "title": "Q2 · Mitchell’s state",
+    "question": "a) Construct a SELECT statement that contains a Join. b) Construct a SELECT statement that contains a Simple Subquery. Think about which columns are available in each SELECT. List patient's first and last names for all patients that originate from the same state as “Mitchell Newell”. Do not include Mitchell Newell in the results. Sort by patient first name in ascending order, then by patient last name in ascending order.",
+    "topic": "pair",
+    "sql": "SELECT p.PatFName, p.PatLName\nFROM Patient p JOIN Patient m ON p.PatState = m.PatState\nWHERE m.PatFName = 'Mitchell' AND m.PatLName = 'Newell'\n  AND p.PatID <> m.PatID\nORDER BY p.PatFName, p.PatLName;",
+    "why": "The reference row tells you which state to match. Excluding the ID removes Mitchell without excluding people who share only his first or last name.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "alternate": "SELECT PatFName, PatLName FROM Patient\nWHERE PatState IN (\n  SELECT PatState FROM Patient\n  WHERE PatFName = 'Mitchell' AND PatLName = 'Newell'\n) AND NOT (PatFName = 'Mitchell' AND PatLName = 'Newell')\nORDER BY PatFName, PatLName;",
+    "hint": "Use two aliases for Patient. In the other version, let the inner SELECT return only the reference state."
+  },
+  {
+    "file": "03.sql",
+    "title": "Q3 · Two price boundaries",
+    "question": "a) Construct a SELECT statement that contains a Join. b) Construct a SELECT statement that contains a Simple Subquery. Think about which columns are available in each SELECT. List the drug name and price for all drugs with prices between Nurofen's price and Morphine's price (inclusive). Sort by drug price in descending order, then by drug name in ascending order.",
+    "topic": "range",
+    "sql": "SELECT d.DrugName, d.DrugPrice\nFROM Drug d JOIN Drug n ON n.DrugName = 'Nurofen'\nJOIN Drug m ON m.DrugName = 'Morphine'\nWHERE d.DrugPrice BETWEEN n.DrugPrice AND m.DrugPrice\nORDER BY d.DrugPrice DESC, d.DrugName;",
+    "why": "The two named drugs supply the lower and upper limits. BETWEEN keeps both endpoints. The local data has one price per reference name.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "alternate": "SELECT DrugName, DrugPrice FROM Drug\nWHERE DrugPrice BETWEEN\n  (SELECT DrugPrice FROM Drug WHERE DrugName = 'Nurofen')\n  AND (SELECT DrugPrice FROM Drug WHERE DrugName = 'Morphine')\nORDER BY DrugPrice DESC, DrugName;",
+    "hint": "Use two aliases to read the price limits. In the second version, replace each alias with a scalar SELECT."
+  },
+  {
+    "file": "04.sql",
+    "title": "Q4 · Most expensive drugs",
+    "question": "Construct a SELECT statement that contains a Simple Subquery. List the name and price of the most expensive drug. Sort by drug name in ascending order (in case multiple drugs share that price).",
+    "topic": "ties",
+    "sql": "SELECT DrugName, DrugPrice FROM Drug\nWHERE DrugPrice = (SELECT MAX(DrugPrice) FROM Drug)\nORDER BY DrugName;",
+    "why": "MAX gives one price. Comparing each row with it keeps every drug tied at that price.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "hint": "MAX gives one price."
+  },
+  {
+    "file": "05.sql",
+    "title": "Q5 · Below the average",
+    "question": "Construct a SELECT statement that contains a Simple Subquery. List drug names and prices that cost less than the average drug price. Sort by drug price in descending order, then by drug name in ascending order.",
+    "topic": "scalar",
+    "sql": "SELECT DrugName, DrugPrice FROM Drug\nWHERE DrugPrice < (SELECT AVG(DrugPrice) FROM Drug)\nORDER BY DrugPrice DESC, DrugName;",
+    "why": "The inner query calculates one average across the whole table. The strict comparison excludes a drug priced exactly at that average.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "hint": "The inner query calculates one average across the whole table."
+  },
+  {
+    "file": "06.sql",
+    "title": "Q6 · Cheaper than all",
+    "question": "Construct a SELECT statement that contains a Simple Subquery. Give drug names and prices for drugs that are less expensive than all drugs with the dosage “As prescribed by doctor” (Hint: use < all predicate). Sort by drug price in descending order, then by drug name in ascending order.",
+    "topic": "all",
+    "sql": "SELECT DrugName, DrugPrice FROM Drug\nWHERE DrugPrice < ALL (\n  SELECT DrugPrice FROM Drug\n  WHERE DrugDosg = 'As prescribed by doctor'\n)\nORDER BY DrugPrice DESC, DrugName;",
+    "why": "An outer drug must be cheaper than every price returned by the dosage lookup. A single lower or equal reference price disqualifies it.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "hint": "An outer drug must be cheaper than every price returned by the dosage lookup."
+  },
+  {
+    "file": "07.sql",
+    "title": "Q7 · Either prescription",
+    "question": "Construct a SELECT statement that contains a Simple Subquery. List all patient IDs and names who have been prescribed Panadol or Nurofen. Sort by patient ID in ascending order. Note: use “=ANY” instead of “IN” in your query and experience the differences.",
+    "topic": "member",
+    "sql": "SELECT PatID, PatFName, PatLName FROM Patient\nWHERE PatID = ANY (\n  SELECT PatID FROM PatMChart\n  JOIN PrescribedDrug USING (PatCID)\n  JOIN Drug USING (DrugNo)\n  WHERE DrugName = 'Panadol' OR DrugName = 'Nurofen'\n) ORDER BY PatID;",
+    "why": "Matching any ID is enough. Even if a patient has both drugs, the outer Patient table supplies one row per ID. For this equality test, = ANY has the same membership semantics as IN.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "hint": "Matching any ID is enough."
+  },
+  {
+    "file": "08.sql",
+    "title": "Q8 · Largest Panadol prescription",
+    "question": "Construct a SELECT statement that contains a Simple Subquery. List the patient(s) name who has been prescribed the largest single prescription amount of Panadol (D1486032). Sort by patient first name in ascending order, then by patient last name in ascending order.",
+    "topic": "ties",
+    "sql": "SELECT PatFName, PatLName FROM Patient\nWHERE PatID IN (\n  SELECT PatID FROM PatMChart JOIN PrescribedDrug USING (PatCID)\n  WHERE DrugNo = 'D1486032' AND DrugAmt = (\n    SELECT MAX(DrugAmt) FROM PrescribedDrug WHERE DrugNo = 'D1486032'\n  )\n) ORDER BY PatFName, PatLName;",
+    "why": "Find the largest single amount among Panadol rows. Test the drug number again when finding matching prescriptions, because another drug could have the same amount.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "hint": "Find the largest single amount among Panadol rows."
+  },
+  {
+    "file": "09.sql",
+    "title": "Q9 · Busiest charts",
+    "question": "Construct a SELECT statement that contains a Simple Subquery. List the patient ID, patient chart ID and the count for the patient chart(s) that have the largest number of prescriptions. Sort by patient ID in ascending order, then by patient chart ID in ascending order.",
+    "topic": "having",
+    "sql": "SELECT PatID, PatCID, COUNT(*)\nFROM PatMChart JOIN PrescribedDrug USING (PatCID)\nGROUP BY PatID, PatCID\nHAVING COUNT(*) >= ALL (\n  SELECT COUNT(*) FROM PrescribedDrug GROUP BY PatCID\n) ORDER BY PatID, PatCID;",
+    "why": "Each group represents a chart. Comparing its count against every chart count keeps ties for the maximum. Each local chart ID uniquely identifies one admission.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "hint": "Each group represents a chart."
+  },
+  {
+    "file": "10.sql",
+    "title": "Q10 · Vitamin C charts",
+    "question": "Construct a SELECT statement that contains a Simple Subquery. List patient ID, chart ID, admission date, and diagnosis for patient charts where patients have been prescribed Vitamin C. Sort by admission date in descending order, then by patient ID in ascending order, then by patient chart ID in ascending order, then by diagnosis in ascending order. (Hint: you may need to join two tables first and then use a subquery)",
+    "topic": "member",
+    "sql": "SELECT PatID, PatCID, PatAdmDate, PatDiag FROM PatMChart\nWHERE PatCID IN (\n  SELECT PatCID FROM PrescribedDrug JOIN Drug USING (DrugNo)\n  WHERE DrugName = 'Vitamin C'\n) ORDER BY PatAdmDate DESC, PatID, PatCID, PatDiag;",
+    "why": "Filter by chart ID so another admission belonging to the same patient does not accidentally appear.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "hint": "Filter by chart ID so another admission belonging to the same patient does not accidentally appear."
+  },
+  {
+    "file": "11.sql",
+    "title": "Q11 · Most recent chart",
+    "question": "Construct a SELECT statement that contains a Simple Subquery. Give the name and description of drug(s) prescribed to the most recent patient chart. Sort by drug name in ascending order, then by drug description in ascending order. (Hint: you may need to join two tables first and then use a subquery)",
+    "topic": "scalar",
+    "sql": "SELECT DrugName, DrugDesc FROM Drug\nWHERE DrugNo IN (\n  SELECT DrugNo FROM PrescribedDrug JOIN PatMChart USING (PatCID)\n  WHERE PatAdmDate = (SELECT MAX(PatAdmDate) FROM PatMChart)\n) ORDER BY DrugName, DrugDesc;",
+    "why": "Here the latest admission date defines the most recent chart. Retrieve drug numbers for that date, then project their names and descriptions. Matching dates retain tied admissions.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118819",
+    "hint": "Here the latest admission date defines the most recent chart."
+  }
+]

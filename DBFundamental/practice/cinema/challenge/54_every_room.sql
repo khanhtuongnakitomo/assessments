@@ -1,0 +1,4 @@
+-- 54 · All three rooms
+-- Find members who have paid for at least one screening in every room listed in screenings. Return member_id and member_name sorted by member_id. Do not hard-code a room count.
+-- 
+-- Write one read-only SQL query below.

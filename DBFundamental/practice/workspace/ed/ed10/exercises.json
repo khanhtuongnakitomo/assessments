@@ -1,0 +1,63 @@
+[
+  {
+    "file": "01.sql",
+    "title": "Q1 · Oral drugs and charts",
+    "question": "Outer Joins: List all drugs with method “Oral use with water” and any patient charts that includes these drugs (Give two different ways of constructing this query). Show the columns DrugNo, DrugName, DrugMethod and PatCID. Sort results by drugNo then by PatCID.",
+    "topic": "outer",
+    "sql": "SELECT DrugNo, DrugName, DrugMethod, PatCID\nFROM Drug LEFT JOIN PrescribedDrug USING (DrugNo)\nWHERE DrugMethod = 'Oral use with water'\nORDER BY DrugNo, PatCID;",
+    "why": "Preserve Drug. A drug without a prescription keeps a NULL chart ID. Reversing the table order and switching LEFT to RIGHT preserves the same side.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118831",
+    "alternate": "SELECT DrugNo, DrugName, DrugMethod, PatCID\nFROM PrescribedDrug RIGHT JOIN Drug USING (DrugNo)\nWHERE DrugMethod = 'Oral use with water'\nORDER BY DrugNo, PatCID;",
+    "hint": "Preserve Drug."
+  },
+  {
+    "file": "02.sql",
+    "title": "Q2 · All charts and oral drugs",
+    "question": "Outer joins: List all drugs with method ‘Oral use with water’ and all patient charts (those patient charts that include oral use with water drugs and those that do not). Show the columns patid, patcid, drugno, drugname, drugmethod. Sort by the patid, patcid, drugno",
+    "topic": "full",
+    "sql": "SELECT c.PatID, c.PatCID, x.DrugNo, x.DrugName, x.DrugMethod\nFROM PatMChart c FULL JOIN (\n  SELECT p.PatCID, d.DrugNo, d.DrugName, d.DrugMethod\n  FROM Drug d LEFT JOIN PrescribedDrug p USING (DrugNo)\n  WHERE d.DrugMethod = 'Oral use with water'\n) x ON c.PatCID = x.PatCID\nORDER BY c.PatID, c.PatCID, x.DrugNo;",
+    "why": "First keep all qualifying drugs even if unused. The full join then adds each unmatched chart once. Filtering the final rows by method would erase charts with no qualifying prescription.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118831",
+    "hint": "Build the oral drug and prescription list with LEFT JOIN first. Then match it to the entire chart table with FULL JOIN."
+  },
+  {
+    "file": "03.sql",
+    "title": "Q3 · Unused drugs · simple",
+    "question": "Which drugs are not used in any patient chart? (use uncorrelated/simple subquery operation). Show the DrugNo, DrugName, and sort by DrugName in alphabetical order.",
+    "topic": "exclude",
+    "sql": "SELECT DrugNo, DrugName FROM Drug\nWHERE DrugNo NOT IN (\n  SELECT DrugNo FROM PrescribedDrug WHERE DrugNo IS NOT NULL\n) ORDER BY DrugName;",
+    "why": "The list of prescribed numbers is independent of the current drug. Excluding NULL values in the list avoids unknown comparisons.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118831",
+    "hint": "The list of prescribed numbers is independent of the current drug."
+  },
+  {
+    "file": "04.sql",
+    "title": "Q4 · Unused drugs · correlated",
+    "question": "Which drugs are not used in any patient chart? (use a correlated subquery operation). Show the DrugNo, DrugName, and sort by DrugName in alphabetical order.",
+    "topic": "exists",
+    "sql": "SELECT d.DrugNo, d.DrugName FROM Drug d\nWHERE NOT EXISTS (\n  SELECT 1 FROM PrescribedDrug p WHERE p.DrugNo = d.DrugNo\n) ORDER BY d.DrugName;",
+    "why": "The inner WHERE refers to d, the current outer drug. A single matching prescription makes NOT EXISTS false. Compare the output with question 3.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118831",
+    "hint": "The inner WHERE refers to d, the current outer drug."
+  },
+  {
+    "file": "05.sql",
+    "title": "Q5 · Largest amount per drug",
+    "question": "List each drugNo and the patient chartID that have been prescribed with the largest amount of this drug(use correlated subquery). Sort by the DrugNo in ascending order.",
+    "topic": "local",
+    "sql": "SELECT DISTINCT p.DrugNo, p.PatCID FROM PrescribedDrug p\nWHERE p.DrugAmt = (\n  SELECT MAX(x.DrugAmt) FROM PrescribedDrug x\n  WHERE x.DrugNo = p.DrugNo\n) ORDER BY p.DrugNo, p.PatCID;",
+    "why": "The maximum is recalculated for the current drug number. Retain all charts tied at the maximum. The local solution sorts tied chart IDs for a stable display.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118831",
+    "hint": "The maximum is recalculated for the current drug number."
+  },
+  {
+    "file": "06.sql",
+    "title": "Q6 · Drugs on multiple charts",
+    "question": "List DrugNo that are used in more than one patient chart (use correlated subquery operation). Sort your results based on DrugNo.",
+    "topic": "local",
+    "sql": "SELECT d.DrugNo FROM Drug d\nWHERE (SELECT COUNT(DISTINCT p.PatCID)\n       FROM PrescribedDrug p WHERE p.DrugNo = d.DrugNo) > 1\nORDER BY d.DrugNo;",
+    "why": "Count distinct charts per outer drug. Two prescriptions on the same chart still represent just one chart.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118831",
+    "hint": "Count distinct charts per outer drug."
+  }
+]

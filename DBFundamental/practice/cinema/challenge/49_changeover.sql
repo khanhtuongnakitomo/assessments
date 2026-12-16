@@ -1,0 +1,4 @@
+-- 49 · Room turnover
+-- For each screening followed by another in the same room, return room, screening_id, next_id and gap_minutes. Measure whole minutes between the current film’s end and the next start. Use starts_at then screening_id to sequence shows. Sort by room then screening_id.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,15 @@
+{
+  "01.sql": "Inspect the columns available in product_t.",
+  "02.sql": "Select the three requested attributes in order.",
+  "03.sql": "Check both endpoints before choosing a filter.",
+  "04.sql": "Use the same inclusive filter and sort by the price column.",
+  "05.sql": "What does a row represent before and after grouping?",
+  "06.sql": "Check whether a line with just one product is allowed.",
+  "07.sql": "Filter the groups before sorting by product line.",
+  "08.sql": "For one line, subtract its minimum from its maximum.",
+  "09.sql": "Decide whether to remove a product or an entire product line.",
+  "10.sql": "Add all standard prices within one product line.",
+  "11.sql": "A line with a total of 400 still qualifies.",
+  "12.sql": "Count products before rounding their mean price.",
+  "13.sql": "Compare the original average with 200 before rounding for display."
+}

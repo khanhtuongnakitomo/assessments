@@ -1,0 +1,152 @@
+[
+  {
+    "file": "01.sql",
+    "title": "Q1 · Drug list",
+    "question": "List all drugs, displaying all columns, and sort the results by Drug Name.",
+    "topic": "pick",
+    "sql": "SELECT * FROM Drug\nORDER BY DrugName;",
+    "why": "The star returns every column. Sorting changes the sequence of rows without removing any drug.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/814994",
+    "hint": "Start from Drug and order by DrugName."
+  },
+  {
+    "file": "02.sql",
+    "title": "Q2 · Prices and ties",
+    "question": "List all drugs, displaying all columns, and sort the results by Price in descending order and DrugName in ascending order.",
+    "topic": "sort",
+    "sql": "SELECT * FROM Drug\nORDER BY DrugPrice DESC, DrugName ASC;",
+    "why": "The first column puts expensive drugs first. The second orders equally priced drugs by name.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/814995",
+    "hint": "The first column puts expensive drugs first."
+  },
+  {
+    "file": "03.sql",
+    "title": "Q3 · Method categories",
+    "question": "List all drug method categories recorded in the drug table, removing any duplicates. Sort the results by the drug method category.",
+    "topic": "unique",
+    "sql": "SELECT DISTINCT DrugMethod FROM Drug\nORDER BY DrugMethod;",
+    "why": "A method can belong to many drugs. Selecting only the method lets DISTINCT collapse all those rows.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/814996",
+    "hint": "A method can belong to many drugs."
+  },
+  {
+    "file": "04.sql",
+    "title": "Q4 · Oral drugs below $10",
+    "question": "List all drugs with the method ‘Oral use with water’ and a price below $10.00. Display the Drug Name and Price, sorted alphabetically by Drug Name.",
+    "topic": "logic",
+    "sql": "SELECT DrugName, DrugPrice FROM Drug\nWHERE DrugMethod = 'Oral use with water' AND DrugPrice < 10\nORDER BY DrugName;",
+    "why": "Both tests must pass on the same drug. A price of exactly 10 fails the strict comparison.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/814997",
+    "hint": "Both tests must pass on the same drug."
+  },
+  {
+    "file": "05.sql",
+    "title": "Q5 · Exclude two dosages",
+    "question": "Retrieve all Drug Names except those with a dosage of “Every 4 hrs” or “Every 6 hrs,” and sort the results alphabetically by Drug Name.",
+    "topic": "member",
+    "sql": "SELECT DrugName FROM Drug\nWHERE DrugDosg NOT IN ('Every 4 hrs', 'Every 6 hrs')\nORDER BY DrugName;",
+    "why": "NOT IN rejects a match with either excluded frequency. The dosage contains text, so quote the whole value.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/814998",
+    "hint": "NOT IN rejects a match with either excluded frequency."
+  },
+  {
+    "file": "06.sql",
+    "title": "Q6 · Patient suburbs",
+    "question": "Give all information for the patients who live in Sydney, Mortdale, and Ultimo. Sort the results by Patient ID.",
+    "topic": "like",
+    "sql": "SELECT * FROM Patient\nWHERE PatAddress ILIKE '%Sydney%'\n   OR PatAddress ILIKE '%Mortdale%'\n   OR PatAddress ILIKE '%Ultimo%'\nORDER BY PatID;",
+    "why": "Each address includes a street and suburb. Wildcards let the suburb occur inside the address. Any one of the three matches is sufficient.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/814999",
+    "hint": "Each address includes a street and suburb."
+  },
+  {
+    "file": "07.sql",
+    "title": "Q7 · Inclusive prices",
+    "question": "List Drugs (name and price) that cost between 10 and 20 dollars (inclusive). Sort the results by Drug Name then by Drug Price.",
+    "topic": "range",
+    "sql": "SELECT DrugName, DrugPrice FROM Drug\nWHERE DrugPrice BETWEEN 10 AND 20\nORDER BY DrugName, DrugPrice;",
+    "why": "BETWEEN keeps both 10 and 20. The second sort key matters when two drugs share a name.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/815000",
+    "hint": "BETWEEN keeps both 10 and 20."
+  },
+  {
+    "file": "08.sql",
+    "title": "Q8 · Names ending in ine",
+    "question": "List Drugs with a name ending with letters 'ine'. Sort the results by DrugName.",
+    "topic": "like",
+    "sql": "SELECT * FROM Drug\nWHERE DrugName LIKE '%ine'\nORDER BY DrugName;",
+    "why": "The wildcard can consume any prefix. No wildcard follows the suffix. This local exercise returns the full drug rows.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/815001",
+    "hint": "The wildcard can consume any prefix."
+  },
+  {
+    "file": "09.sql",
+    "title": "Q9 · Known phone numbers",
+    "question": "List all Patient, giving first name, last name and phone number where the Phone number has been specified (i.e. is not missing). Sort the results by first name, then by last name.",
+    "topic": "missing",
+    "sql": "SELECT PatFName, PatLName, PatPhone FROM Patient\nWHERE PatPhone IS NOT NULL\nORDER BY PatFName, PatLName;",
+    "why": "IS NOT NULL keeps patients with a stored phone value. Sort by surname only within first-name ties.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/815002",
+    "hint": "IS NOT NULL keeps patients with a stored phone value."
+  },
+  {
+    "file": "10.sql",
+    "title": "Q10 · Count drug rows",
+    "question": "Give the total number of rows in the drug table.",
+    "topic": "count",
+    "sql": "SELECT COUNT(*) FROM Drug;",
+    "why": "COUNT(*) counts every row exactly once regardless of missing attributes.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/815003",
+    "hint": "COUNT(*) counts every row exactly once regardless of missing attributes."
+  },
+  {
+    "file": "11.sql",
+    "title": "Q11 · Count distinct methods",
+    "question": "How many different drug methods are recorded in the Drug table? Call the column 'no_of_methods'",
+    "topic": "count",
+    "sql": "SELECT COUNT(DISTINCT DrugMethod) AS no_of_methods\nFROM Drug;",
+    "why": "DISTINCT inside COUNT counts each known method once. AS gives the result its required heading.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/815004",
+    "hint": "DISTINCT inside COUNT counts each known method once."
+  },
+  {
+    "file": "12.sql",
+    "title": "Q12 · Cheapest oral drug",
+    "question": "Give the price of the cheapest Drug with the method of “Oral use with water”.",
+    "topic": "total",
+    "sql": "SELECT MIN(DrugPrice) FROM Drug\nWHERE DrugMethod = 'Oral use with water';",
+    "why": "Restrict the inputs to the requested method before finding the smallest price.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/815005",
+    "hint": "Restrict the inputs to the requested method before finding the smallest price."
+  },
+  {
+    "file": "13.sql",
+    "title": "Q13 · Combined prices",
+    "question": "Give the total price for Panadol and Aspirin Drugs.",
+    "topic": "member",
+    "sql": "SELECT SUM(DrugPrice) FROM Drug\nWHERE DrugName IN ('Panadol', 'Aspirin');",
+    "why": "A single drug can match either name. SUM then combines both matching prices into one row.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/815006",
+    "hint": "A single drug can match either name."
+  },
+  {
+    "file": "14.sql",
+    "title": "Q14 · Mean by method",
+    "question": "Calculate the average price of drugs for each drug method. Include DrugMethod and the average price (called avgPrice ) in the output, and sort the results first by DrugMethod , then by average price (called avgPrice )",
+    "topic": "group",
+    "sql": "SELECT DrugMethod, AVG(DrugPrice) AS avgPrice\nFROM Drug GROUP BY DrugMethod\nORDER BY DrugMethod, avgPrice;",
+    "why": "Each method forms one group. AVG uses only the prices inside the current group.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/815007",
+    "hint": "Each method forms one group."
+  },
+  {
+    "file": "15.sql",
+    "title": "Q15 · Methods with multiple drugs",
+    "question": "Calculate the average price of drugs for each drug method. Exclude any drug methods that has only one drug. Include DrugMethod and the average price (called avgPrice ) in the output, and sort the results first by DrugMethod , then by average price (called avgPrice )",
+    "topic": "having",
+    "sql": "SELECT DrugMethod, AVG(DrugPrice) AS avgPrice\nFROM Drug GROUP BY DrugMethod\nHAVING COUNT(*) > 1\nORDER BY DrugMethod, avgPrice;",
+    "why": "Only after grouping can you tell how many rows a method has. HAVING removes one-drug groups.",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/815008",
+    "hint": "Only after grouping can you tell how many rows a method has."
+  }
+]

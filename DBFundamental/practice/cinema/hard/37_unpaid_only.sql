@@ -1,0 +1,4 @@
+-- 37 · Bookings without sales
+-- Find screenings with at least one booking but no paid bookings. Return screening_id, movie_id and room. Sort by screening_id ascending.
+-- 
+-- Write one read-only SQL query below.

@@ -13,3 +13,10 @@
 -- Help: npm run hint -- 19    Solution: npm run answer -- 19
 --
 -- One SQL query below.
+
+SELECT DISTINCT drink_name
+FROM offers 
+UNION 
+SELECT DISTINCT drink_name
+FROM ratings 
+ORDER BY drink_name ASC

@@ -12,3 +12,7 @@
 -- Help: npm run hint -- 16    Solution: npm run answer -- 16
 --
 -- One SQL query below.
+
+SELECT drink_name
+FROM offers FULL JOIN ratings USING(drink_name)
+WHERE stars is NULL AND discount is NOT NULL;

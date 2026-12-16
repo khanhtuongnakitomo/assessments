@@ -15,3 +15,14 @@
 -- Help: npm run hint -- 40    Solution: npm run answer -- 40
 --
 -- One SQL query below.
+
+SELECT l1.product_id as first_id from lines l1
+INNER JOIN Lines l2 ON l1.product_id < l2.product_id 
+
+
+
+
+
+
+
+ORDER BY shared_orders DESC, first_id, second_id ASC

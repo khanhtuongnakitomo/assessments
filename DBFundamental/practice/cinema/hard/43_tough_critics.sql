@@ -1,0 +1,4 @@
+-- 43 · Tough critics
+-- Find reviews below the unrounded average rating for that movie, including the current review in the average. Keep only reviews by a member with a paid booking for that movie. Return movie_id, member_id and stars once per review. Sort by movie_id ascending, then member_id ascending.
+-- 
+-- Write one read-only SQL query below.

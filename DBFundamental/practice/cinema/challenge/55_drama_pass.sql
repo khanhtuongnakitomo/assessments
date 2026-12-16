@@ -1,0 +1,4 @@
+-- 55 · Drama completists
+-- Return member_id and member_name for members with paid seats for every Drama movie that has a screening. A single screening per movie is enough. Sort by member_id.
+-- 
+-- Write one read-only SQL query below.

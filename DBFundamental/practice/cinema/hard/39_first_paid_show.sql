@@ -1,0 +1,4 @@
+-- 39 · First paid show
+-- For each member with a paid booking, find their earliest paid screening by start time. If start times tie, choose the smaller screening ID. Return member_id, screening_id and starts_at once per member. Sort by member_id ascending.
+-- 
+-- Write one read-only SQL query below.

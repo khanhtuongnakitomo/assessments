@@ -1,0 +1,4 @@
+-- 02 · Science fiction night
+-- From movies, return movie_id, title and released for movies in the Sci-Fi genre. Sort by movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

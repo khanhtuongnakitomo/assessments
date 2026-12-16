@@ -14,3 +14,9 @@
 -- Help: npm run hint -- 21    Solution: npm run answer -- 21
 --
 -- One SQL query below.
+
+SELECT customer_id, customer_name, SUM(qty*unit_price) AS spent
+FROM customers JOIN orders USING(customer_id)
+  JOIN lines USING(order_id)
+GROUP BY customer_name
+ORDER BY customer_id;

@@ -1,0 +1,4 @@
+-- 30 · One contact list
+-- Use UNION to combine members who have a pending booking with members who have given a five-star review. Return member_id and member_name once per qualifying member, even if they appear on both lists. Sort by member_id ascending.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,4 @@
+-- 01 · Movie catalogue
+-- From movies, return movie_id and title in that order for every movie. Sort by movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

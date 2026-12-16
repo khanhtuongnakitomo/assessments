@@ -1,0 +1,4 @@
+-- 04 · Paid group bookings
+-- From bookings, return booking_id, screening_id and seats for paid bookings of at least 3 seats. Sort by booking_id ascending.
+-- 
+-- Write one read-only SQL query below.

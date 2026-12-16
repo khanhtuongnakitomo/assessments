@@ -1,0 +1,4 @@
+-- Playground
+-- Ungraded. Run any query here.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,4 @@
+-- 06 · Titles beginning with P
+-- From movies, return movie_id and title for titles beginning with uppercase P. Sort by movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

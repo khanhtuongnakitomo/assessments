@@ -1,0 +1,4 @@
+-- 51 · Three-show average
+-- For every screening return room, screening_id, sold and rolling_avg. Count paid seats, including zero for empty shows. Average the current and previous two screenings in that room, using fewer at the start. Round to 2 decimals. Use starts_at then screening_id for chronology and sort by room then screening_id.
+-- 
+-- Write one read-only SQL query below.

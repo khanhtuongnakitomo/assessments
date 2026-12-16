@@ -14,3 +14,7 @@
 -- Help: npm run hint -- 6    Solution: npm run answer -- 6
 --
 -- One SQL query below.
+
+SELECT product_name, ROUND(list_price*0.85,2) AS sale_price
+FROM products
+WHERE department = 'Home';

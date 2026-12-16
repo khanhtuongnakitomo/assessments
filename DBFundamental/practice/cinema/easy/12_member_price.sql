@@ -1,0 +1,4 @@
+-- 12 · Member ticket prices
+-- From screenings, return screening_id, price and member_price for every screening. Apply a 10% discount to price and round the result to two decimal places as member_price. Sort by screening_id ascending.
+-- 
+-- Write one read-only SQL query below.

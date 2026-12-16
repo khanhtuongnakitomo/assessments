@@ -1,0 +1,4 @@
+-- 27 · Room sales by status
+-- For every room with bookings, return room, paid_seats, pending_seats and cancelled_seats. Add seats separately for each booking status across all screenings in that room. Show zero if a status is absent. Sort by room ascending.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,4 @@
+-- 08 · Cities on the mailing list
+-- From members, return each known city once in a single column named city. Omit NULL values and sort by city ascending.
+-- 
+-- Write one read-only SQL query below.

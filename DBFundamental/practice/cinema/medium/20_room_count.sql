@@ -1,0 +1,4 @@
+-- 20 · On multiple screens
+-- Find movies scheduled in at least two different rooms. Return movie_id, title and room_count, counting each room once per movie. Sort by room_count descending, then movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

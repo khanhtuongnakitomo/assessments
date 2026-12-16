@@ -1,0 +1,4 @@
+-- 26 · Seats still available
+-- For every screening, return screening_id, capacity and seats_left. Subtract only paid seats from capacity. Include sold-out screenings and screenings with no paid seats. Sort by seats_left ascending, then screening_id ascending.
+-- 
+-- Write one read-only SQL query below.

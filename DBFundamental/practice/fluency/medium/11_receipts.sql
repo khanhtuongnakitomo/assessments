@@ -14,3 +14,8 @@
 -- Help: npm run hint -- 11    Solution: npm run answer -- 11
 --
 -- One SQL query below.
+
+SELECT order_id, customer_name
+FROM orders JOIN customers USING(customer_id)
+WHERE status = 'paid'
+ORDER BY order_id;

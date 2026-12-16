@@ -1,0 +1,4 @@
+-- 13 · Membership counts
+-- From members, return one row with member_count, known_city_count and city_count in that order. Count all members, members with a recorded city, and distinct recorded cities respectively.
+-- 
+-- Write one read-only SQL query below.

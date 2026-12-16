@@ -1,0 +1,17 @@
+{
+  "01.sql": "How many columns does the star return for a Drug row?",
+  "02.sql": "Compare two rows with the same price. Which name should appear first?",
+  "03.sql": "Look for one method used by several products. The output needs only one row for that method.",
+  "04.sql": "Check a drug priced exactly at 10 before choosing the comparison.",
+  "05.sql": "Test one row from each excluded dosage, then one from a third dosage.",
+  "06.sql": "A full street address includes more than the suburb. Try locating Sydney inside a longer string.",
+  "07.sql": "Circle the prices 10 and 20. Both are allowed.",
+  "08.sql": "Compare a name that ends in ine with a name that contains it in the middle.",
+  "09.sql": "Look for the missing phone cell in Patient. Decide whether that person belongs in the output.",
+  "10.sql": "You need a single number even when names repeat.",
+  "11.sql": "Compare the number of drug records with the number of distinct methods.",
+  "12.sql": "Identify the qualifying rows first. Which one has the smallest price?",
+  "13.sql": "Mark all rows matching either of the two names before adding their prices.",
+  "14.sql": "Each result row should stand for one method. Which column identifies it?",
+  "15.sql": "Start from the previous average calculation. When can you tell whether the method has just one drug?"
+}

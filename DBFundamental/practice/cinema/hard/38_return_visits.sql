@@ -1,0 +1,4 @@
+-- 38 · Return visits
+-- Find members who made paid bookings for at least two different screenings of the same movie. Return member_id, movie_id and show_count once per qualifying pair, where show_count counts distinct screenings. Sort by show_count descending, then member_id and movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

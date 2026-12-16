@@ -13,3 +13,5 @@
 -- Help: npm run hint -- 30    Solution: npm run answer -- 30
 --
 -- One SQL query below.
+
+S

@@ -1,0 +1,4 @@
+-- 07 · Missing home cities
+-- From members, return member_id and member_name for members whose city is NULL. Sort by member_id ascending.
+-- 
+-- Write one read-only SQL query below.

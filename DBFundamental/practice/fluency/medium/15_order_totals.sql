@@ -14,3 +14,10 @@
 -- Help: npm run hint -- 15    Solution: npm run answer -- 15
 --
 -- One SQL query below.
+
+SELECT order_id, SUM(qty*unit_price) AS amount
+FROM orders JOIN lines USING(order_id)
+WHERE status='paid'
+GROUP BY order_id
+HAVING SUM(qty*unit_price) >=20
+ORDER BY amount DESC, order_id ASC;

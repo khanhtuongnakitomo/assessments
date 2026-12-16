@@ -14,3 +14,8 @@
 -- Help: npm run hint -- 18    Solution: npm run answer -- 18
 --
 -- One SQL query below.
+
+SELECT product_id, product_name
+FROM products
+WHERE product_name != 'Mug' AND list_price = ANY ( 
+  SELECT list_price FROM products WHERE product_name = 'Mug' );

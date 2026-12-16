@@ -13,3 +13,7 @@
 -- Help: npm run hint -- 12    Solution: npm run answer -- 12
 --
 -- One SQL query below.
+
+SELECT drink_name,ingredient,amount
+FROM formula JOIN ingredients USING(ingredient)
+WHERE amount >=10 AND type = 'plant';

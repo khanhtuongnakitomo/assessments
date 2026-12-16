@@ -12,3 +12,7 @@
 -- Help: npm run hint -- 7    Solution: npm run answer -- 7
 --
 -- One SQL query below.
+
+SELECT DISTINCT country
+FROM drinks
+WHERE country != 'Italy' AND category = 'coffee';

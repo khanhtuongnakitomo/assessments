@@ -1,0 +1,4 @@
+-- 09 · Four priciest screenings
+-- From screenings, return screening_id and price for exactly four screenings. Sort by price descending, then screening_id ascending, and take the first four rows.
+-- 
+-- Write one read-only SQL query below.

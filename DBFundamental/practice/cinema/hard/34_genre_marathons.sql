@@ -1,0 +1,4 @@
+-- 34 · Genre marathons
+-- For each genre, find all movies tied for the longest runtime in that genre. Return genre, movie_id, title and minutes. Sort by genre ascending, then movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

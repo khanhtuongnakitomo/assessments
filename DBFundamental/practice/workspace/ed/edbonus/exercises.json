@@ -1,0 +1,132 @@
+[
+  {
+    "file": "01.sql",
+    "title": "Activity 7.1.1",
+    "question": "List all columns of table product_t.",
+    "sql": "SELECT * FROM product_t;",
+    "why": "The star selects every column.",
+    "topic": "pick",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "The star selects every column."
+  },
+  {
+    "file": "02.sql",
+    "title": "Activity 7.1.2",
+    "question": "List the product description, finish and standard price of every product.",
+    "sql": "SELECT productdescription, productfinish, productstandardprice FROM product_t;",
+    "why": "Select just the three requested columns.",
+    "topic": "pick",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "Select just the three requested columns."
+  },
+  {
+    "file": "03.sql",
+    "title": "Activity 7.1.3",
+    "question": "List the product description, finish and standard price of every product priced from $150 to $375 inclusive.",
+    "sql": "SELECT productdescription, productfinish, productstandardprice FROM product_t WHERE productstandardprice BETWEEN 150 AND 375;",
+    "why": "BETWEEN includes both endpoints.",
+    "topic": "range",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "BETWEEN includes both endpoints."
+  },
+  {
+    "file": "04.sql",
+    "title": "Activity 7.1.4",
+    "question": "List the product description, finish and standard price of every product priced from $150 to $375 inclusive. Show the most expensive product first.",
+    "sql": "SELECT productdescription, productfinish, productstandardprice FROM product_t WHERE productstandardprice BETWEEN 150 AND 375 ORDER BY productstandardprice DESC;",
+    "why": "DESC places the highest price first.",
+    "topic": "sort",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "DESC places the highest price first."
+  },
+  {
+    "file": "05.sql",
+    "title": "Activity 7.2.1",
+    "question": "Count (COUNT) how many products belong to each product line (GROUP BY).",
+    "sql": "SELECT productlineid, COUNT(*) AS product_count FROM product_t GROUP BY productlineid;",
+    "why": "GROUP BY forms one group per line; COUNT counts its rows.",
+    "topic": "group",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "GROUP BY forms one group per line; COUNT counts its rows."
+  },
+  {
+    "file": "06.sql",
+    "title": "Activity 7.2.2",
+    "question": "Count (COUNT) how many products belong to each product line (GROUP BY). Report only the lines that contain more than one product (HAVING).",
+    "sql": "SELECT productlineid, COUNT(*) AS product_count FROM product_t GROUP BY productlineid HAVING COUNT(*) > 1;",
+    "why": "HAVING filters groups after counting.",
+    "topic": "having",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "HAVING filters groups after counting."
+  },
+  {
+    "file": "07.sql",
+    "title": "Activity 7.2.3",
+    "question": "Count (COUNT) how many products belong to each product line (GROUP BY). Report only the lines that contain more than one product (HAVING). Order the result by product line number.",
+    "sql": "SELECT productlineid, COUNT(*) AS product_count FROM product_t GROUP BY productlineid HAVING COUNT(*) > 1 ORDER BY productlineid;",
+    "why": "ORDER BY sorts the retained groups by line number.",
+    "topic": "sort",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "ORDER BY sorts the retained groups by line number."
+  },
+  {
+    "file": "08.sql",
+    "title": "Activity 7.3.1",
+    "question": "For each product line, show the lowest price (MIN), the highest price (MAX), and the difference between the two.",
+    "sql": "SELECT productlineid, MIN(productstandardprice) AS lowest, MAX(productstandardprice) AS highest, MAX(productstandardprice) - MIN(productstandardprice) AS difference FROM product_t GROUP BY productlineid;",
+    "why": "MIN and MAX find each group’s endpoints; subtract them for the range.",
+    "topic": "group",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "MIN and MAX find each group’s endpoints; subtract them for the range."
+  },
+  {
+    "file": "09.sql",
+    "title": "Activity 7.3.2",
+    "question": "For each product line, show the lowest price (MIN), the highest price (MAX), and the difference between the two. Keep only the lines that contain more than one product, and put the largest difference first.",
+    "sql": "SELECT productlineid, MIN(productstandardprice) AS lowest, MAX(productstandardprice) AS highest, MAX(productstandardprice) - MIN(productstandardprice) AS difference FROM product_t GROUP BY productlineid HAVING COUNT(*) > 1 ORDER BY difference DESC;",
+    "why": "HAVING filters group sizes and DESC ranks the differences.",
+    "topic": "having",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "HAVING filters group sizes and DESC ranks the differences."
+  },
+  {
+    "file": "10.sql",
+    "title": "Activity 7.4.1",
+    "question": "For every product line, show the total standard price of its products (SUM).",
+    "sql": "SELECT productlineid, SUM(productstandardprice) AS total FROM product_t GROUP BY productlineid;",
+    "why": "SUM adds prices within each product line.",
+    "topic": "total",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "SUM adds prices within each product line."
+  },
+  {
+    "file": "11.sql",
+    "title": "Activity 7.4.2",
+    "question": "For every product line, show the total standard price of its products (SUM). Keep only the lines whose total is at least 400, with the largest total first (HAVING).",
+    "sql": "SELECT productlineid, SUM(productstandardprice) AS total FROM product_t GROUP BY productlineid HAVING SUM(productstandardprice) >= 400 ORDER BY total DESC;",
+    "why": "HAVING compares each group total, including exactly 400.",
+    "topic": "having",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "HAVING compares each group total, including exactly 400."
+  },
+  {
+    "file": "12.sql",
+    "title": "Activity 7.5.1",
+    "question": "For each product line, show how many products it holds (COUNT) and the average standard price of those products (AVERAGE), rounded to two decimals (ROUND(s,2)).",
+    "sql": "SELECT productlineid, COUNT(*) AS product_count, ROUND(AVG(productstandardprice), 2) AS average_price FROM product_t GROUP BY productlineid;",
+    "why": "AVG computes the mean and ROUND formats it to two decimal places.",
+    "topic": "group",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "AVG computes the mean and ROUND formats it to two decimal places."
+  },
+  {
+    "file": "13.sql",
+    "title": "Activity 7.5.2",
+    "question": "For each product line, show how many products it holds (COUNT) and the average standard price of those products (AVERAGE), rounded to two decimals (ROUND(s,2)). Keep only the lines whose average is at least 200, highest average first.",
+    "sql": "SELECT productlineid, COUNT(*) AS product_count, ROUND(AVG(productstandardprice), 2) AS average_price FROM product_t GROUP BY productlineid HAVING AVG(productstandardprice) >= 200 ORDER BY AVG(productstandardprice) DESC;",
+    "why": "Filter and sort using the unrounded average so rounding does not change eligibility.",
+    "topic": "having",
+    "source": "https://edstem.org/au/courses/41206/lessons/118691/slides/840487",
+    "hint": "Filter and sort using the unrounded average so rounding does not change eligibility."
+  }
+]

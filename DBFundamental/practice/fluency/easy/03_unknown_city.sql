@@ -13,3 +13,7 @@
 -- Help: npm run hint -- 3    Solution: npm run answer -- 3
 --
 -- One SQL query below.
+
+SELECT customer_id, customer_name
+FROM customers
+WHERE city is NULL;

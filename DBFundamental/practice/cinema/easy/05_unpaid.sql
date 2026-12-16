@@ -1,0 +1,4 @@
+-- 05 · Pending or cancelled
+-- From bookings, return booking_id and status for bookings with status pending or cancelled. Sort by booking_id ascending.
+-- 
+-- Write one read-only SQL query below.

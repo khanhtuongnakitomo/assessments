@@ -1,0 +1,4 @@
+-- 10 · January sign-ups
+-- From members, return member_id, member_name and joined_on for members who joined from 1 to 31 January 2026 inclusive. Sort by joined_on ascending, then member_id ascending.
+-- 
+-- Write one read-only SQL query below.

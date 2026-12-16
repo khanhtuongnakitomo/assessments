@@ -14,3 +14,9 @@
 -- Help: npm run hint -- 17    Solution: npm run answer -- 17
 --
 -- One SQL query below.
+
+SELECT order_id
+FROM orders JOIN lines USING(order_id) JOIN products USING (product_id)
+WHERE status = 'paid'
+GROUP BY order_id
+HAVING COUNT(DISTINCT department) >= 2;

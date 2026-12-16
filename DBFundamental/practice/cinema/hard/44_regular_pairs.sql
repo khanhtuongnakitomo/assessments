@@ -1,0 +1,4 @@
+-- 44 · Regular pairs
+-- Find pairs of members who both made paid bookings for at least two of the same screenings. Return first_id, second_id and shared_shows, with the smaller member ID first. Count each shared screening once per pair. Sort by shared_shows descending, then first_id and second_id ascending.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,4 @@
+-- 47 · Feature lengths
+-- Return genre, movie_id, minutes, length_rank for all movies. Within each genre rank distinct running times from longest to shortest with no gaps. Sort by genre, length_rank, movie_id.
+-- 
+-- Write one read-only SQL query below.

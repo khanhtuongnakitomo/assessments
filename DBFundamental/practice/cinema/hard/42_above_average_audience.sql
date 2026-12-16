@@ -1,0 +1,4 @@
+-- 42 · Above-average audiences
+-- Count distinct paying members per screening, including zero for screenings without a paid booking. Keep only screenings whose count is above the unrounded average across all screenings. Return screening_id and buyer_count. Sort by buyer_count descending, then screening_id ascending.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,4 @@
+-- 28 · Preview invitations
+-- Pair every member who joined in January 2026 with every movie released in 2025, regardless of bookings or screenings. Return member_id, member_name, movie_id and title. Sort by member_id ascending, then movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

@@ -1,0 +1,4 @@
+-- 31 · Longer than every comedy
+-- Use ALL to find non-comedy movies longer than every comedy. Return movie_id, title and minutes. Sort by minutes descending, then movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

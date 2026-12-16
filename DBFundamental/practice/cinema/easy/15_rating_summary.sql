@@ -1,0 +1,4 @@
+-- 15 · Average rating per movie
+-- From reviews, return movie_id, review_count and avg_stars for each movie with at least one review. Count its reviews and round its average stars to two decimal places. Sort by avg_stars descending, then movie_id ascending.
+-- 
+-- Write one read-only SQL query below.

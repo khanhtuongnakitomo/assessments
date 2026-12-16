@@ -13,3 +13,8 @@
 -- Help: npm run hint -- 5    Solution: npm run answer -- 5
 --
 -- One SQL query below.
+
+SELECT drink_name,amount
+FROM formula
+WHERE ingredient = 'milk' AND amount >= 80
+ORDER BY amount DESC, drink_name;

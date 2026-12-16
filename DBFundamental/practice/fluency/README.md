@@ -1,4 +1,4 @@
-# SQL fluency · 40 mixed questions
+   # SQL fluency · 40 mixed questions
 
 [Open the VS Code workspace](SQL-Fluency.code-workspace) · [Playground](00_playground.sql) · [Start with Q01](easy/01_p_names.sql) · [Index](#question-index)
 

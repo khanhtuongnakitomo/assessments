@@ -13,3 +13,10 @@
 -- Help: npm run hint -- 4    Solution: npm run answer -- 4
 --
 -- One SQL query below.
+
+SELECT order_id
+FROM orders
+WHERE status = 'paid'
+  AND ordered_on >= DATE '2026-01-01'
+  AND ordered_on < DATE '2026-02-01'
+ORDER BY order_id;

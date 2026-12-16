@@ -14,3 +14,8 @@
 -- Help: npm run hint -- 1    Solution: npm run answer -- 1
 --
 -- One SQL query below.
+
+SELECT product_name,list_price
+FROM products
+WHERE product_name LIKE 'P%'
+ORDER BY product_name, list_price;

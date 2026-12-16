@@ -1,0 +1,14 @@
+{
+  "01.sql": "Find the name columns in Staff and the position in Nurse. The shared ID has different labels.",
+  "02.sql": "Draw the shortest path from StaState to WardNo. You already have the nurse ID in NurseWard.",
+  "03.sql": "Find the staff member first. Which table maps that ID to a ward number?",
+  "04.sql": "The same ward could have several night shifts. Decide how often its name should appear.",
+  "05.sql": "Imagine one row fixed at S632 while a second copy scans candidates.",
+  "06.sql": "First find the salary of S632. Would someone with exactly that salary qualify?",
+  "07.sql": "Check which two tables supply the final three columns and which third table connects them.",
+  "08.sql": "Identify both reference salaries before making any comparison. Neither boundary is allowed.",
+  "09.sql": "Find a ward with no allocations. Which side must survive the join?",
+  "10.sql": "Which staff member has no row at all in NurseWard?",
+  "11.sql": "The list comes from 2014, while the capacity must come from today.",
+  "12.sql": "Keep the historical list intact until you can see where the current key is missing."
+}

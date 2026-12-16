@@ -4,7 +4,8 @@ Private coursework, submissions and test preparation. Keep the assessment briefs
 
 | Subject | Start here | Files |
 | --- | --- | --- |
-| Database Fundamentals · Mixed SQL | [40 questions across four levels](DBFundamental/practice/fluency/README.md) | [VS Code workspace](DBFundamental/practice/fluency/SQL-Fluency.code-workspace) · [Guided labs](DBFundamental/practice/MASTERY.md) |
+| Database Fundamentals · SQL Workspace | [237 questions, four difficulty levels and highlighted ERDs](DBFundamental/practice/workspace/README.md) | [Start SQL Workspace.cmd](Start%20SQL%20Workspace.cmd) |
+| Database Fundamentals · SQL fluency lab | [40 exercises in VS Code](DBFundamental/practice/fluency/README.md) | [VS Code workspace](DBFundamental/practice/fluency/SQL-Fluency.code-workspace) · [Guided labs](DBFundamental/practice/MASTERY.md) |
 | Programming · Interview Coach | [Java practice app](Programming/InterviewCoach/) | [Windows launcher](Programming/InterviewCoach/Start%20Java%20Coach.cmd) |
 | Data Analytics · Assignment 3 | [Notebook](DataAnalytics/Assignment3/ida_a3_26226403.ipynb) · [Report](DataAnalytics/Assignment3/report/ida_a3_26226403.pdf) | [Final predictions](DataAnalytics/Assignment3/submission/final/) · [Reproduction instructions](DataAnalytics/Assignment3/INSTRUCTIONS.md#3-running-the-final-notebook) |
 | Programming · In-class test | [Candidates project](Programming/Assessment2/scaffold/) · [Test paper](Programming/Assessment2/inclass-test.pdf) | [Submission](Programming/Assessment2/submission.zip) · [Interview questions](Programming/Practice/Assessment2-interview-questions.md) |
@@ -14,7 +15,9 @@ Private coursework, submissions and test preparation. Keep the assessment briefs
 
 ## Running the exercises on Windows
 
-Start in the repository root in PowerShell.
+**SQL Workspace.** Double-click [Start SQL Workspace.cmd](Start%20SQL%20Workspace.cmd) in this folder. The first run needs Node.js and npm to install dependencies. Open [Mixed practice](http://localhost:4320/?mix=all) or choose **Lessons** for a particular week. The browser workspace runs PostgreSQL locally with PGlite.
+
+For the other exercises, start in the repository root in PowerShell.
 
 **Java.** Use JDK 17 or newer. Candidates needs a JDK with JavaFX, such as Liberica Full. QuestionBank Part B includes its JavaFX libraries for Windows. Run each command from its own folder as shown below.
 
@@ -25,7 +28,7 @@ Start in the repository root in PowerShell.
 | `Programming\Specification-task\Part B` | `.\run.cmd` |
 | `Programming\Practice` | `.\run.cmd 1` for lesson 1 or `.\run.cmd 1 answer` for its solution |
 
-**SQL.** With Python and PostgreSQL installed, list the questions, edit an answer in `answers`, then check it against the local practice database.
+**Separate SQL test checker.** With Python and PostgreSQL installed, list the questions, edit an answer in `answers`, then check it against the local practice database.
 
 ```powershell
 Set-Location .\DBFundamental\practice

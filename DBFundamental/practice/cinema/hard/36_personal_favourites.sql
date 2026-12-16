@@ -1,0 +1,4 @@
+-- 36 · Personal favourites
+-- Find reviews whose star rating is strictly higher than that member’s average rating for their other movies. Exclude reviewers with no other reviews. Return member_id, movie_id and stars. Sort by member_id, then movie_id, both ascending.
+-- 
+-- Write one read-only SQL query below.
