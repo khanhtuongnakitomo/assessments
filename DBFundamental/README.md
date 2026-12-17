@@ -1,6 +1,6 @@
 # 31271 Database Fundamentals
 
-Double-click [Start SQL Workspace.cmd](../Start%20SQL%20Workspace.cmd) in the assessments folder. The [SQL Workspace](practice/workspace/README.md) contains 237 graded questions from 11 sets, including Ed weeks 7–10 and the product activities.
+Double-click [Start SQL Workspace.cmd](../Start%20SQL%20Workspace.cmd) in the assessments folder. The [SQL Workspace](practice/workspace/README.md) contains 300 graded questions in 15 mixed packs of 20. Each pack progresses from Easy to Exam. Shuffle unsolved skips passed questions and keeps drafts and marks.
 
 Choose [Mixed practice](http://localhost:4320/?mix=all) to practise without topic labels, or open **Lessons** for a specific set. Each question has an ERD image with the relevant tables outlined in red. Click the image to enlarge it. **Data** and **Expected** show the sample rows and target result beside the editor. **Thinking process** explains the approach and **Solution** shows a worked query.
 

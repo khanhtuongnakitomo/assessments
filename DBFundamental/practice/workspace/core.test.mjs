@@ -3,18 +3,19 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import * as core from './core.mjs'
+import {joinGuide, oralSteps} from './public/practice.js'
 import './prepare.mjs'
 
 after(() => core.closeAll())
 
 test('every set loads with numbered questions', () => {
-  assert.equal(core.SETS.length, 11)
+  assert.equal(core.SETS.length, 13)
   for (const [id, count] of Object.entries({ed07: 15, ed08: 12, ed09: 11, ed10: 6, edbonus: 13})) {
     const questions = core.findSet(id).questions.slice(1)
     assert.equal(questions.length, count)
     assert.ok(questions.every(q => q.source && q.topic && q.uses.length))
   }
-  assert.equal(core.SETS.reduce((total,s) => total + s.questions.length - 1, 0), 237)
+  assert.equal(core.SETS.reduce((total,s) => total + s.questions.length - 1, 0), 300)
   const fluency = core.findSet('fluency')
   assert.equal(fluency.questions.length, 41)
   const cinema = core.findSet('cinema')
@@ -35,6 +36,24 @@ test('every graded question has two distinct hints, an explained solution and re
     assert.ok(q.uses.length, key)
   }
   assert.deepEqual(core.findQuestion(core.findSet('fluency'), 1).uses, ['products'])
+})
+
+test('Vietnamese join guides cover every join exercise, including nested joins', () => {
+  for (const set of core.SETS) for (const q of set.questions) {
+    const guide = joinGuide(set.id, q.id)
+    const sql = [q.sql, q.alternate].join(' ')
+    const key = set.id + '/' + q.file
+    assert.equal(Boolean(guide), /\bJOIN\b/i.test(sql), key)
+    if (!guide) continue
+    for (const part of [guide.background, guide.explanation, guide.check]) {
+      assert.match(part, /[^\x00-\x7F]/, key)
+    }
+    if (guide.goal.includes('USING')) assert.match(sql, /\bUSING\b/i, key)
+  }
+})
+
+test('a trailing Windows newline preserves the original LF body', () => {
+  assert.equal(core.joinFile(core.splitFile('-- Test\nSELECT 1\nFROM products;\r\n')), '-- Test\nSELECT 1\nFROM products;\n')
 })
 
 test('splitting and joining leaves every file unchanged', () => {
@@ -70,6 +89,22 @@ test('Ed solutions can be marked individually or as a pair', async () => {
     assert.match(bad.message, /Query 2/)
   }
   assert.equal(pairs, 5)
+})
+
+test('Week 10 walkthrough builds the oral drug list before adding unmatched charts', async () => {
+  const set = core.findSet('ed10')
+  for (const dataset of [0, 1]) {
+    const rows = async sql => (await core.run(set, sql, dataset)).rows
+    const drugs = await rows(oralSteps[1][2])
+    const prescribed = await rows(oralSteps[2][2])
+    assert.deepEqual(prescribed, await rows(core.findQuestion(set, 1).sql))
+    assert.deepEqual([...new Set(prescribed.map(row => row[0]))], drugs.map(row => row[0]))
+    assert.ok(prescribed.some(row => row[0] === 'D09' && row[3] === null))
+    assert.ok(!prescribed.some(row => row[3] === 'C03'))
+    const all = await rows(core.findQuestion(set, 2).sql)
+    assert.ok(all.some(row => row[1] === 'C01' && row[2] === 'D16'))
+    if (dataset) assert.deepEqual(all.filter(row => row[1] === 'C06'), [['P07', 'C06', null, null, null]])
+  }
 })
 
 test('Week 10 preserves unmatched charts and medicines and counts separate charts', async () => {

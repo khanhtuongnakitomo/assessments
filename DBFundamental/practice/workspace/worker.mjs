@@ -22,6 +22,6 @@ parentPort.on('message', async ({id, dataset, sql}) => {
     })
     parentPort.postMessage({id, names: result.fields.map(f => f.name), rows: result.rows})
   } catch (e) {
-    parentPort.postMessage({id, error: {message: String(e.message || e), hint: e.hint || '', position: e.position || 0}})
+    parentPort.postMessage({id, error: {code: e.code, message: String(e.message || e), hint: e.hint || '', position: e.position || 0}})
   }
 })

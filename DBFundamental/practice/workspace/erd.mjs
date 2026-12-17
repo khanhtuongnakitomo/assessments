@@ -1,7 +1,7 @@
 // Each image belongs to a database and a set of tables, independent of deck order.
 const database = {
   ed07: 'hospital', ed08: 'hospital', ed09: 'hospital', ed10: 'hospital',
-  edbonus: 'pvfc', lecture07: 'menu', lecture08: 'cafe', lecture09: 'cafe',
+  edfurniture: 'pvfc', edclass: 'classroom', edbonus: 'pvfc', lecture07: 'menu', lecture08: 'cafe', lecture09: 'cafe',
   lecture10: 'cafe', fluency: 'fluency', cinema: 'cinema',
 }
 

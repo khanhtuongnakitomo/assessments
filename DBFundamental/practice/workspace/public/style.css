@@ -516,3 +516,23 @@ dd { font-family: var(--mono); text-align: right; }
   #lesson-content[data-view="help"] > .strip { display: flex; }
   #lesson-content:not([data-view="task"]) #feedback { display: none; }
 }
+
+#review { width: min(740px, 95vw); }
+#review-content { max-height: 76dvh; overflow: auto; padding: 18px 22px; font-size: 14px; }
+#review-content h3 { font-size: 16px; margin: 18px 0 6px; }
+#review-content p { color: var(--soft); margin-bottom: 10px; }
+.review-actions, .review-columns { display: flex; flex-wrap: wrap; gap: 10px; }
+.review-actions button { background: var(--active); color: var(--accent); padding: 9px 12px; border-radius: 6px; font-weight: 600; }
+.review-actions button:first-child { background: var(--accent); color: var(--bg); }
+.review-topics button, .review-counts div { display: flex; width: 100%; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.review-topics button { color: var(--accent); }
+.review-topics button:hover, .review-actions button:hover { text-decoration: underline; }
+.review-counts { flex: 1 1 240px; }
+.review-counts:first-child b { color: var(--fail); }
+#review-content .dialog-head { margin: 20px 0 8px; }
+#review-content .dialog-head h3 { margin: 0; }
+#review-content select { color: var(--accent); background: var(--bg); padding: 5px 10px; }
+.review-events summary { cursor: pointer; padding: 8px 0; }
+.review-events details { border-bottom: 1px solid var(--line); }
+#crumb { max-width: calc(100% - 820px); }
+@media(max-width: 860px) { #crumb { max-width: calc(100% - 580px); } }

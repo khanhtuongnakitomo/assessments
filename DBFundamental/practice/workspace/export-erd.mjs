@@ -12,6 +12,10 @@ const cafe = [[null,'ratings'], ['offers','drinks','formula','ingredients'], [nu
 const layouts = {
   menu: [['drinks','specials'], [null,'coffee_menu']],
   hospital: [['staff','nurse','nurseward','ward','ward2014'], [null,'drug','prescribeddrug','patmchart','patient']],
+  classroom: [
+    ['customer_t','order_t','orderline_t','product_t'],
+    ['department_t','employee_t','order_line_t','productline_t'],
+  ],
   pvfc: [
     ['customer_t','order_t','orderline_t','product_t'],
     ['vendor_t','supplies_t','rawmaterial_t','productline_t'],

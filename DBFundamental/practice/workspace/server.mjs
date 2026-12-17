@@ -7,23 +7,39 @@ import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import * as core from './core.mjs'
 import './prepare.mjs'
+import {attemptLog} from './attempts.mjs'
 import {imageName} from './erd.mjs'
 
 const here = fileURLToPath(new URL('.', import.meta.url))
 const PORT = Number(process.env.PORT) || 4320
 const HOST = '127.0.0.1'
 
-const progressFile = resolve(here, 'progress.json')
-const edProgressFile = resolve(here, 'ed', 'progress.json')
+const dataDir = process.env.SQLWS_DATA_DIR || here
+const progressFile = resolve(dataDir, 'progress.json')
+const edProgressFile = resolve(dataDir, 'ed', 'progress.json')
 const readProgress = file => existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
 const progress = {...readProgress(progressFile), ...readProgress(edProgressFile)}
-function record(set, q, passed) {
+const log = attemptLog(resolve(dataDir, 'attempts.jsonl'), progress)
+function trace(set, q, kind, sql, result = {}, data = {}) {
+  const bad = result.results?.find(r => !r.ok)
+  const at = new Date().toISOString()
+  log.append({key: set.id + ':' + q.id, kind, at, sql,
+    pass: result.passed, message: result.error?.message ?? result.message,
+    error: result.error, dataset: bad?.dataset ?? result.dataset ?? (kind === 'Run' ? (data.dataset ? 'B' : 'A') : undefined),
+    rows: bad?.actual.rows.length ?? result.rows?.length, expected: bad?.expected.rows.length,
+    selection: data.selection === true || undefined})
+  return at
+}
+function record(set, q, sql, result) {
+  const passed = result.passed
+  const at = trace(set, q, 'Mark', sql, result)
   const file = set.id.startsWith('ed') ? edProgressFile : progressFile
   const saved = readProgress(file)
   const book = saved[set.id] ??= {}
-  book[q.id] = {passed: passed || !!book[q.id]?.passed, last: passed ? 'pass' : 'fail', at: new Date().toISOString()}
+  book[q.id] = {passed: passed || !!book[q.id]?.passed, last: passed ? 'pass' : 'fail', at}
   writeFileSync(file, JSON.stringify(saved, null, 2))
   progress[set.id] = book
+  return at
 }
 
 const statics = {
@@ -66,6 +82,18 @@ function lab(set, args) {
 }
 
 const api = {
+  'GET /api/attempts': () => log.read(),
+  'POST /api/attempts': ({data}) => {
+    const {key, kind, at, sql, id} = data
+    if (!['Draft', 'Run', 'Mark'].includes(kind) || typeof sql !== 'string' ||
+        typeof id !== 'string' || !Number.isFinite(Date.parse(at)) || typeof key !== 'string') {
+      throw new core.UserError('Invalid history entry.')
+    }
+    const [set, q] = key.split(':')
+    core.findQuestion(core.findSet(set), q)
+    log.import(data)
+    return {saved: true}
+  },
   'GET /api/sets': () => core.SETS.map(set => ({
     id: set.id, name: set.name, dir: set.dir, rounds: set.rounds ?? null,
     levels: [...new Set(set.questions.map(q => q.level).filter(Boolean))],
@@ -78,10 +106,15 @@ const api = {
   })),
   'GET /api/answer-file': ({set, q}) => core.readAnswer(set, q),
   'PUT /api/answer-file': async ({set, q, data}) => core.writeAnswer(set, q, data.body),
-  'POST /api/run': ({set, data}) => core.run(set, String(data.sql ?? ''), data.dataset),
+  'POST /api/run': async ({set, q, data}) => {
+    const sql = String(data.sql ?? '')
+    const result = await core.run(set, sql, data.dataset)
+    if (q && !data.sample) result.logged = trace(set, q, 'Run', sql, result, data)
+    return result
+  },
   'POST /api/mark': async ({set, q, data}) => {
     const result = await core.mark(set, q, String(data.sql ?? ''))
-    if (!result.blank) record(set, q, result.passed)
+    if (!result.blank) result.logged = record(set, q, String(data.sql), result)
     return result
   },
   'GET /api/hint': ({q}) => ({clue: q.clue, hint: q.hint ?? 'No hint for the playground.'}),
@@ -122,7 +155,7 @@ const server = createServer(async (req, res) => {
     const qid = params.id ?? data.id
     const q = set && qid !== undefined ? core.findQuestion(set, qid) : null
     if (/answer-file|mark|hint|solution|expected/.test(url.pathname) && !q) throw new core.UserError('Pick a question.')
-    if (url.pathname !== '/api/sets' && !set) throw new core.UserError('Pick a practice set.')
+    if (!['/api/sets', '/api/attempts'].includes(url.pathname) && !set) throw new core.UserError('Pick a practice set.')
     send(200, 'application/json', JSON.stringify(await handler({set, q, data, params})))
   } catch (e) {
     send(e.status ?? 500, 'application/json', JSON.stringify({error: e.message}))

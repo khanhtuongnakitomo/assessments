@@ -1,14 +1,14 @@
 # SQL Workspace
 
-Double-click [Start SQL Workspace.cmd](../../../Start%20SQL%20Workspace.cmd) in the assessments folder, then open [Mixed practice](http://localhost:4320/?mix=all). The workspace has **237 graded questions** and 11 ungraded playgrounds.
+Double-click [Start SQL Workspace.cmd](../../../Start%20SQL%20Workspace.cmd) in the assessments folder, then open [Mixed practice](http://localhost:4320/?mix=all). The workspace has **300 graded questions in 15 packs of 20**.
 
 ## Mixed practice
 
-Choose [All levels](http://localhost:4320/?mix=all), [Easy (65)](http://localhost:4320/?mix=easy), [Medium (86)](http://localhost:4320/?mix=medium), [Hard (55)](http://localhost:4320/?mix=hard) or [Exam (31)](http://localhost:4320/?mix=exam). Titles hide the lesson topic so you can decide which SQL technique fits. Exam is a difficulty level. Timed practice is available separately in the original lessons.
+Choose a pack from the top bar. In a fresh lap, questions 1–5 are Easy, 6–12 Medium, 13–17 Hard and 18–20 Exam. The difficulty describes the question, with no timer. The sidebar shows all 20 questions, your pack score and your overall score. **Next** moves from question 20 to the next pack. Switching packs opens the first unpassed question. Reloading resumes the current question.
 
-**Next** works through a shuffled list and starts a fresh lap after the final question. Each level remembers its position and current-lap drafts in this browser on this computer. New laps start with blank editors. **Mark** also records the result in the original lesson’s pass history.
+**Shuffle unsolved** skips questions passed in mixed practice or lessons. Failed and unfinished questions stay in the pool. The remaining questions form packs of up to 20, sorted by difficulty within each pack. When all questions are solved, the current pack stays open for review. Drafts and marks stay with their questions in this browser. After the last pack, **Next** asks before starting a fresh lap with blank editors. Original numbered files and lesson history remain separate.
 
-The 11 sets include 80 lecture exercises, 40 SQL fluency questions, 60 cinema questions and 57 Ed questions and activities. Choose **Lessons** for the original prompts and numbered SQL files.
+The bank combines 80 lecture exercises, 40 fluency drills, 60 cinema questions, 57 Ed questions and activities, 60 adaptations from [the SQL practice bank](../exercises.py) and three extra furniture challenges. **Lessons** still opens the original labs.
 
 ## Ed practice
 
@@ -37,14 +37,20 @@ node server.mjs
 
 ## Work through a question
 
-1. Open **Lessons** to choose a set. **Slides** shows or hides the list. Use **Prev** and **Next** to move through the current selection.
+1. Choose a pack or open **Lessons** to access a specific lab. **Slides** shows or hides the list. Use **Prev** and **Next** to move through the current selection.
 2. Read the prompt and check the **ERD**. Open **Data** to inspect one table or **Expected** to see the target rows. The dataset selector changes the rows in both previews and the terminal. The diagram stays the same.
 3. Write a read-only query. Mixed practice saves drafts in the browser. Individual lessons save them in the numbered `.sql` files used by VS Code. **Run** executes selected text or your entire query on the current dataset.
 4. Open **Thinking process** for a short foundation lesson, task walkthrough and self-check. Hover over highlighted phrases for annotations. Examples use dataset A unless described as imaginary.
 5. **Mark** checks your whole answer against dataset A and then B. The first mismatch stops grading. Compare the expected and actual tables and look for highlighted rows. Check column names, column order, duplicates and any sorting requested. Equivalent output can pass even if the prompt asks you to use a particular technique.
 6. Use **Solution** to read one working query and its explanation. **Run solution** shows its rows without changing your draft, grade or submission history. Hide it and try writing the query again yourself.
 
-**Submissions** shows the last ten nonblank Mark attempts for this question in this browser tab. Closing the tab clears that history. Your files and pass history remain on disk. A green check records a previous pass, so mark again after editing.
+**Submissions** shows the current question’s timeline. **Review** opens the activity log across questions. Drafts are snapshots after about 700 ms of inactivity or when saved. Runs include selected SQL and manually entered terminal queries. Mark records each nonblank submission with its result. Running the worked solution is excluded. The app does not capture keystrokes or activity outside the workspace.
+
+**Retry Mistakes** includes questions with any recorded failed mark, even after a later pass. **Weakest Topics** ranks exercise topics by failed marks divided by marks. The counts include one known result per question from before tracking where available. Select a topic to practise its questions. **Personalized Pack** prioritizes missed questions, then unseen questions from those topics and other practice to fill 20 slots. Review drafts and position are separate. **Continue 300** returns to your saved main pack.
+
+Error categories describe grader feedback and database errors. Syntax patterns are estimates based on SQL text. A Run that executes successfully is ungraded. History stays local in the Git-ignored `attempts.jsonl` file, including SQL text and error messages. The browser queues unsynced events in IndexedDB until the updated server is available. Reload the same browser profile and address to sync. Older session entries are imported when available. Avoid entering sensitive values in practice queries.
+
+ A green check records a previous pass, so mark again after editing.
 
 ## Explore the data
 
@@ -85,5 +91,5 @@ SQL queries and dataset commands work in mixed practice. File-based lab commands
 - The lab's `exercises.json` files supply prompts and reference SQL. Files in `hints/` supply the introductory clues and additional coaching, keyed by exercise filename.
 - The server creates missing Ed answer templates at startup and preserves existing answers. Mixed drafts are stored in your browser and do not travel with this folder.
 - `progress.json` and `ed/progress.json` hold local pass history. Close the server window or use Ctrl+C in its terminal to stop a manually launched server.
-- [ERD images](public/erd/) include 59 highlighted variants and six unmarked database overviews. Questions with identical schemas and table selections share one image. Run `npm run export:erd` to regenerate the schema exports. Keep the two original PNGs identified in `export-erd.mjs` alongside them.
+- [ERD images](public/erd/) include 77 highlighted variants and seven unmarked database overviews. Questions with identical schemas and table selections share one image. Run `npm run export:erd` to regenerate the schema exports. Keep the two original PNGs identified in `export-erd.mjs` alongside them.
 - `npm test` checks the deck, ERD coverage, walkthroughs, answer-file handling, read-only execution and reference queries on both datasets.

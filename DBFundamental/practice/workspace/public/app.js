@@ -1,7 +1,7 @@
 import {createEditor} from './editor.js'
 import {createTerminal} from './terminal.js'
 
-import {$, el, icon, link, coach, rowCount, rowsTable, levels, makeBank, deckFor, reshuffle, record, renderAttempts, feedback, markOutput} from './practice.js'
+import {$, el, icon, link, coach, rowCount, rowsTable, levels, packSize, makeBank, deckFor, reshuffle, issue, analyse, reviewDeck, sqlBlock, feedback, markOutput} from './practice.js'
 
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem('sqlws.' + k)) ?? d } catch { return d } },
@@ -61,7 +61,12 @@ const terminal = createTerminal($('terminal'), {
   current: () => state.q,
   byFile: file => state.set?.questions.find(q => q.file === file),
   open: id => open(id), save, refresh, inExam: exam, inMix: () => !!state.mix, switchDataset,
-  sql: (sql, dataset) => api('POST', '/api/run', {set: state.set.id, sql, dataset}),
+  sql: async (sql, dataset, manual) => {
+    const {set, q} = state
+    const result = await api('POST', '/api/run', {set: set.id, id: manual ? q.id : undefined, sql, dataset})
+    if (manual && !result.logged) enqueue('Run', sql, result, {key: set.id + ':' + q.id, dataset: dataset ? 'B' : 'A'})
+    return result
+  },
   lab: args => api('POST', '/api/lab', {set: state.set.id, args}),
 })
 // Pane controls
@@ -160,6 +165,7 @@ async function save() {
   clearTimeout(saveTimer)
   if (saving) { await saving; return save() }
   if (!state.q || editor.value === state.saved) return true
+  enqueue('Draft', editor.value)
   if (state.mix) return saveDraft(editor.value)
   const body = editor.value, q = state.q
   saving = api('PUT', '/api/answer-file?' + qs({id: q.id}), {body})
@@ -185,6 +191,7 @@ window.addEventListener('focus', async () => {
 })
 window.addEventListener('beforeunload', () => {
   if (state.q && editor.value !== state.saved) {
+    enqueue('Draft', editor.value)
     if (state.mix) { saveDraft(editor.value); return }
     fetch('/api/answer-file?' + qs({id: state.q.id}), {method: 'PUT', keepalive: true, headers: {'Content-Type': 'application/json'}, body: JSON.stringify({body: editor.value})})
   }
@@ -204,9 +211,8 @@ function saveDraft(body) {
   renderList()
   return true
 }
-function beginMix(level) {
-  if (!Object.hasOwn(levels, level)) level = 'all'
-  return visit(deckFor(state.bank, level, store.get(deckKey(level))))
+function beginMix() {
+  return visit(deckFor(state.bank, store.get(deckKey('all'))))
 }
 function visit(mix) {
   const {set, q} = state.bank.get(mix.order[mix.index])
@@ -214,7 +220,11 @@ function visit(mix) {
 }
 function changeCard(index) {
   const mix = state.mix
-  if (index === mix.order.length) return visit(deckFor(state.bank, mix.level, mix, true))
+  if (index === mix.order.length) {
+    if (mix.level !== 'all') return beginMix()
+    if (confirm('Start a new lap with blank drafts and scores?')) return visit(deckFor(state.bank, mix, true))
+    return
+  }
   if (index >= 0 && index < mix.order.length) return visit({...mix, index})
 }
 function renderMix() {
@@ -224,26 +234,36 @@ function renderMix() {
   $('prev').onclick = () => changeCard(index - 1)
   $('next').disabled = false
   $('next').onclick = () => changeCard(index + 1)
-  $('next').title = index === order.length - 1 ? 'Start a fresh lap' : 'Next question'
-  $('reshuffle').disabled = index >= order.length - 1
-  $('lap').textContent = 'Lap ' + lap
-  $('position').textContent = (index + 1) + ' / ' + order.length
-  const count = order.filter(key => marks[key] === 'pass').length
-  $('score').textContent = count + ' / ' + order.length + ' passed'
-  $('progress').max = order.length
+  const review = mix.level !== 'all'
+  $('next').title = index === order.length - 1 ? (review ? 'Continue 300' : 'Start a fresh lap') : 'Next question'
+  $('reshuffle').hidden = review
+  $('continue-bank').hidden = !review
+  const pack = Math.floor(index / packSize)
+  const start = pack * packSize
+  const passed = keys => keys.filter(key => marks[key] === 'pass').length
+  const size = Math.min(packSize, order.length - start)
+  const count = passed(order.slice(start, start + size))
+  $('lap').textContent = passed(review ? order : [...state.bank.keys()]) + ' / ' + (review ? order.length : state.bank.size) + ' total'
+  $('position').textContent = (index - start + 1) + ' / ' + size
+  $('score').textContent = count + ' / ' + size + ' passed'
+  $('progress').max = size
   $('progress').value = count
+  const options = Array.from({length: Math.ceil(order.length / packSize)}, (_, i) => {
+    const keys = order.slice(i * packSize, (i + 1) * packSize)
+    return new Option('Pack ' + (i + 1) + ' · ' + passed(keys) + '/' + keys.length, i)
+  })
+  $('mix-level').replaceChildren(...options)
+  $('mix-level').value = pack
   const items = []
-  // A short window keeps nearby questions accessible even on the largest deck.
-  const start = Math.max(0, Math.min(index - 3, order.length - 12))
-  for (let i = start; i < Math.min(start + 12, order.length); i++) {
+  for (let i = start; i < start + size; i++) {
     const key = order[i], card = state.bank.get(key)
     const draft = store.get(draftKey(mix, card))
     const status = marks[key] === 'pass' ? 'Passed' : marks[key] === 'fail' ? 'Retry'
       : draft?.lap === lap && draft.body.trim() ? 'Written' : ''
     const indicator = {Passed: 'check-lg', Retry: 'arrow-repeat', Written: 'pencil'}[status]
-    const name = (i + 1) + '. ' + card.title
+    const name = (i - start + 1) + '. ' + card.title
     const button = el('button', {type: 'button', className: status.toLowerCase(), title: card.question},
-      el('span', {className: 'seq'}, String(i + 1).padStart(2, '0')), el('span', {}, card.title), indicator ? icon(indicator) : null)
+      el('span', {className: 'seq'}, String(i - start + 1).padStart(2, '0')), el('span', {}, card.title), indicator ? icon(indicator) : null)
     button.setAttribute('aria-label', name + (status ? ', ' + status : ''))
     if (index === i) button.setAttribute('aria-current', 'step')
     button.onclick = () => changeCard(i)
@@ -252,28 +272,37 @@ function renderMix() {
   $('list').replaceChildren(...items)
 }
 $('mix-mode').onclick = () => {
-  if (state.mix) $('lessons').click()
-  else beginMix(store.get('mixLevel', 'all'))
+  if (state.mix?.title) beginMix()
+  else if (state.mix) $('lessons').click()
+  else beginMix()
 }
 $('mix-level').onchange = () => {
-  const choice = $('mix-level').value
-  $('mix-level').value = state.mix.level
-  beginMix(choice)
+  const start = Number($('mix-level').value) * packSize
+  $('mix-level').value = Math.floor(state.mix.index / packSize)
+  const offset = state.mix.order.slice(start, start + packSize).findIndex(key => state.mix.marks[key] !== 'pass')
+  changeCard(start + Math.max(0, offset))
 }
-$('reshuffle').onclick = () => visit(reshuffle(state.mix))
-
+$('reshuffle').onclick = async () => {
+  const current = state.mix
+  await refresh()
+  if (state.mix !== current || state.loading || state.running) return
+  const next = reshuffle(state.bank, current)
+  if (next) return visit(next)
+  alert('All questions solved! Your current pack and drafts are still available for review.')
+}
 
 // Practice sets, slides and timed rounds
 async function loadSets() {
   state.sets = await api('GET', '/api/sets')
   state.bank = makeBank(state.sets)
   const params = new URLSearchParams(location.search)
-  $('mix-level').replaceChildren(...Object.entries(levels).map(([id, label]) => {
-    const size = [...state.bank.values()].filter(c => id === 'all' || c.level === id).length
-    return new Option(label + ' · ' + size, id)
-  }))
+  const review = params.get('mix')
+  if (['retry', 'personal', 'topic'].includes(review)) {
+    const saved = store.get(deckKey(review))
+    if (saved?.order?.[saved.index] && saved.order.every(key => state.bank.has(key))) return visit(saved)
+  }
   if (params.has('mix') || (!params.has('set') && !params.has('question') && !store.get('exam'))) {
-    return beginMix(params.get('mix') || store.get('mixLevel', 'all'))
+    return beginMix()
   }
   const last = params.get('set') || store.get('exam')?.set || store.get('set', 'fluency')
   const set = state.sets.find(s => s.id === last) ?? state.sets[0]
@@ -295,7 +324,7 @@ async function refresh() {
 $('lessons').onclick = $('library').onclick = $('choose-lesson').onclick = () => {
   const mixed = el('button', {className: state.mix ? 'chosen' : ''}, icon('shuffle'), 'Mixed practice',
     el('span', {className: 'grow'}), el('span', {className: 'muted'}, state.bank.size + ' questions'))
-  mixed.onclick = () => { $('sets').close(); beginMix(store.get('mixLevel', 'all')) }
+  mixed.onclick = () => { $('sets').close(); beginMix() }
   $('set-options').replaceChildren(mixed, ...state.sets.map(s => {
     const n = s.questions.filter(q => q.id && q.passed).length
     const button = el('button', {className: !state.mix && s === state.set ? 'chosen' : ''},
@@ -315,7 +344,7 @@ function useSet(set) {
 function configure(set, round) {
   const {mix, card} = state
   $('mix-mode').setAttribute('aria-pressed', String(!!mix))
-  $('mix-mode').title = mix ? 'Choose a lesson' : 'Mix questions from every lesson'
+  $('mix-mode').title = mix?.title ? 'Continue 300' : mix ? 'Choose a lesson' : 'Mix questions from every lesson'
   $('mix-filter').hidden = $('mix-tools').hidden = !mix
   $('position').textContent = ''
   $('difficulty').hidden = !card
@@ -324,9 +353,8 @@ function configure(set, round) {
     $('difficulty').dataset.level = card.level
   }
   if (mix) {
-    $('set-name').textContent = 'Mixed practice'
+    $('set-name').textContent = mix.title || 'Mixed practice'
     $('filter').hidden = $('round').parentElement.hidden = true
-    $('mix-level').value = mix.level
     startClock()
     return
   }
@@ -413,7 +441,7 @@ function historyView(on) {
   $('submissions').setAttribute('aria-pressed', String(on))
   $('lesson-content').hidden = on
   $('history').hidden = !on
-  if (on) renderAttempts(state.set, state.mix ? {...state.q, title: state.card.title} : state.q)
+  if (on) historyViewLog()
   lesson.scrollTop = 0
   if (drawer.matches) slides(false)
   if (on) $('history').scrollTop = 0
@@ -440,7 +468,6 @@ async function open(id, set = state.set, round = state.round, newRound = false, 
     Object.assign(state, {mix, card, set, q, round, saved: file.body})
     configure(set, round)
     if (mix) {
-      store.set('mixLevel', mix.level)
       store.set(deckKey(mix.level), mix)
       history.replaceState(null, '', '?mix=' + mix.level)
     } else {
@@ -454,7 +481,7 @@ async function open(id, set = state.set, round = state.round, newRound = false, 
     $('file').textContent = mix ? 'answer.sql' : q.file.split('/').at(-1)
     $('filepath').textContent = $('file').title = mix ? 'Mixed practice · Lap ' + mix.lap : set.dir + '/' + q.file
     $('title').textContent = mix ? card.title : q.title
-    $('crumb').textContent = mix ? 'Mixed practice · ' + (mix.index + 1) + ' of ' + mix.order.length : q.title
+    $('crumb').textContent = mix ? 'Pack ' + (Math.floor(mix.index / packSize) + 1) + ' · Question ' + (mix.index % packSize + 1) + ' of ' + Math.min(packSize, mix.order.length - mix.index + mix.index % packSize) : q.title
     document.title = $('title').textContent + ' · SQL Workspace'
     $('exam-note').hidden = !exam()
     $('feedback').hidden = true
@@ -654,7 +681,8 @@ function controls() {
   $('run').disabled = disabled
   $('mark').disabled = disabled || !state.q.id
   $('round').disabled = $('dataset').disabled = disabled
-  $('levels').disabled = $('mix-level').disabled = $('mix-mode').disabled = disabled
+  $('reshuffle').disabled = $('levels').disabled = $('mix-level').disabled = $('mix-mode').disabled = disabled
+  $('review-button').disabled = disabled || exam()
   $('submissions').disabled = state.loading || !state.q?.id || exam()
 }
 function emptyOutput() {
@@ -678,7 +706,9 @@ async function execute(mode, reference) {
   output(notice(grading ? 'Checking both datasets…' : 'Running query…'))
   try {
     if (!sample) await save()
-    const r = await api('POST', grading ? '/api/mark' : '/api/run', {set: set.id, id: q.id, sql, dataset: index})
+    const r = await api('POST', grading ? '/api/mark' : '/api/run', {set: set.id, id: q.id, sql, dataset: index, sample, selection: !!part})
+    if (!sample && !r.blank && !r.logged) enqueue(grading ? 'Mark' : 'Run', sql, r,
+      grading ? {} : {selection: !!part, dataset: index ? 'B' : 'A'})
     if (grading && !r.blank) {
       q.last = r.passed ? 'pass' : 'fail'
       q.passed ||= r.passed
@@ -687,7 +717,6 @@ async function execute(mode, reference) {
         if (state.mix.marks[key] !== 'pass') state.mix.marks[key] = q.last
         store.set(deckKey(state.mix.level), state.mix)
       }
-      record(set, q, sql, r)
       renderList()
     }
     if (state.q !== q || dataset() !== index) return
@@ -706,4 +735,178 @@ async function execute(mode, reference) {
 }
 $('run').onclick = () => execute('run')
 $('mark').onclick = () => execute('mark')
-loadSets().catch(e => output(trouble('Could not load the practice sets. ' + e.message)))
+
+
+// Queue drafts and work from tabs served by the previous version of the grader.
+// Acknowledged entries can safely be removed because the server deduplicates IDs.
+const pendingDB = new Promise((resolve, reject) => {
+  const req = indexedDB.open('sqlws-history', 1)
+  req.onupgradeneeded = () => req.result.createObjectStore('events', {keyPath: 'id'})
+  req.onsuccess = () => resolve(req.result)
+  req.onerror = () => reject(req.error)
+})
+async function pending(action, data) {
+  const db = await pendingDB
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('events', action === 'getAll' ? 'readonly' : 'readwrite')
+    const table = tx.objectStore('events')
+    const req = action === 'getAll' ? table.getAll() : table[action](data)
+    tx.oncomplete = () => resolve(req.result)
+    tx.onabort = () => reject(tx.error)
+  })
+}
+let onlineLog = false, flushing
+async function syncHistory() {
+  if (flushing) return flushing.then(syncHistory)
+  flushing = (async () => {
+    for (const row of await pending('getAll')) {
+      await api('POST', '/api/attempts', row)
+      await pending('delete', row.id)
+    }
+  })().finally(() => { flushing = null })
+  return flushing
+}
+function warning() {
+  $('trace-warning').hidden = false
+}
+function enqueue(kind, sql, r = {}, extra = {}) {
+  const bad = r.results?.find(t => !t.ok)
+  const row = {id: crypto.randomUUID(), at: new Date().toISOString(), kind, sql,
+    key: state.set.id + ':' + state.q.id, pass: r.passed, error: r.error,
+    message: r.error?.message ?? r.message, rows: bad?.actual.rows.length ?? r.rows?.length,
+    expected: bad?.expected.rows.length, dataset: bad?.dataset ?? r.dataset, ...extra}
+  pending('put', row).then(() => {
+    if (onlineLog) return syncHistory()
+  }).catch(warning)
+}
+async function readHistory() {
+  let rows
+  const local = await pending('getAll')
+  try {
+    rows = await api('GET', '/api/attempts')
+    onlineLog = true
+  } catch {
+    onlineLog = false
+    rows = []
+  }
+  const seen = new Set(rows.map(r => r.id))
+  rows.push(...local.filter(r => !seen.has(r.id)))
+
+  // Old tabs had a short session history. Include it when still available.
+  for (const {key, set, q} of state.bank.values()) {
+    let old
+    try { old = JSON.parse(sessionStorage.getItem('sqlws.attempts.' + set.id + '.' + q.id)) } catch {}
+    for (const entry of old ?? []) {
+      const at = new Date(entry.time).toISOString()
+      if (rows.some(r => r.key === key && r.kind === 'Mark' && !r.legacy &&
+        r.sql === entry.sql && Math.abs(Date.parse(r.at) - entry.time) < 2000)) continue
+      const row = {key, at, kind: 'Mark', id: key + '-' + entry.time,
+        sql: entry.sql, pass: entry.pass, message: entry.message}
+      rows.push(row)
+      await pending('put', row)
+    }
+  }
+  if (!onlineLog) {
+    const known = new Set(rows.filter(r => r.kind === 'Mark').map(r => r.key))
+    const prior = store.get('priorResults', {})
+    for (const {key, q} of state.bank.values()) if (q.last && !known.has(key)) prior[key] ??= q.last
+    store.set('priorResults', prior)
+    for (const [key, last] of Object.entries(prior)) {
+      rows.push({key, kind: 'Mark', legacy: true, pass: last === 'pass'})
+    }
+  } else if (rows.some(r => r.id && !seen.has(r.id))) syncHistory().catch(warning)
+  const detailed = rows.filter(r => !r.legacy && r.kind === 'Mark')
+  return rows.filter(r => !r.legacy || !detailed.some(d => d.key === r.key && d.pass === r.pass &&
+    Math.abs(Date.parse(d.at) - Date.parse(r.at)) < 2000))
+    .sort((a, b) => (Date.parse(a.at) || 0) - (Date.parse(b.at) || 0))
+}
+function eventItem(row, title) {
+  const problem = issue(row)
+  const label = row.legacy ? (row.pass ? 'Earlier pass' : 'Earlier failure')
+    : problem || (row.kind === 'Mark' ? 'Passed' : row.kind === 'Run' ? 'Executed' : 'Draft')
+  const stamp = row.at ? new Date(row.at).toLocaleString() : 'Time unavailable'
+  const line = row.error?.position && row.sql ? row.sql.slice(0, row.error.position - 1).split('\n').length : 0
+  return el('details', {}, el('summary', {},
+    el('b', {className: problem ? 'fail' : row.pass ? 'pass' : ''}, label),
+    ' · ' + (title ? title + ' · ' : '') + stamp),
+    el('p', {className: 'muted'}, [row.kind, row.selection && 'Selection', row.dataset && 'Dataset ' + row.dataset,
+      line && 'Line ' + line, row.error?.code, row.rows != null && row.rows + ' rows',
+      row.expected != null && row.expected + ' expected'].filter(Boolean).join(' · ')),
+    row.sql ? sqlBlock(row.sql) : el('p', {}, row.legacy ? 'Only the last result was saved.' : 'Editor cleared'),
+    row.message && el('p', {}, row.message), row.error?.hint && el('p', {}, row.error.hint))
+}
+async function historyViewLog() {
+  const {card} = state
+  await save()
+  $('attempts').replaceChildren(notice('Loading history…'))
+  try {
+    const rows = (await readHistory()).filter(r => r.key === card.key).reverse()
+    if (state.card !== card) return
+    $('attempts').replaceChildren(el('h1', {}, card.title),
+      link('Review all questions', showReview),
+      ...rows.map(r => eventItem(r)), ...(!rows.length ? [notice('No activity yet.')] : []))
+    const first = $('attempts').querySelector('details')
+    if (first) first.open = true
+  } catch (e) { $('attempts').replaceChildren(trouble(e.message)) }
+}
+
+async function showReview() {
+  if (exam() || state.running || state.loading) return
+  await save()
+  const dialog = $('review'), body = $('review-content')
+  dialog.showModal()
+  body.replaceChildren(notice('Reading your practice log…'))
+  try {
+    const rows = await readHistory()
+    const stats = analyse(state.bank, rows)
+    const start = (id, title, keys) => {
+      const deck = reviewDeck(state.bank, keys, id, title, store.get(deckKey(id)))
+      if (!deck.order.length) return
+      dialog.close()
+      visit(deck)
+    }
+    const mode = (id, title, keys) => el('button', {disabled: !keys.length,
+      onclick: () => start(id, title, keys)}, title + ' · ' + keys.length)
+    const listing = items => el('div', {className: 'review-counts'}, ...items.map(([name, n]) =>
+      el('div', {}, name, el('b', {}, String(n)))))
+    const log = el('div', {className: 'review-events'})
+    const filter = el('select', {'ariaLabel':'Activity filter'}, ...['Errors', 'Marks', 'Runs', 'Drafts', 'All activity'].map(x => new Option(x)))
+    const draw = () => {
+      const selected = rows.filter(r => [!!issue(r), r.kind === 'Mark', r.kind === 'Run', r.kind === 'Draft', true][filter.selectedIndex]).reverse()
+      let offset = 0
+      log.replaceChildren()
+      const more = link('Show more', () => {
+        more.remove()
+        for (const r of selected.slice(offset, offset + 30)) log.append(eventItem(r, state.bank.get(r.key)?.title ?? r.key))
+        offset += 30
+        if (offset < selected.length) log.append(more)
+      })
+      if (selected.length) more.click()
+      else log.append(notice('No matching activity yet.'))
+    }
+    filter.onchange = draw
+    draw()
+    const weak = stats.weak.map(t => {
+      const keys = [...state.bank.values()].filter(c => c.topic === t.key).map(c => c.key)
+      return el('button', {onclick: () => start('topic', t.key, keys)},
+        t.key, el('b', {}, t.failed + '/' + t.total + ' failed'))
+    })
+    body.replaceChildren(
+      el('p', {className:'muted'}, onlineLog ? 'Saved on this computer' : 'Saved in this browser · File sync pending'),
+      el('div', {className: 'review-actions'},
+        el('button', {onclick: () => {dialog.close(); beginMix()}}, 'Continue 300'),
+        mode('retry', 'Retry Mistakes', stats.retry), mode('personal', 'Personalized Pack', stats.personal)),
+      el('h3', {}, 'Weakest Topics'),
+      el('p', {}, 'Failed marks / total marks, including known earlier results. Select a topic to practise it.'),
+      el('div', {className:'review-topics'}, ...weak),
+      ...(!weak.length ? [notice('A failed Mark will unlock targeted practice.')] : []),
+      el('h3', {}, 'Mistakes and coding patterns'),
+      el('p', {}, stats.failures + ' failed marks out of ' + stats.attempts + ' recorded since tracking began. Patterns count each of your ' + stats.executions + ' runs and marks once per label.'),
+      el('div', {className:'review-columns'}, listing(stats.errors), listing(stats.style)),
+      el('div', {className:'dialog-head'}, el('h3', {}, 'Activity log'), filter), log)
+  } catch (e) { body.replaceChildren(trouble(e.message)) }
+}
+
+$('review-button').onclick = showReview
+$('continue-bank').onclick = beginMix
+loadSets().then(() => readHistory().catch(warning)).catch(e => output(trouble('Could not load practice. ' + e.message)))

@@ -16,9 +16,9 @@ for (const set of SETS) for (const q of set.questions) {
 
 test('only identical databases and identical sets of used tables share a picture', () => {
   const entries = [...images.values()].flat()
-  assert.equal(entries.filter(e => e.q.id).length, 237)
-  assert.equal(entries.filter(e => !e.q.id).length, 11)
-  assert.equal(images.size, 65)
+  assert.equal(entries.filter(e => e.q.id).length, 300)
+  assert.equal(entries.filter(e => !e.q.id).length, 13)
+  assert.equal(images.size, 84)
   for (const [file, group] of images) {
     const first = group[0]
     for (const {set, q} of group) {
@@ -51,31 +51,54 @@ test('every ERD is a distinct readable PNG with red highlights only for graded q
   }
 })
 
-test('mixed decks resume by question, preserve earlier work on shuffle, and reset for another lap', () => {
+test('15 graded packs cover the bank once, resume and preserve marks through shuffle', () => {
   const bank = makeBank(SETS)
-  for (const [level, count] of Object.entries({all: 237, easy: 65, medium: 86, hard: 55, exam: 31})) {
-    const deck = deckFor(bank, level)
-    assert.equal(deck.order.length, count)
-    assert.equal(new Set(deck.order).size, count)
-    for (const key of deck.order) {
-      const card = bank.get(key)
-      assert.ok(level === 'all' || card.level === level)
+  function check(deck) {
+    assert.equal(deck.order.length, 300)
+    assert.equal(new Set(deck.order).size, 300)
+    for (let i = 0; i < 300; i++) {
+      const card = bank.get(deck.order[i])
+      const n = i % 20
+      assert.equal(card.level, n < 5 ? 'easy' : n < 12 ? 'medium' : n < 17 ? 'hard' : 'exam')
       assert.ok(images.has(imageName(card.set, card.q)))
     }
-    deck.index = 3
-    deck.marks[deck.order[0]] = 'pass'
-    const restored = deckFor(bank, level, JSON.parse(JSON.stringify(deck)))
-    assert.deepEqual(restored, deck)
-    const shuffled = reshuffle(restored)
-    assert.deepEqual(shuffled.order.slice(0, 3), deck.order.slice(0, 3))
-    assert.notEqual(shuffled.order[3], deck.order[3])
-    assert.deepEqual(shuffled.marks, deck.marks)
-    assert.deepEqual(shuffled.order.toSorted(), deck.order.toSorted())
-    const next = deckFor(bank, level, shuffled, true)
-    assert.equal(next.lap, deck.lap + 1)
-    assert.equal(next.index, 0)
-    assert.deepEqual(next.marks, {})
-    assert.notEqual(next.order[0], shuffled.order.at(-1))
-    assert.deepEqual(next.order.toSorted(), deck.order.toSorted())
   }
+  const deck = deckFor(bank)
+  check(deck)
+  deck.index = 39
+  deck.marks[deck.order[0]] = 'pass'
+  assert.deepEqual(deckFor(bank, structuredClone(deck)), deck)
+  const shuffled = reshuffle(bank, deck)
+  assert.equal(shuffled.order.length, 299)
+  assert.ok(!shuffled.order.includes(deck.order[0]))
+  assert.deepEqual(deckFor(bank, structuredClone(shuffled)), shuffled)
+  assert.notEqual(shuffled.order[0], deck.order[0])
+  assert.equal(shuffled.index, 0)
+  assert.deepEqual(shuffled.marks, deck.marks)
+  const next = deckFor(bank, shuffled, true)
+  check(next)
+  assert.equal(next.lap, 2)
+  assert.deepEqual(next.marks, {})
+})
+
+test('shuffle skips lesson and mixed passes, keeps retries and handles partial or empty packs', () => {
+  const bank = makeBank(structuredClone(SETS))
+  const deck = deckFor(bank)
+  const remaining = deck.order.slice(0, 23)
+  for (const key of deck.order.slice(23)) bank.get(key).q.passed = true
+  deck.marks[remaining[0]] = 'fail'
+  const mixed = reshuffle(bank, deck)
+  assert.deepEqual(new Set(mixed.order), new Set(remaining))
+  const levels = ['easy', 'medium', 'hard', 'exam']
+  for (const pack of [mixed.order.slice(0, 20), mixed.order.slice(20)]) {
+    const ranks = pack.map(k => levels.indexOf(bank.get(k).level))
+    assert.deepEqual(ranks, ranks.toSorted((a, b) => a - b))
+  }
+  mixed.index = 22
+  assert.deepEqual(deckFor(bank, structuredClone(mixed)), mixed)
+  for (const key of remaining.slice(1)) mixed.marks[key] = 'pass'
+  const last = reshuffle(bank, mixed)
+  assert.deepEqual(last.order, [remaining[0]])
+  last.marks[remaining[0]] = 'pass'
+  assert.equal(reshuffle(bank, last), null)
 })

@@ -12,3 +12,14 @@
 -- In lecture10: npm run grade -- 20   or   npm run hint -- 20
 --
 -- Write one SELECT or WITH query below.
+
+SELECT ingredient,drink_name,amount
+FROM drinks d JOIN formula f USING(drink_name)
+WHERE d.category = 'coffee'
+AND f.amount = (
+SELECT MAX(amount)
+FROM formula a JOIN drinks b USING(drink_name)
+WHERE b.category = 'coffee' AND a.ingredient = f.ingredient
+GROUP BY a.ingredient
+HAVING COUNT(DISTINCT a.drink_name) >=2 )
+ORDER BY f.ingredient, f.drink_name;

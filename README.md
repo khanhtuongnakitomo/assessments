@@ -4,7 +4,7 @@ Private coursework, submissions and test preparation. Keep the assessment briefs
 
 | Subject | Start here | Files |
 | --- | --- | --- |
-| Database Fundamentals · SQL Workspace | [237 questions, four difficulty levels and highlighted ERDs](DBFundamental/practice/workspace/README.md) | [Start SQL Workspace.cmd](Start%20SQL%20Workspace.cmd) |
+| Database Fundamentals · SQL Workspace | [300 questions in 15 shuffled packs and highlighted ERDs](DBFundamental/practice/workspace/README.md) | [Start SQL Workspace.cmd](Start%20SQL%20Workspace.cmd) |
 | Database Fundamentals · SQL fluency lab | [40 exercises in VS Code](DBFundamental/practice/fluency/README.md) | [VS Code workspace](DBFundamental/practice/fluency/SQL-Fluency.code-workspace) · [Guided labs](DBFundamental/practice/MASTERY.md) |
 | Programming · Interview Coach | [Java practice app](Programming/InterviewCoach/) | [Windows launcher](Programming/InterviewCoach/Start%20Java%20Coach.cmd) |
 | Data Analytics · Assignment 3 | [Notebook](DataAnalytics/Assignment3/ida_a3_26226403.ipynb) · [Report](DataAnalytics/Assignment3/report/ida_a3_26226403.pdf) | [Final predictions](DataAnalytics/Assignment3/submission/final/) · [Reproduction instructions](DataAnalytics/Assignment3/INSTRUCTIONS.md#3-running-the-final-notebook) |

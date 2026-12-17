@@ -17,7 +17,7 @@
     <div class="mix-controls">
       <button id="mix-mode" aria-label="Mixed practice" title="Mix questions from every lesson"><i class="bi bi-shuffle" aria-hidden="true"></i> <span>Mixed<span> practice</span></span></button>
       <label id="mix-filter" class="mode" hidden>
-        <select id="mix-level" aria-label="Mixed practice difficulty"></select>
+        <select id="mix-level" aria-label="Practice pack"></select>
         <i class="bi bi-chevron-down" aria-hidden="true"></i>
       </label>
     </div>
@@ -43,6 +43,7 @@
     <strong id="crumb"></strong>
     <div class="nav-right">
       <button id="challenge" aria-pressed="true" aria-label="Challenge"><i aria-hidden="true" class="bi bi-star-fill"></i><span>Challenge</span></button>
+      <button id="review-button" aria-label="Review" title="Mistakes, topics and activity log"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>Review</span></button>
       <button id="submissions" aria-pressed="false" aria-label="Submissions" title="View marked attempts"><i aria-hidden="true" class="bi bi-clock-history"></i><span>Submissions</span></button>
     </div>
   </div>
@@ -58,8 +59,10 @@
     </div>
     <div id="mix-tools" hidden>
       <span id="lap"></span>
-      <button class="link" id="reshuffle" title="Shuffle the remaining questions"><i class="bi bi-shuffle" aria-hidden="true"></i> Shuffle</button>
+      <button class="link" id="continue-bank" hidden>Continue 300</button>
+      <button class="link" id="reshuffle" title="Shuffle unsolved questions only. Keep drafts and scores."><i class="bi bi-shuffle" aria-hidden="true"></i> Shuffle unsolved</button>
     </div>
+    <span id="trace-warning" class="fail" hidden>History sync failed. Check browser storage.</span>
     <ol id="list"></ol>
   </nav>
   <button id="shade" aria-label="Close question list" tabindex="-1"></button>
@@ -161,6 +164,10 @@
   </section>
 </main>
 <dialog id="viewer" aria-label="Expanded question resources"></dialog>
+<dialog id="review" aria-labelledby="review-title">
+  <div class="dialog-head"><h2 id="review-title">Practice review</h2><button class="icon close" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+  <div id="review-content"></div>
+</dialog>
 <dialog id="sets" aria-labelledby="sets-title">
   <div class="dialog-head"><h2 id="sets-title">Practice sets</h2><button class="icon close" aria-label="Close"><i aria-hidden="true" class="bi bi-x-lg"></i></button></div>
   <div id="set-options"></div>

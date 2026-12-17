@@ -15,9 +15,13 @@ const DEFS = [
   {id: 'ed07', name: 'Ed · Week 7 · Simple queries', dir: 'workspace/ed/ed07', ...hospital},
   {id: 'ed08', name: 'Ed · Week 8 · Joins', dir: 'workspace/ed/ed08', ...hospital},
   {id: 'ed09', name: 'Ed · Week 9 · Subqueries', dir: 'workspace/ed/ed09', ...hospital},
-  {id: 'ed10', name: 'Ed · Week 10 · Correlated queries', dir: 'workspace/ed/ed10', ...hospital},
+  {id: 'ed10', name: 'Ed · Week 10 · Outer joins and correlated queries', dir: 'workspace/ed/ed10', ...hospital},
   {id: 'edbonus', name: 'Ed · Week 7 · Product activities', dir: 'workspace/ed/edbonus',
     seed: ['db/01_pvfc_lecture.sql'], variant: ['workspace/ed/pvfc-b.sql']},
+  {id: 'edfurniture', name: 'Furniture · Catalogue and sales', dir: 'workspace/ed/edfurniture',
+    seed: ['db/01_pvfc_lecture.sql'], variant: ['workspace/ed/pvfc-b.sql']},
+  {id: 'edclass', name: 'Furniture · Class activities', dir: 'workspace/ed/edclass',
+    seed: ['db/02_pvfc_classact.sql'], variant: ['workspace/ed/class-b.sql']},
   {id: 'fluency', name: 'Mixed SQL · 40 questions', dir: 'fluency',
     seed: ['cafe.sql', 'fluency/shop.sql'], variant: ['cafe-b.sql', 'fluency/shop-b.sql'],
     rounds: {A: [2, 5, 13, 15, 21, 27, 38], B: [4, 10, 14, 17, 22, 29, 40], C: [1, 8, 12, 20, 24, 30, 35]}},
@@ -82,7 +86,7 @@ export function splitFile(text) {
   const rest = lines.slice(i).join('\n')
   const gap = rest.match(/^(?:[ \t]*\n)*/)[0]
   return {
-    eol: text.includes('\r\n') ? '\r\n' : '\n',
+    eol: text.match(/\r?\n/)?.[0] ?? '\n',
     header: lines.slice(0, i).join('\n'),
     // Keep the blank lines the file had; a new answer gets one blank line under the header.
     gap: rest.trim() ? '\n'.repeat(gap.split('\n').length - 1) : '\n',
@@ -245,7 +249,7 @@ async function markQuery(set, q, sql) {
     const expected = await db(set).query(dataset, q.sql)
     let actual
     try { actual = await db(set).query(dataset, sql) }
-    catch (e) { return {passed: false, error: errorOf(e), results} }
+    catch (e) { return {passed: false, error: errorOf(e), dataset: dataset ? 'B' : 'A', results} }
     const message = difference(actual, expected, ordered)
     const label = dataset ? 'B' : 'A'
     if (!message) { results.push({dataset: label, ok: true, rows: actual.rows.length}); continue }
@@ -266,7 +270,7 @@ export async function run(set, sql, dataset = 0) {
   } catch (e) { return {error: errorOf(e)} }
 }
 
-export const errorOf = e => ({message: e.message, hint: e.hint || '', position: Number(e.position) || 0})
+export const errorOf = e => ({code: e.code, message: e.message, hint: e.hint || '', position: Number(e.position) || 0})
 
 // JSON cannot carry dates or bigints, so render values as text the way psql would.
 function view({names, rows}) {

@@ -54,8 +54,8 @@ export function createTerminal(host, ctx) {
     return out.join('\n')
   }
 
-  async function sql(text) {
-    const r = await ctx.sql(text, dataset)
+  async function sql(text, manual = false) {
+    const r = await ctx.sql(text, dataset, manual)
     if (r.error) {
       print('ERROR:  ' + r.error.message, 'bad')
       if (r.error.position) {
@@ -121,7 +121,7 @@ export function createTerminal(host, ctx) {
     const text = buffer.join('\n').replace(/;\s*$/, '')
     buffer = []
     prompt()
-    await sql(text)
+    await sql(text, true)
   }
 
   input.addEventListener('keydown', async ev => {
